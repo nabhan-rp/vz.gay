@@ -34,6 +34,8 @@ const LIVE_SHORTCUTS = [
   { label: 'wonderplace.vz.gay', href: 'https://wonderplace.vz.gay' },
   { label: 'ai.vz.gay', href: 'https://ai.vz.gay' },
   { label: 'support.vz.gay', href: 'https://support.vz.gay' },
+  { label: 'menfess.vz.gay', href: 'https://menfess.vz.gay' },
+  { label: 'ads.vz.gay', href: 'https://ads.vz.gay' },
   { label: 'demo.jajanan.online', href: 'https://demo.jajanan.online' },
   { label: 'omnipostai.code.vz.gay', href: 'https://omnipostai.code.vz.gay' },
   { label: 'lovelogicai.kopi.pw', href: 'https://lovelogicai.kopi.pw' },

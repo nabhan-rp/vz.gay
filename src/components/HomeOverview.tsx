@@ -1,8 +1,9 @@
-import type { MouseEvent } from 'react';
+import { useState, type MouseEvent } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
   Briefcase,
+  ChevronLeft,
   ChevronRight,
   Globe,
   LayoutGrid,
@@ -65,6 +66,15 @@ const HOME_COPY = {
     ],
     categoryTitle: 'Pintasan Kategori Direktori',
     openRoute: 'Buka Halaman',
+    pagination: {
+      showing: 'Menampilkan',
+      of: 'dari',
+      items: 'layanan aktif',
+      page: 'Halaman',
+      perPage: 'Per halaman:',
+      prev: 'Sebelumnya',
+      next: 'Berikutnya',
+    },
   },
   en: {
     searchMatchTitle: 'Instant Ecosystem Matches',
@@ -104,6 +114,15 @@ const HOME_COPY = {
     ],
     categoryTitle: 'Direct Category Routes',
     openRoute: 'Open Page',
+    pagination: {
+      showing: 'Showing',
+      of: 'of',
+      items: 'live services',
+      page: 'Page',
+      perPage: 'Per page:',
+      prev: 'Prev',
+      next: 'Next',
+    },
   },
 } as const;
 
@@ -117,6 +136,9 @@ export function HomeOverview({
   const dirCopy = UI_COPY[lang].directory;
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
+  const [livePage, setLivePage] = useState(1);
+  const [livePageSize, setLivePageSize] = useState<6 | 9 | 12>(6);
+
   const handleRouteClick = (e: MouseEvent<HTMLAnchorElement>, path: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
       return;
@@ -126,6 +148,16 @@ export function HomeOverview({
   };
 
   const liveServices = VZ_SERVICES.filter((svc) => svc.status === 'live');
+  const totalLiveCount = liveServices.length;
+  const totalLivePages = Math.max(1, Math.ceil(totalLiveCount / livePageSize));
+  const safeLivePage = Math.min(livePage, totalLivePages);
+  const liveStartIndex = (safeLivePage - 1) * livePageSize;
+  const paginatedLiveServices = liveServices.slice(
+    liveStartIndex,
+    liveStartIndex + livePageSize
+  );
+  const liveRangeStart = totalLiveCount === 0 ? 0 : liveStartIndex + 1;
+  const liveRangeEnd = Math.min(totalLiveCount, liveStartIndex + livePageSize);
 
   const allSearchableServices: VzService[] = [
     ...VZ_SERVICES,
@@ -307,8 +339,8 @@ export function HomeOverview({
         </div>
       </section>
 
-      {/* 2. Live Core Services Spotlight */}
-      <section>
+      {/* 2. Live Core Services Spotlight with Lightweight Pagination */}
+      <section id="home-live-services">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200 dark:border-[#232732]">
           <div>
             <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -316,18 +348,42 @@ export function HomeOverview({
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t.liveSubtitle}</p>
           </div>
-          <a
-            href="/live-domains"
-            onClick={(e) => handleRouteClick(e, '/live-domains')}
-            className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0"
-          >
-            <span>{t.viewAllLive}</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Page Size Switcher (6 / 9 / 12) */}
+            <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#151922] border border-slate-200/80 dark:border-[#232732] text-xs">
+              <span className="px-2 text-slate-500 dark:text-slate-400">{t.pagination.perPage}</span>
+              {([6, 9, 12] as const).map((size) => (
+                <button
+                  key={size}
+                  type="button"
+                  onClick={() => {
+                    setLivePageSize(size);
+                    setLivePage(1);
+                  }}
+                  className={`px-2 py-1 font-mono font-medium rounded-md transition-colors cursor-pointer ${
+                    livePageSize === size
+                      ? 'bg-white dark:bg-[#232938] text-slate-900 dark:text-white shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  {size}
+                </button>
+              ))}
+            </div>
+
+            <a
+              href="/live-domains"
+              onClick={(e) => handleRouteClick(e, '/live-domains')}
+              className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0"
+            >
+              <span>{t.viewAllLive}</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
         </div>
 
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {liveServices.map((service) => {
+          {paginatedLiveServices.map((service) => {
             const targetHref = service.launchUrl || `https://${service.primaryDomain}`;
             return (
               <a
@@ -368,7 +424,60 @@ export function HomeOverview({
             );
           })}
         </div>
+
+        {/* Pagination Bar (games.vz.gay / ai.wisatamasalalu.kaca.blog/datasets style) */}
+        {totalLivePages > 1 && (
+          <div className="mt-6 pt-4 border-t border-slate-200/80 dark:border-[#232732] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
+              {t.pagination.showing} {liveRangeStart}–{liveRangeEnd} {t.pagination.of}{' '}
+              {totalLiveCount} {t.pagination.items} · {t.pagination.page} {safeLivePage} /{' '}
+              {totalLivePages}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                disabled={safeLivePage <= 1}
+                onClick={() => setLivePage((prev) => Math.max(1, prev - 1))}
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-[#13161C] border border-slate-200 dark:border-[#232732] text-slate-700 dark:text-slate-200 hover:border-blue-500/60 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+                <span>{t.pagination.prev}</span>
+              </button>
+
+              {Array.from({ length: totalLivePages }, (_, idx) => idx + 1).map((pageNum) => {
+                const isActive = pageNum === safeLivePage;
+                return (
+                  <button
+                    key={pageNum}
+                    type="button"
+                    onClick={() => setLivePage(pageNum)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`min-w-[32px] h-8 px-2.5 font-mono text-xs font-semibold rounded-lg border transition-colors cursor-pointer tabular-nums ${
+                      isActive
+                        ? 'bg-blue-600 dark:bg-blue-500 border-blue-600 dark:border-blue-500 text-white'
+                        : 'bg-white dark:bg-[#13161C] border-slate-200 dark:border-[#232732] text-slate-700 dark:text-slate-200 hover:border-blue-500/60'
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                );
+              })}
+
+              <button
+                type="button"
+                disabled={safeLivePage >= totalLivePages}
+                onClick={() => setLivePage((prev) => Math.min(totalLivePages, prev + 1))}
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-[#13161C] border border-slate-200 dark:border-[#232732] text-slate-700 dark:text-slate-200 hover:border-blue-500/60 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+              >
+                <span>{t.pagination.next}</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        )}
       </section>
     </div>
   );
 }
+

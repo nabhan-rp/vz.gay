@@ -1,4 +1,5 @@
-import { ArrowUpRight, ChevronRight, Plus, ShieldAlert } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Plus, ShieldAlert } from 'lucide-react';
 import { UI_COPY, type Language } from '../data/i18n';
 import type { ServiceCategory, VzService } from '../data/services';
 import { ServiceIcon } from './ServiceIcon';
@@ -14,6 +15,27 @@ interface ServiceDirectoryProps {
   onSelectService: (service: VzService) => void;
 }
 
+const DIRECTORY_PAGINATION_COPY = {
+  id: {
+    showing: 'Menampilkan',
+    of: 'dari',
+    items: 'layanan',
+    page: 'Halaman',
+    perPage: 'Per halaman:',
+    prev: 'Sebelumnya',
+    next: 'Berikutnya',
+  },
+  en: {
+    showing: 'Showing',
+    of: 'of',
+    items: 'services',
+    page: 'Page',
+    perPage: 'Per page:',
+    prev: 'Prev',
+    next: 'Next',
+  },
+} as const;
+
 export function ServiceDirectory({
   lang,
   services,
@@ -23,6 +45,10 @@ export function ServiceDirectory({
   onSelectService,
 }: ServiceDirectoryProps) {
   const t = UI_COPY[lang].directory;
+  const p = DIRECTORY_PAGINATION_COPY[lang];
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState<9 | 12 | 18>(9);
 
   const filterTabs: { id: DirectoryFilter; label: string }[] = [
     { id: 'all', label: t.tabs.all },
@@ -36,6 +62,10 @@ export function ServiceDirectory({
   ];
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [filter, normalizedQuery]);
 
   const filteredServices = services.filter((svc) => {
     const matchesCategory =
@@ -63,6 +93,14 @@ export function ServiceDirectory({
 
     return haystack.includes(normalizedQuery);
   });
+
+  const totalCount = filteredServices.length;
+  const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * pageSize;
+  const paginatedServices = filteredServices.slice(startIndex, startIndex + pageSize);
+  const rangeStart = totalCount === 0 ? 0 : startIndex + 1;
+  const rangeEnd = Math.min(totalCount, startIndex + pageSize);
 
   return (
     <section id="services" className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-14">
@@ -150,47 +188,162 @@ export function ServiceDirectory({
           </div>
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredServices.map((service) => {
-            const isLive = service.status === 'live' && !service.ageRestricted;
-            const statusText = t.statusLabels[service.status];
-            const domainCount = service.clientDomainPatterns?.length ?? 0;
-            const liveChildrenCount = service.liveChildren?.length ?? 0;
-            const targetHref = service.launchUrl || `https://${service.primaryDomain}`;
+        <>
+          {/* Top Count & Per-Page Bar */}
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
+              {p.showing} {rangeStart}–{rangeEnd} {p.of} {totalCount} {p.items} · {p.page}{' '}
+              {safePage} / {totalPages}
+            </p>
 
-            if (isLive) {
+            <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#151922] border border-slate-200/80 dark:border-[#232732] text-xs">
+              <span className="px-2 text-slate-500 dark:text-slate-400">{p.perPage}</span>
+              {([9, 12, 18] as const).map((size) => (
+                <button
+                  key={size}
+                  type="button"
+                  onClick={() => {
+                    setPageSize(size);
+                    setCurrentPage(1);
+                  }}
+                  className={`px-2 py-1 font-mono font-medium rounded-md transition-colors cursor-pointer ${
+                    pageSize === size
+                      ? 'bg-white dark:bg-[#232938] text-slate-900 dark:text-white shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  {size}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {paginatedServices.map((service) => {
+              const isLive = service.status === 'live' && !service.ageRestricted;
+              const statusText = t.statusLabels[service.status];
+              const domainCount = service.clientDomainPatterns?.length ?? 0;
+              const liveChildrenCount = service.liveChildren?.length ?? 0;
+              const targetHref = service.launchUrl || `https://${service.primaryDomain}`;
+
+              if (isLive) {
+                return (
+                  <a
+                    key={service.id}
+                    href={targetHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-[#13161C] border border-slate-200 dark:border-[#232732] hover:border-blue-500/60 dark:hover:border-blue-400/60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                          <ServiceIcon name={service.iconName} />
+                        </div>
+                        <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors shrink-0" />
+                      </div>
+
+                      <h3 className="mt-4 font-display text-lg font-semibold text-slate-900 dark:text-white tracking-tight">
+                        {service.name[lang]}
+                      </h3>
+                      <p className="mt-0.5 font-mono text-xs text-blue-600 dark:text-blue-400">
+                        {service.primaryDomain}
+                        {service.altDomains && service.altDomains.length > 0
+                          ? ` · ${service.altDomains.join(' · ')}`
+                          : ''}
+                      </p>
+
+                      <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                        <span className="font-medium text-emerald-700 dark:text-emerald-400">
+                          {statusText}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span>{service.shortType[lang]}</span>
+                      </div>
+
+                      <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {service.description[lang]}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 pt-4 border-t border-slate-100 dark:border-[#1E232D] flex items-center justify-between text-xs font-medium text-blue-600 dark:text-blue-400">
+                      <span>{t.openService}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </div>
+                  </a>
+                );
+              }
+
               return (
-                <a
+                <button
                   key={service.id}
-                  href={targetHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-[#13161C] border border-slate-200 dark:border-[#232732] hover:border-blue-500/60 dark:hover:border-blue-400/60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  type="button"
+                  onClick={() => onSelectService(service)}
+                  className={`group text-left flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-[#13161C] border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer ${
+                    service.ageRestricted
+                      ? 'border-amber-200 dark:border-amber-900/60 hover:border-amber-400 dark:hover:border-amber-700'
+                      : 'border-slate-200 dark:border-[#232732] hover:border-slate-300 dark:hover:border-[#343B4C]'
+                  }`}
                 >
                   <div>
                     <div className="flex items-start justify-between gap-4">
-                      <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                      <div
+                        className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
+                          service.ageRestricted
+                            ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400'
+                            : 'bg-slate-100 dark:bg-[#1C202B] text-slate-700 dark:text-slate-200'
+                        }`}
+                      >
                         <ServiceIcon name={service.iconName} />
                       </div>
-                      <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors shrink-0" />
+                      {service.ageRestricted ? (
+                        <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                      ) : (
+                        <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors shrink-0" />
+                      )}
                     </div>
 
                     <h3 className="mt-4 font-display text-lg font-semibold text-slate-900 dark:text-white tracking-tight">
                       {service.name[lang]}
                     </h3>
-                    <p className="mt-0.5 font-mono text-xs text-blue-600 dark:text-blue-400">
+                    <p className="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
                       {service.primaryDomain}
                       {service.altDomains && service.altDomains.length > 0
                         ? ` · ${service.altDomains.join(' · ')}`
                         : ''}
                     </p>
 
-                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                      <span className="font-medium text-emerald-700 dark:text-emerald-400">
-                        {statusText}
+                    {/* Zero-pill unboxed metadata with middle dots */}
+                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                      <span
+                        className={`font-medium ${
+                          service.ageRestricted
+                            ? 'text-amber-700 dark:text-amber-400'
+                            : service.status === 'coming_soon'
+                              ? 'text-violet-700 dark:text-violet-400'
+                              : 'text-amber-700 dark:text-amber-400'
+                        }`}
+                      >
+                        {service.ageRestricted ? '21+ Gate' : statusText}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>{service.shortType[lang]}</span>
+                      {domainCount > 0 && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>
+                            {domainCount} {t.clientDomainsCount}
+                          </span>
+                        </>
+                      )}
+                      {liveChildrenCount > 0 && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="text-emerald-700 dark:text-emerald-400 font-medium">
+                            {liveChildrenCount} {t.liveAppsCount}
+                          </span>
+                        </>
+                      )}
                     </div>
 
                     <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -198,132 +351,100 @@ export function ServiceDirectory({
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-slate-100 dark:border-[#1E232D] flex items-center justify-between text-xs font-medium text-blue-600 dark:text-blue-400">
-                    <span>{t.openService}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </div>
-                </a>
-              );
-            }
-
-            return (
-              <button
-                key={service.id}
-                type="button"
-                onClick={() => onSelectService(service)}
-                className={`group text-left flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-[#13161C] border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer ${
-                  service.ageRestricted
-                    ? 'border-amber-200 dark:border-amber-900/60 hover:border-amber-400 dark:hover:border-amber-700'
-                    : 'border-slate-200 dark:border-[#232732] hover:border-slate-300 dark:hover:border-[#343B4C]'
-                }`}
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <div
-                      className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
-                        service.ageRestricted
-                          ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400'
-                          : 'bg-slate-100 dark:bg-[#1C202B] text-slate-700 dark:text-slate-200'
-                      }`}
-                    >
-                      <ServiceIcon name={service.iconName} />
-                    </div>
-                    {service.ageRestricted ? (
-                      <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-                    ) : (
-                      <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors shrink-0" />
-                    )}
-                  </div>
-
-                  <h3 className="mt-4 font-display text-lg font-semibold text-slate-900 dark:text-white tracking-tight">
-                    {service.name[lang]}
-                  </h3>
-                  <p className="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
-                    {service.primaryDomain}
-                    {service.altDomains && service.altDomains.length > 0
-                      ? ` · ${service.altDomains.join(' · ')}`
-                      : ''}
-                  </p>
-
-                  {/* Zero-pill unboxed metadata with middle dots */}
-                  <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                  <div className="mt-5 pt-4 border-t border-slate-100 dark:border-[#1E232D] flex items-center justify-between gap-2 text-xs">
                     <span
-                      className={`font-medium ${
+                      className={`font-medium transition-colors ${
                         service.ageRestricted
                           ? 'text-amber-700 dark:text-amber-400'
-                          : service.status === 'coming_soon'
-                            ? 'text-violet-700 dark:text-violet-400'
-                            : 'text-amber-700 dark:text-amber-400'
+                          : 'text-slate-700 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400'
                       }`}
                     >
-                      {service.ageRestricted ? '21+ Gate' : statusText}
+                      {service.ageRestricted ? t.verifyAgeToOpen : t.viewDetails}
                     </span>
-                    <span aria-hidden="true">·</span>
-                    <span>{service.shortType[lang]}</span>
-                    {domainCount > 0 && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span>
-                          {domainCount} {t.clientDomainsCount}
-                        </span>
-                      </>
-                    )}
-                    {liveChildrenCount > 0 && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span className="text-emerald-700 dark:text-emerald-400 font-medium">
-                          {liveChildrenCount} {t.liveAppsCount}
-                        </span>
-                      </>
+                    {service.sponsor && (
+                      <span className="text-slate-400 dark:text-slate-500 truncate">
+                        {t.sponsoredBy} {service.sponsor}
+                      </span>
                     )}
                   </div>
+                </button>
+              );
+            })}
 
-                  <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {service.description[lang]}
+            {/* Extensible Roadmap Card on the last page when viewing All without narrow search */}
+            {filter === 'all' && !normalizedQuery && safePage === totalPages && (
+              <div className="flex flex-col justify-between p-6 rounded-xl border border-dashed border-slate-300 dark:border-[#2C3240] bg-transparent">
+                <div>
+                  <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-[#171B24] text-slate-500 dark:text-slate-400 flex items-center justify-center">
+                    <Plus className="w-5 h-5" />
+                  </div>
+                  <h3 className="mt-4 font-display text-lg font-semibold text-slate-900 dark:text-white tracking-tight">
+                    {t.moreServicesTitle}
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                    {t.moreServicesDesc}
                   </p>
                 </div>
-
-                <div className="mt-5 pt-4 border-t border-slate-100 dark:border-[#1E232D] flex items-center justify-between gap-2 text-xs">
-                  <span
-                    className={`font-medium transition-colors ${
-                      service.ageRestricted
-                        ? 'text-amber-700 dark:text-amber-400'
-                        : 'text-slate-700 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400'
-                    }`}
-                  >
-                    {service.ageRestricted ? t.verifyAgeToOpen : t.viewDetails}
-                  </span>
-                  {service.sponsor && (
-                    <span className="text-slate-400 dark:text-slate-500 truncate">
-                      {t.sponsoredBy} {service.sponsor}
-                    </span>
-                  )}
-                </div>
-              </button>
-            );
-          })}
-
-          {/* Extensible Roadmap Card when viewing All without narrow search */}
-          {filter === 'all' && !normalizedQuery && (
-            <div className="flex flex-col justify-between p-6 rounded-xl border border-dashed border-slate-300 dark:border-[#2C3240] bg-transparent">
-              <div>
-                <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-[#171B24] text-slate-500 dark:text-slate-400 flex items-center justify-center">
-                  <Plus className="w-5 h-5" />
-                </div>
-                <h3 className="mt-4 font-display text-lg font-semibold text-slate-900 dark:text-white tracking-tight">
-                  {t.moreServicesTitle}
-                </h3>
-                <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                  {t.moreServicesDesc}
+                <p className="mt-5 pt-4 border-t border-slate-200/70 dark:border-[#232732] font-mono text-xs text-slate-400 dark:text-slate-500">
+                  *.vz.gay
                 </p>
               </div>
-              <p className="mt-5 pt-4 border-t border-slate-200/70 dark:border-[#232732] font-mono text-xs text-slate-400 dark:text-slate-500">
-                *.vz.gay
+            )}
+          </div>
+
+          {/* Bottom Pagination Bar */}
+          {totalPages > 1 && (
+            <div className="mt-8 pt-5 border-t border-slate-200/80 dark:border-[#232732] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
+                {p.showing} {rangeStart}–{rangeEnd} {p.of} {totalCount} {p.items} · {p.page}{' '}
+                {safePage} / {totalPages}
               </p>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={safePage <= 1}
+                  onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-[#13161C] border border-slate-200 dark:border-[#232732] text-slate-700 dark:text-slate-200 hover:border-blue-500/60 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                  <span>{p.prev}</span>
+                </button>
+
+                {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => {
+                  const isActive = pageNum === safePage;
+                  return (
+                    <button
+                      key={pageNum}
+                      type="button"
+                      onClick={() => setCurrentPage(pageNum)}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`min-w-[32px] h-8 px-2.5 font-mono text-xs font-semibold rounded-lg border transition-colors cursor-pointer tabular-nums ${
+                        isActive
+                          ? 'bg-blue-600 dark:bg-blue-500 border-blue-600 dark:border-blue-500 text-white'
+                          : 'bg-white dark:bg-[#13161C] border-slate-200 dark:border-[#232732] text-slate-700 dark:text-slate-200 hover:border-blue-500/60'
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  );
+                })}
+
+                <button
+                  type="button"
+                  disabled={safePage >= totalPages}
+                  onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-[#13161C] border border-slate-200 dark:border-[#232732] text-slate-700 dark:text-slate-200 hover:border-blue-500/60 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+                >
+                  <span>{p.next}</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           )}
-        </div>
+        </>
       )}
     </section>
   );
 }
+
