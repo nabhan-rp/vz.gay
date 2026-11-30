@@ -93,6 +93,14 @@ export function Footer({ lang, onNavigate }: FooterProps) {
           >
             {t.sponsorLink}
           </a>
+          <a
+            href="http://nabhanrp.me"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap"
+          >
+            nabhanrp.me
+          </a>
         </div>
       </div>
     </footer>
