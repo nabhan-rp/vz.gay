@@ -1783,7 +1783,7 @@ export const VZ_SERVICES: VzService[] = [
     primaryDomain: 'green.vz.gay',
     category: 'education',
     secondaryCategories: ['system_community'],
-    status: 'development',
+    status: 'live',
     iconName: 'leaf',
     name: {
       id: 'VZ Green',
@@ -1794,12 +1794,13 @@ export const VZ_SERVICES: VzService[] = [
       en: 'Environmental Education, Carbon Index & Conservation Hub',
     },
     description: {
-      id: 'Layanan edukasi lingkungan hidup, komunitas pegiat dan aktivis kelestarian alam, pelacak indeks jejak karbon (carbon footprint) harian, serta pusat konservasi flora, fauna, dan perlindungan hewan. Melalui VZ Green, vz.gay memperluas kebijakan anti-kekerasan bawaan TLD .gay agar melindungi bukan hanya manusia, melainkan seluruh makhluk hidup.',
-      en: 'Environmental education platform, conservation activist community, daily carbon footprint index tracker, and flora, fauna, and animal welfare protection hub. Through VZ Green, vz.gay expands the foundational .gay TLD anti-harassment and non-violence policy to protect not only humans, but all living beings.',
+      id: 'Layanan edukasi lingkungan hidup, umpan berita & komunitas aksi hijau, pelacak indeks jejak karbon harian, pusat konservasi flora-fauna, serta kanal pelaporan perlindungan satwa berverifikasi Turnstile yang sudah aktif di green.vz.gay. Melalui VZ Green, vz.gay memperluas kebijakan anti-kekerasan bawaan TLD .gay agar melindungi bukan hanya manusia, melainkan seluruh makhluk hidup.',
+      en: 'Live environmental education platform, green-action community feed, daily carbon footprint tracker, flora and fauna conservation hub, and Turnstile-protected wildlife & ecological abuse reporting center at green.vz.gay. Through VZ Green, vz.gay expands the foundational .gay TLD anti-harassment policy to protect not only humans, but all living beings.',
     },
+    clientDomainPatterns: ['green.vz.gay'],
     architectureNotes: {
-      id: 'Memadukan modul literasi ekologi, kalkulator indeks emisi karbon harian, direktori aksi konservasi flora & fauna, jaringan relawan lingkungan, serta penegakan prinsip anti-kekerasan lintas spesies yang selaras dengan perluasan kebijakan di vz.gay/legal.',
-      en: 'Combines ecological literacy modules, a daily carbon footprint index calculator, flora and fauna conservation action directories, an environmental activist network, and cross-species anti-cruelty safeguards aligned with the expanded vz.gay/legal policy.',
+      id: 'Sudah aktif (HTTP 200) di green.vz.gay melalui jaringan Cloudflare dengan Auth0 SSO, kompresi gambar sisi-klien, pelacak emisi karbon harian, direktori konservasi flora & fauna, linimasa aksi hijau, serta formulir pelaporan isu ekologi & perlindungan hewan dengan Cloudflare Turnstile dan moderasi admin.',
+      en: 'Live (HTTP 200) at green.vz.gay on Cloudflare with Auth0 SSO, client-side image compression, daily carbon footprint tracking, flora and fauna conservation directories, a green action feed, and a Cloudflare Turnstile-protected ecological & animal-welfare reporting pipeline with admin moderation.',
     },
     highlights: [
       {
@@ -2410,6 +2411,14 @@ export const CLIENT_DOMAIN_MATRIX = [
     patterns: ['support.vz.gay', 'support.vz.gay/api/public/tickets'],
     routingNoteId: 'Worker + D1 (vz_support_db) aktif dengan verifikasi Turnstile dari vz.gay/legal/abuse & Cloudflare Access JWT',
     routingNoteEn: 'Live Worker + D1 (vz_support_db) with Turnstile intake from vz.gay/legal/abuse & Cloudflare Access JWT',
+  },
+  {
+    service: 'green.vz.gay (Live)',
+    roleId: 'Edukasi Ekologi, Jejak Karbon & Konservasi',
+    roleEn: 'Environmental Education, Carbon Tracker & Conservation',
+    patterns: ['green.vz.gay'],
+    routingNoteId: 'Aktif (HTTP 200) di Cloudflare dengan pelacak karbon harian, konservasi flora-fauna, aksi hijau, Auth0 SSO & pelaporan Turnstile',
+    routingNoteEn: 'Live (HTTP 200) on Cloudflare featuring daily carbon tracking, flora-fauna conservation, green actions, Auth0 SSO & Turnstile reporting',
   },
   {
     service: 'work.vz.gay / biz.vz.gay (Planned)',
