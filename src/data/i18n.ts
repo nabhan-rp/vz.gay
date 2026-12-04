@@ -5,6 +5,7 @@ export const UI_COPY = {
     nav: {
       services: 'Layanan',
       vzDesk: 'VZ Desk',
+      vzEdu: 'VZ Edu',
       liveApps: 'Aplikasi Aktif',
       infrastructure: 'Akun & Mitra',
       legal: 'Legal & Abuse',
@@ -81,6 +82,55 @@ export const UI_COPY = {
       inspectTool: 'Rincian',
       noMatch: 'Tidak ada alat VZ Desk yang cocok dengan kata kunci pencarian saat ini.',
     },
+    vzEdu: {
+      kicker: 'edu.vz.gay · lms.vz.gay · Segera Hadir (Belum Tersedia)',
+      sectionTitle: 'VZ Edu — Payung Edukasi & Ekosistem WiyataxLMS',
+      sectionSubtitle:
+        'VZ Edu (edu.vz.gay) berstatus Segera Hadir sebagai payung terpadu untuk pembelajaran daring, manajemen sekolah, dan edisi SaaS terkelola WiyataxLMS (lms.vz.gay). Sembari platform utama dipersiapkan, Anda sudah dapat mencoba demo aktif WiyataxLMS serta menjelajahi layanan edukasi vz.gay yang terhubung.',
+      inspectBlueprint: 'Lihat Cetak Biru VZ Edu',
+      openLiveWiyatax: 'Coba Demo WiyataxLMS',
+      summaryStrip: [
+        { label: 'Status Payung VZ Edu', value: 'edu.vz.gay · Segera Hadir (Belum Tersedia)' },
+        { label: 'WiyataxLMS SaaS & Demo', value: 'lms.vz.gay (Segera Hadir) · wiyataxlms.code.vz.gay (Aktif)' },
+        { label: 'Identitas & Tenant Sekolah', value: '*.edu.vz.gay · Auth0 SSO (accounts.vz.gay) & VZ Desk' },
+      ],
+      spotlightHeading: 'WiyataxLMS di Dalam VZ Edu',
+      spotlightSubtitle:
+        'Sistem manajemen pembelajaran (LMS) & portal akademik white-label multi-tenant yang menjadi mesin inti di dalam VZ Edu.',
+      spotlightSaasLabel: 'Edisi SaaS Terkelola (Segera Hadir)',
+      spotlightSaasDomain: 'lms.vz.gay',
+      spotlightSaasDesc:
+        'Hosting cloud terkelola di bawah VZ Edu dengan isolasi tenant sekolah/kampus (*.edu.vz.gay), autentikasi SSO terpadu, dan pembaruan otomatis.',
+      spotlightLiveLabel: 'Pratinjau & Demo Aktif Sekarang',
+      spotlightLiveDomain: 'wiyataxlms.code.vz.gay',
+      spotlightMirrorLabel: 'Domain Mirror:',
+      spotlightMirrorDomain: 'wiyataxlms.orgz.top',
+      spotlightLiveDesc:
+        'Versi demo interaktif & paket kode self-hosted sudah aktif dan dapat langsung diuji coba hari ini.',
+      spotlightCapabilitiesLabel: 'Modul Inti WiyataxLMS',
+      spotlightCapabilities: [
+        'PPDB Online & Penerimaan Peserta Didik',
+        'Rapor Digital & Manajemen Penilaian',
+        'Portal Siswa, Guru & Orang Tua',
+        'Theme Studio & White-Label CMS',
+        'AI FAQ Akademik Interaktif',
+        'Open API & Isolasi Multi-Tenant',
+      ],
+      spotlightLaunchPrimary: 'Buka Demo wiyataxlms.code.vz.gay',
+      spotlightLaunchMirror: 'Buka Mirror wiyataxlms.orgz.top',
+      spotlightInspect: 'Rincian WiyataxLMS',
+      plannedGroups: {
+        lms_academic: 'LMS & Manajemen Institusi (Segera Hadir)',
+        learning_hub: 'Kurikulum & Kredensial VZ Edu (Segera Hadir)',
+      },
+      connectedTitle: 'Layanan Edukasi Terhubung di Ekosistem vz.gay',
+      connectedSubtitle:
+        'Platform literasi, lingkungan, buku, perpustakaan, jurnal ilmiah, dan budaya yang melengkapi payung VZ Edu.',
+      openPreview: 'Buka Pratinjau Aktif',
+      openService: 'Buka Layanan',
+      inspectModule: 'Rincian',
+      noMatch: 'Tidak ada modul VZ Edu atau layanan edukasi yang cocok dengan kata kunci pencarian saat ini.',
+    },
     liveAndDomains: {
       sectionTitle: 'Aplikasi Aktif & Peta Domain Klien',
       sectionSubtitle:
@@ -141,6 +191,7 @@ export const UI_COPY = {
       copyDomain: 'Salin',
       copied: 'Tersalin',
       launchLive: 'Buka di Tab Baru',
+      openHubPage: 'Buka Halaman Hub',
       liveNotice:
         'Layanan ini sudah aktif (Live) dan dapat langsung dibuka melalui tautan di bawah.',
       devNotice:
@@ -182,6 +233,7 @@ export const UI_COPY = {
     nav: {
       services: 'Services',
       vzDesk: 'VZ Desk',
+      vzEdu: 'VZ Edu',
       liveApps: 'Live Apps',
       infrastructure: 'Account & Partners',
       legal: 'Legal & Abuse',
@@ -258,6 +310,55 @@ export const UI_COPY = {
       inspectTool: 'Inspect',
       noMatch: 'No VZ Desk apps match your current search filter.',
     },
+    vzEdu: {
+      kicker: 'edu.vz.gay · lms.vz.gay · Coming Soon (Not Yet Available)',
+      sectionTitle: 'VZ Edu — Education Umbrella & WiyataxLMS Ecosystem',
+      sectionSubtitle:
+        'VZ Edu (edu.vz.gay) is marked Coming Soon as the unified umbrella hub for digital learning, institutional tools, and the managed WiyataxLMS SaaS edition (lms.vz.gay). While the main hub is in preparation, you can launch the live WiyataxLMS preview and explore connected education services across vz.gay.',
+      inspectBlueprint: 'Inspect VZ Edu Blueprint',
+      openLiveWiyatax: 'Try Live WiyataxLMS Demo',
+      summaryStrip: [
+        { label: 'VZ Edu Umbrella Status', value: 'edu.vz.gay · Coming Soon (Not Yet Available)' },
+        { label: 'WiyataxLMS SaaS & Demo', value: 'lms.vz.gay (Coming Soon) · wiyataxlms.code.vz.gay (Live)' },
+        { label: 'Identity & School Tenants', value: '*.edu.vz.gay · Auth0 SSO (accounts.vz.gay) & VZ Desk' },
+      ],
+      spotlightHeading: 'WiyataxLMS Inside VZ Edu',
+      spotlightSubtitle:
+        'The multi-tenant white-label academic portal and learning management system powering the core LMS pillar inside VZ Edu.',
+      spotlightSaasLabel: 'Managed SaaS Edition (Coming Soon)',
+      spotlightSaasDomain: 'lms.vz.gay',
+      spotlightSaasDesc:
+        'Managed cloud hosting under VZ Edu featuring school & campus tenant isolation (*.edu.vz.gay), unified SSO identity, and automatic platform updates.',
+      spotlightLiveLabel: 'Live Preview & Demo Available Now',
+      spotlightLiveDomain: 'wiyataxlms.code.vz.gay',
+      spotlightMirrorLabel: 'Mirror Domain:',
+      spotlightMirrorDomain: 'wiyataxlms.orgz.top',
+      spotlightLiveDesc:
+        'The interactive preview and self-hosted source edition are already online and ready to explore today.',
+      spotlightCapabilitiesLabel: 'Core WiyataxLMS Modules',
+      spotlightCapabilities: [
+        'Online Admissions (PPDB) Workflow',
+        'Digital Gradebook & Assessment Suite',
+        'Student, Faculty & Guardian Portals',
+        'Theme Studio & White-Label CMS',
+        'Interactive Academic AI FAQ',
+        'Open API & Multi-Tenant Isolation',
+      ],
+      spotlightLaunchPrimary: 'Open wiyataxlms.code.vz.gay',
+      spotlightLaunchMirror: 'Open wiyataxlms.orgz.top',
+      spotlightInspect: 'Inspect WiyataxLMS',
+      plannedGroups: {
+        lms_academic: 'LMS & Institutional Suite (Coming Soon)',
+        learning_hub: 'Curriculum & Credentials (Coming Soon)',
+      },
+      connectedTitle: 'Connected Education Platforms Across vz.gay',
+      connectedSubtitle:
+        'Literacy, environmental education, digital books, library, peer-reviewed journals, and cultural portals connected to the VZ Edu vertical.',
+      openPreview: 'Open Live Preview',
+      openService: 'Open Service',
+      inspectModule: 'Inspect',
+      noMatch: 'No VZ Edu modules or connected education services match your current search filter.',
+    },
     liveAndDomains: {
       sectionTitle: 'Live Apps & Client Domain Matrix',
       sectionSubtitle:
@@ -318,6 +419,7 @@ export const UI_COPY = {
       copyDomain: 'Copy',
       copied: 'Copied',
       launchLive: 'Open in New Tab',
+      openHubPage: 'Open Hub Page',
       liveNotice:
         'This service is live in production and can be launched directly using the button below.',
       devNotice:

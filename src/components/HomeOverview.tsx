@@ -6,14 +6,17 @@ import {
   ChevronLeft,
   ChevronRight,
   Globe,
+  GraduationCap,
   LayoutGrid,
   ShieldCheck,
 } from 'lucide-react';
 import { UI_COPY, type Language } from '../data/i18n';
 import {
   VZ_DESK_APPS,
+  VZ_EDU_MODULES,
   VZ_SERVICES,
   deskToolToService,
+  eduModuleToService,
   type VzService,
 } from '../data/services';
 import { filterToPath } from '../hooks/usePathRouter';
@@ -50,6 +53,12 @@ const HOME_COPY = {
         meta: '/desk',
         title: 'VZ Desk Suite (17 Aplikasi Aktif)',
         desc: '17 aplikasi produktivitas, dokumen, 3D, analitik, dan komunikasi + view.vz.gay & pub.vz.gay.',
+      },
+      {
+        path: '/edu',
+        meta: '/edu · Segera Hadir',
+        title: 'VZ Edu & WiyataxLMS',
+        desc: 'Payung edukasi edu.vz.gay (Segera Hadir) yang menaungi WiyataxLMS (lms.vz.gay SaaS + demo aktif) & aplikasi edukasi.',
       },
       {
         path: '/live-domains',
@@ -98,6 +107,12 @@ const HOME_COPY = {
         meta: '/desk',
         title: 'VZ Desk Suite (17 Live Apps)',
         desc: '17 live cloud productivity, docs, 3D/design, analytics, and chat apps + view.vz.gay & pub.vz.gay.',
+      },
+      {
+        path: '/edu',
+        meta: '/edu · Coming Soon',
+        title: 'VZ Edu & WiyataxLMS',
+        desc: 'Upcoming edu.vz.gay education hub housing WiyataxLMS (lms.vz.gay SaaS + live demo) and connected learning tools.',
       },
       {
         path: '/live-domains',
@@ -162,6 +177,7 @@ export function HomeOverview({
   const allSearchableServices: VzService[] = [
     ...VZ_SERVICES,
     ...VZ_DESK_APPS.map(deskToolToService),
+    ...VZ_EDU_MODULES.map(eduModuleToService),
   ];
 
   const instantMatches = normalizedQuery
@@ -192,7 +208,7 @@ export function HomeOverview({
     { filter: 'system_community', label: dirCopy.tabs.system_community, path: filterToPath('system_community') },
   ];
 
-  const routeIcons = [LayoutGrid, Briefcase, Globe, ShieldCheck];
+  const routeIcons = [LayoutGrid, Briefcase, GraduationCap, Globe, ShieldCheck];
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12 sm:space-y-14">
@@ -282,15 +298,21 @@ export function HomeOverview({
           </p>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
           {t.cards.map((card, idx) => {
             const IconComponent = routeIcons[idx] || LayoutGrid;
+            const spanClass =
+              idx < 3
+                ? 'lg:col-span-2'
+                : idx === 4
+                  ? 'sm:col-span-2 lg:col-span-3'
+                  : 'lg:col-span-3';
             return (
               <a
                 key={card.path}
                 href={card.path}
                 onClick={(e) => handleRouteClick(e, card.path)}
-                className="group p-5 rounded-xl bg-white dark:bg-[#13161C] border border-slate-200 dark:border-[#232732] hover:border-blue-500/60 dark:hover:border-blue-400/60 transition-colors duration-150 flex flex-col justify-between"
+                className={`${spanClass} group p-5 rounded-xl bg-white dark:bg-[#13161C] border border-slate-200 dark:border-[#232732] hover:border-blue-500/60 dark:hover:border-blue-400/60 transition-colors duration-150 flex flex-col justify-between`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">

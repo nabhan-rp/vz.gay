@@ -78,6 +78,7 @@ export function TopBar({
   }[] = [
     { view: 'services', path: '/services', label: navCopy.services },
     { view: 'desk', path: '/desk', label: navCopy.vzDesk },
+    { view: 'edu', path: '/edu', label: navCopy.vzEdu },
     { view: 'live_domains', path: '/live-domains', label: navCopy.liveApps },
     { view: 'about', path: '/about', label: navCopy.infrastructure },
   ];
@@ -120,11 +121,13 @@ export function TopBar({
         ? navCopy.services
         : route.view === 'desk'
           ? navCopy.vzDesk
-          : route.view === 'live_domains'
-            ? navCopy.liveApps
-            : route.view === 'legal'
-              ? navCopy.legal
-              : navCopy.infrastructure;
+          : route.view === 'edu'
+            ? navCopy.vzEdu
+            : route.view === 'live_domains'
+              ? navCopy.liveApps
+              : route.view === 'legal'
+                ? navCopy.legal
+                : navCopy.infrastructure;
 
   return (
     <>

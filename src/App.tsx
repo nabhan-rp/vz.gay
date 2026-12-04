@@ -22,6 +22,11 @@ const LazyVzDeskSection = lazy(async () => {
   return { default: mod.VzDeskSection };
 });
 
+const LazyVzEduSection = lazy(async () => {
+  const mod = await import('./components/VzEduSection');
+  return { default: mod.VzEduSection };
+});
+
 const LazyLiveAndDomainsSection = lazy(async () => {
   const mod = await import('./components/LiveAndDomainsSection');
   return { default: mod.LiveAndDomainsSection };
@@ -83,6 +88,8 @@ export default function App() {
           : `${catLabel} · ${t.directory.sectionTitle} — vz.gay`;
     } else if (route.view === 'desk') {
       pageTitle = `${t.vzDesk.sectionTitle} — vz.gay`;
+    } else if (route.view === 'edu') {
+      pageTitle = `${t.vzEdu.sectionTitle} — vz.gay`;
     } else if (route.view === 'live_domains') {
       pageTitle = `${t.liveAndDomains.sectionTitle} — vz.gay`;
     } else if (route.view === 'about') {
@@ -160,6 +167,14 @@ export default function App() {
               />
             )}
 
+            {route.view === 'edu' && (
+              <LazyVzEduSection
+                lang={lang}
+                searchQuery={searchQuery}
+                onSelectService={handleSelectService}
+              />
+            )}
+
             {route.view === 'live_domains' && (
               <LazyLiveAndDomainsSection lang={lang} />
             )}
@@ -187,6 +202,7 @@ export default function App() {
       <ServiceModal
         service={selectedService}
         lang={lang}
+        onNavigate={navigate}
         onClose={() => setSelectedService(null)}
       />
 

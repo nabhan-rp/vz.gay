@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { DirectoryFilter } from '../components/ServiceDirectory';
 
-export type RouteView = 'home' | 'services' | 'desk' | 'live_domains' | 'about' | 'legal';
+export type RouteView = 'home' | 'services' | 'desk' | 'edu' | 'live_domains' | 'about' | 'legal';
 export type LegalTab = 'terms' | 'privacy' | 'abuse';
 
 export interface ParsedRoute {
@@ -55,6 +55,10 @@ export function parsePathname(rawPathname: string): ParsedRoute {
 
   if (clean === '/desk' || clean === '/vz-desk') {
     return { view: 'desk', filter: 'all', legalTab: 'terms', pathname: '/desk' };
+  }
+
+  if (clean === '/edu' || clean === '/vz-edu' || clean === '/wiyatax') {
+    return { view: 'edu', filter: 'all', legalTab: 'terms', pathname: '/edu' };
   }
 
   if (clean === '/live-domains' || clean === '/live' || clean === '/domains') {

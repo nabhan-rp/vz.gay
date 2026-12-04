@@ -7,10 +7,11 @@ import { ServiceIcon } from './ServiceIcon';
 interface ServiceModalProps {
   service: VzService | null;
   lang: Language;
+  onNavigate?: (to: string) => void;
   onClose: () => void;
 }
 
-export function ServiceModal({ service, lang, onClose }: ServiceModalProps) {
+export function ServiceModal({ service, lang, onNavigate, onClose }: ServiceModalProps) {
   const [copiedText, setCopiedText] = useState<string | null>(null);
   const t = UI_COPY[lang];
 
@@ -341,15 +342,32 @@ export function ServiceModal({ service, lang, onClose }: ServiceModalProps) {
           >
             {t.serviceModal.close}
           </button>
-          <a
-            href={launchHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 rounded-lg transition-colors whitespace-nowrap shrink-0"
-          >
-            <span>{t.serviceModal.launchLive}</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </a>
+          {service.internalRoute && onNavigate ? (
+            <button
+              type="button"
+              onClick={() => {
+                const target = service.internalRoute!;
+                onClose();
+                onNavigate(target);
+              }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>
+                {t.serviceModal.openHubPage} ({service.internalRoute})
+              </span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          ) : (
+            <a
+              href={launchHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>{t.serviceModal.launchLive}</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          )}
         </div>
       </div>
     </div>

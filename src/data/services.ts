@@ -113,6 +113,7 @@ export interface VzService {
   id: string;
   primaryDomain: string;
   launchUrl?: string;
+  internalRoute?: string;
   altDomains?: string[];
   category: ServiceCategory;
   secondaryCategories?: ServiceCategory[];
@@ -542,6 +543,181 @@ export function deskToolToService(tool: VzDeskTool): VzService {
   };
 }
 
+export type VzEduModuleGroupId = 'lms_academic' | 'learning_hub';
+
+export interface VzEduModule {
+  id: string;
+  domain: string;
+  livePreviewDomain?: string;
+  livePreviewAltDomain?: string;
+  group: VzEduModuleGroupId;
+  status: ServiceStatus;
+  iconName: ServiceIconName;
+  name: {
+    id: string;
+    en: string;
+  };
+  reference: {
+    id: string;
+    en: string;
+  };
+  description: {
+    id: string;
+    en: string;
+  };
+  scopeNote: {
+    id: string;
+    en: string;
+  };
+}
+
+export const VZ_EDU_MODULES: VzEduModule[] = [
+  {
+    id: 'edu-wiyataxlms',
+    domain: 'lms.vz.gay',
+    livePreviewDomain: 'wiyataxlms.code.vz.gay',
+    livePreviewAltDomain: 'wiyataxlms.orgz.top',
+    group: 'lms_academic',
+    status: 'coming_soon',
+    iconName: 'graduation-cap',
+    name: {
+      id: 'WiyataxLMS (Edisi SaaS VZ Edu)',
+      en: 'WiyataxLMS (VZ Edu SaaS Edition)',
+    },
+    reference: {
+      id: 'Portal Akademik & LMS Multi-Tenant di Dalam VZ Edu',
+      en: 'Multi-Tenant Academic Portal & LMS Inside VZ Edu',
+    },
+    description: {
+      id: 'Edisi SaaS Cloud terkelola dari WiyataxLMS di dalam payung VZ Edu (lms.vz.gay) yang menghimpun PPDB Online, Rapor Digital, Portal Siswa & Guru, Theme Studio white-label, AI FAQ, serta Open API. Demo aktif & versi kode mandiri sudah tersedia di wiyataxlms.code.vz.gay.',
+      en: 'Managed Cloud SaaS edition of WiyataxLMS inside the VZ Edu umbrella (lms.vz.gay), uniting Online Admissions (PPDB), Digital Gradebook, Student & Faculty Portal, white-label Theme Studio, AI FAQ, and Open API. The live demo & self-hosted preview is already accessible at wiyataxlms.code.vz.gay.',
+    },
+    scopeNote: {
+      id: 'SaaS lms.vz.gay: Segera Hadir · Demo aktif: wiyataxlms.code.vz.gay & wiyataxlms.orgz.top',
+      en: 'lms.vz.gay SaaS: Coming Soon · Live preview: wiyataxlms.code.vz.gay & wiyataxlms.orgz.top',
+    },
+  },
+  {
+    id: 'edu-institutions',
+    domain: 'edu.vz.gay/console',
+    group: 'lms_academic',
+    status: 'coming_soon',
+    iconName: 'building-2',
+    name: {
+      id: 'Konsol Institusi & Multi-Tenant',
+      en: 'Institutional Console & Multi-Tenant',
+    },
+    reference: {
+      id: 'Manajemen Sekolah, Kampus, Peran & Domain Kustom (*.edu.vz.gay)',
+      en: 'School & Campus Provisioning, Roles & Custom Domains (*.edu.vz.gay)',
+    },
+    description: {
+      id: 'Konsol onboarding terpadu bagi sekolah, kampus, dan lembaga pelatihan untuk memprovisikan tenant WiyataxLMS, mengatur domain kustom (*.edu.vz.gay), serta mengelola hak akses Admin, Guru, Siswa, dan Orang Tua berbasis Auth0 SSO.',
+      en: 'Centralized onboarding console for schools, campuses, and training centers to provision WiyataxLMS tenants, map custom subdomains (*.edu.vz.gay), and manage Admin, Teacher, Student, and Guardian roles via Auth0 SSO.',
+    },
+    scopeNote: {
+      id: 'Isolasi data per institusi · Autentikasi accounts.vz.gay & cadangan terenkripsi',
+      en: 'Per-institution tenant isolation · accounts.vz.gay SSO & encrypted backups',
+    },
+  },
+  {
+    id: 'edu-courses',
+    domain: 'edu.vz.gay/courses',
+    group: 'learning_hub',
+    status: 'coming_soon',
+    iconName: 'book-marked',
+    name: {
+      id: 'Kurikulum & Kelas Terbuka VZ Edu',
+      en: 'VZ Edu Courses & Open Curriculum',
+    },
+    reference: {
+      id: 'Jalur Belajar Mandiri, Modul Interaktif & Kuis Terpadu',
+      en: 'Self-Paced Learning Tracks, Modular Lessons & Quizzes',
+    },
+    description: {
+      id: 'Ruang penyusunan silabus, modul pembelajaran modular, dan kuis interaktif lintas bidang yang terhubung dengan dokumen VZ Docs, presentasi VZ Presentations, serta katalog VZ Books & VZ Library.',
+      en: 'Structured syllabus builder, modular courseware, and interactive assessments integrated with VZ Docs notes, VZ Presentations decks, and VZ Books & VZ Library catalogs.',
+    },
+    scopeNote: {
+      id: 'Sinkronisasi materi VZ Desk (.md, PDF, slide) & publikasi terbuka',
+      en: 'Synced with VZ Desk courseware (.md, PDF, decks) & open publishing',
+    },
+  },
+  {
+    id: 'edu-credentials',
+    domain: 'edu.vz.gay/verify',
+    group: 'learning_hub',
+    status: 'coming_soon',
+    iconName: 'clipboard-list',
+    name: {
+      id: 'Sertifikat & Verifikasi Akademik',
+      en: 'Certificates & Academic Verification',
+    },
+    reference: {
+      id: 'Penerbitan Sertifikat Digital, Transkrip PDF & Tautan Validasi',
+      en: 'Digital Certificates, PDF Transcripts & Public Verification Links',
+    },
+    description: {
+      id: 'Layanan penerbitan sertifikat kelulusan, rapor digital, dan transkrip pembelajaran yang dapat diverifikasi secara publik melalui tautan pendek beridentitas institusi.',
+      en: 'Digital course completion certificates, academic gradebook reports, and verifiable credential pages backed by institutional validation links.',
+    },
+    scopeNote: {
+      id: 'Ekspor PDF/CSV standar · Terhubung dengan rapor WiyataxLMS & VZ Edu',
+      en: 'Standard PDF/CSV exports · Connected with WiyataxLMS gradebook & VZ Edu',
+    },
+  },
+];
+
+export function eduModuleToService(mod: VzEduModule): VzService {
+  const liveChildren: LiveChildApp[] | undefined = mod.livePreviewDomain
+    ? [
+        {
+          name: 'WiyataxLMS (Live Demo & Self-Hosted Preview)',
+          domain: mod.livePreviewDomain,
+          altDomain: mod.livePreviewAltDomain,
+          kind: 'demo',
+          description: {
+            id: 'Demo aktif WiyataxLMS di bawah ekosistem VZ Edu & Codeplace yang sudah dapat dicoba sekarang',
+            en: 'Live interactive WiyataxLMS preview under VZ Edu & Codeplace ready to explore right now',
+          },
+        },
+      ]
+    : undefined;
+
+  return {
+    id: mod.id,
+    primaryDomain: mod.domain,
+    altDomains: mod.livePreviewDomain
+      ? [mod.livePreviewDomain, ...(mod.livePreviewAltDomain ? [mod.livePreviewAltDomain] : [])]
+      : undefined,
+    internalRoute: '/edu',
+    category: 'education',
+    status: mod.status,
+    iconName: mod.iconName,
+    name: mod.name,
+    shortType: mod.reference,
+    description: mod.description,
+    liveChildren,
+    architectureNotes: {
+      id: `STATUS: SEGERA HADIR (COMING SOON) sebagai bagian dari payung VZ Edu (edu.vz.gay). ${mod.scopeNote.id}. Terintegrasi dengan identitas tunggal accounts.vz.gay dan direncanakan terhubung penuh dengan suite VZ Desk serta layanan edukasi ekosistem vz.gay.`,
+      en: `STATUS: COMING SOON as part of the VZ Edu umbrella (edu.vz.gay). ${mod.scopeNote.en}. Planned to integrate with unified accounts.vz.gay SSO, the VZ Desk productivity suite, and connected education apps across vz.gay.`,
+    },
+    highlights: [
+      {
+        label: { id: 'Payung Layanan & Status', en: 'Parent Hub & Status' },
+        value: {
+          id: 'VZ Edu (edu.vz.gay) · Status: Segera Hadir (Belum Tersedia)',
+          en: 'VZ Edu (edu.vz.gay) · Status: Coming Soon (Not Yet Available)',
+        },
+      },
+      {
+        label: { id: 'Cakupan & Integrasi', en: 'Scope & Integration' },
+        value: mod.scopeNote,
+      },
+    ],
+  };
+}
+
 export const VZ_SERVICES: VzService[] = [
   {
     id: 'search',
@@ -666,6 +842,80 @@ export const VZ_SERVICES: VzService[] = [
     },
   },
   {
+    id: 'edu',
+    primaryDomain: 'edu.vz.gay',
+    altDomains: ['lms.vz.gay'],
+    internalRoute: '/edu',
+    category: 'education',
+    status: 'coming_soon',
+    iconName: 'graduation-cap',
+    name: {
+      id: 'VZ Edu',
+      en: 'VZ Edu',
+    },
+    shortType: {
+      id: 'Payung Edukasi, Pembelajaran & WiyataxLMS SaaS (Segera Hadir)',
+      en: 'Education Hub, Learning Suite & WiyataxLMS SaaS (Coming Soon)',
+    },
+    description: {
+      id: '[SEGERA HADIR — BELUM TERSEDIA] Payung layanan edukasi dan pembelajaran terpadu di edu.vz.gay yang menaungi WiyataxLMS edisi SaaS terkelola (lms.vz.gay), kurikulum & kelas daring, verifikasi sertifikat, konsol institusi multi-tenant, serta tautan lintas aplikasi edukasi vz.gay.',
+      en: '[COMING SOON — NOT YET AVAILABLE] Unified education and learning umbrella at edu.vz.gay housing the managed WiyataxLMS SaaS edition (lms.vz.gay), open courses & curriculum tools, verifiable academic credentials, a multi-tenant institutional console, and connected vz.gay learning platforms.',
+    },
+    clientDomainPatterns: [
+      'edu.vz.gay',
+      'lms.vz.gay',
+      '*.edu.vz.gay',
+      'wiyataxlms.code.vz.gay',
+      'wiyataxlms.orgz.top',
+    ],
+    liveChildren: [
+      {
+        name: 'WiyataxLMS',
+        domain: 'wiyataxlms.code.vz.gay',
+        altDomain: 'wiyataxlms.orgz.top',
+        kind: 'demo',
+        description: {
+          id: 'Portal akademik & LMS white-label multi-tenant di dalam VZ Edu (PPDB Online, Rapor Digital, Portal Siswa, Theme Studio, AI FAQ, Open API) — demo aktif tersedia sembari edisi SaaS lms.vz.gay disiapkan',
+          en: 'Multi-tenant white-label academic portal & LMS inside VZ Edu (Online PPDB, Digital Gradebook, Student Portal, Theme Studio, AI FAQ, Open API) — live preview available while lms.vz.gay SaaS is in preparation',
+        },
+      },
+    ],
+    architectureNotes: {
+      id: 'STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara penuh di edu.vz.gay dan lms.vz.gay). VZ Edu dirancang sebagai payung utama ekosistem edukasi vz.gay yang mengintegrasikan WiyataxLMS (lms.vz.gay untuk SaaS terkelola, dengan pratinjau aktif di wiyataxlms.code.vz.gay / wiyataxlms.orgz.top), konsol sekolah/kampus (*.edu.vz.gay), kurikulum terbuka, sertifikat terverifikasi, serta koneksi ke Mari Menulis, VZ Green, VZ Books, VZ Library, VZ Journal, dan VZ Desk.',
+      en: 'STATUS: COMING SOON (not yet publicly launched on edu.vz.gay or lms.vz.gay). VZ Edu is planned as the unified vz.gay education hub uniting WiyataxLMS (lms.vz.gay managed SaaS, with its live preview already running at wiyataxlms.code.vz.gay / wiyataxlms.orgz.top), institutional workspaces (*.edu.vz.gay), open courses, verifiable credentials, and connected education platforms including Mari Menulis, VZ Green, VZ Books, VZ Library, VZ Journal, and VZ Desk.',
+    },
+    highlights: [
+      {
+        label: { id: 'Status Ketersediaan', en: 'Availability Status' },
+        value: {
+          id: 'Segera Hadir (Coming Soon) — edu.vz.gay & lms.vz.gay sedang dalam tahap cetak biru; pratinjau WiyataxLMS sudah dapat dicoba langsung',
+          en: 'Coming Soon — edu.vz.gay & lms.vz.gay are in blueprint phase; the live WiyataxLMS preview is available to explore now',
+        },
+      },
+      {
+        label: { id: 'WiyataxLMS di Dalam VZ Edu', en: 'WiyataxLMS Inside VZ Edu' },
+        value: {
+          id: 'lms.vz.gay (SaaS terkelola, Segera Hadir) · Pratinjau aktif di wiyataxlms.code.vz.gay & wiyataxlms.orgz.top (PPDB, Rapor Digital, CMS, AI FAQ, Open API)',
+          en: 'lms.vz.gay (Managed SaaS, Coming Soon) · Live preview at wiyataxlms.code.vz.gay & wiyataxlms.orgz.top (PPDB, Gradebook, CMS, AI FAQ, Open API)',
+        },
+      },
+      {
+        label: { id: 'Modul Payung VZ Edu', en: 'Planned VZ Edu Umbrella Modules' },
+        value: {
+          id: 'WiyataxLMS SaaS · Konsol Institusi (*.edu.vz.gay) · Kurikulum & Kelas Terbuka · Sertifikat & Verifikasi Akademik',
+          en: 'WiyataxLMS SaaS · Institutional Console (*.edu.vz.gay) · Open Courses & Curriculum · Verifiable Academic Credentials',
+        },
+      },
+      {
+        label: { id: 'Koneksi Ekosistem & SSO', en: 'Ecosystem & SSO Integration' },
+        value: {
+          id: 'Autentikasi tunggal accounts.vz.gay · Terhubung dengan VZ Desk, Mari Menulis, VZ Green, VZ Books, VZ Library & VZ Journal',
+          en: 'Unified accounts.vz.gay SSO · Connected with VZ Desk, Mari Menulis, VZ Green, VZ Books, VZ Library & VZ Journal',
+        },
+      },
+    ],
+  },
+  {
     id: 'wiyataxlms',
     primaryDomain: 'wiyataxlms.code.vz.gay',
     altDomains: ['wiyataxlms.orgz.top'],
@@ -685,8 +935,8 @@ export const VZ_SERVICES: VzService[] = [
       en: 'Multi-tenant white-label academic portal & LMS platform ready for Self-Hosted or SaaS Cloud with Online Admissions (PPDB), Digital Gradebook, Student Portal, Theme Studio, AI FAQ, and Open API.',
     },
     architectureNotes: {
-      id: 'Demo aktif di *.code.vz.gay dengan domain alias wiyataxlms.orgz.top.',
-      en: 'Active demo service under *.code.vz.gay with live alias domain wiyataxlms.orgz.top.',
+      id: 'Demo aktif di *.code.vz.gay dengan domain alias wiyataxlms.orgz.top. Merupakan bagian inti dari ekosistem VZ Edu (edu.vz.gay) dengan rencana edisi SaaS Cloud terkelola di lms.vz.gay (Segera Hadir).',
+      en: 'Active demo service under *.code.vz.gay with live alias domain wiyataxlms.orgz.top. Part of the upcoming VZ Edu umbrella (edu.vz.gay) with a planned managed Cloud SaaS edition at lms.vz.gay (Coming Soon).',
     },
   },
   {
@@ -2443,6 +2693,22 @@ export const CLIENT_DOMAIN_MATRIX = [
     patterns: ['video.vz.gay'],
     routingNoteId: 'Segera Hadir — R2 Presigned Upload + D1 + Multi-Storage (Nostr/Blossom/Odysee) + WebCodecs/Containers FFmpeg HLS',
     routingNoteEn: 'Coming Soon — R2 Presigned Upload + D1 + Multi-Storage (Nostr/Blossom/Odysee) + WebCodecs/Containers FFmpeg HLS',
+  },
+  {
+    service: 'edu.vz.gay / lms.vz.gay (Segera Hadir)',
+    roleId: 'VZ Edu Hub & WiyataxLMS SaaS Terkelola',
+    roleEn: 'VZ Edu Hub & Managed WiyataxLMS SaaS',
+    patterns: [
+      'edu.vz.gay',
+      'lms.vz.gay',
+      '*.edu.vz.gay',
+      'wiyataxlms.code.vz.gay (Live Demo)',
+      'wiyataxlms.orgz.top (Mirror)',
+    ],
+    routingNoteId:
+      'Segera Hadir — Payung edukasi edu.vz.gay & edisi SaaS WiyataxLMS di lms.vz.gay; pratinjau WiyataxLMS sudah aktif di wiyataxlms.code.vz.gay',
+    routingNoteEn:
+      'Coming Soon — edu.vz.gay education hub & managed WiyataxLMS SaaS on lms.vz.gay; live WiyataxLMS preview already running at wiyataxlms.code.vz.gay',
   },
   {
     service: 'nurdb.vz.gay (Segera Hadir)',
