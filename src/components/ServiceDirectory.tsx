@@ -230,14 +230,16 @@ export function ServiceDirectory({
 
               if (isDirectLive) {
                 return (
-                  <a
+                  <div
                     key={service.id}
-                    href={targetHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-[#13161C] border border-slate-200 dark:border-[#232732] hover:border-blue-500/60 dark:hover:border-blue-400/60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                    className="group flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-[#13161C] border border-slate-200 dark:border-[#232732] hover:border-blue-500/60 dark:hover:border-blue-400/60 transition-colors duration-150"
                   >
-                    <div>
+                    <a
+                      href={targetHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-lg"
+                    >
                       <div className="flex items-start justify-between gap-4">
                         <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                           <ServiceIcon name={service.iconName} />
@@ -245,7 +247,7 @@ export function ServiceDirectory({
                         <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors shrink-0" />
                       </div>
 
-                      <h3 className="mt-4 font-display text-lg font-semibold text-slate-900 dark:text-white tracking-tight">
+                      <h3 className="mt-4 font-display text-lg font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors tracking-tight">
                         {service.name[lang]}
                       </h3>
                       <p className="mt-0.5 font-mono text-xs text-blue-600 dark:text-blue-400">
@@ -255,24 +257,56 @@ export function ServiceDirectory({
                           : ''}
                       </p>
 
-                      <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                      <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                         <span className="font-medium text-emerald-700 dark:text-emerald-400">
                           {statusText}
                         </span>
                         <span aria-hidden="true">·</span>
                         <span>{service.shortType[lang]}</span>
+                        {domainCount > 0 && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span>
+                              {domainCount} {t.clientDomainsCount}
+                            </span>
+                          </>
+                        )}
+                        {liveChildrenCount > 0 && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="text-emerald-700 dark:text-emerald-400 font-medium">
+                              {liveChildrenCount} {t.liveAppsCount}
+                            </span>
+                          </>
+                        )}
                       </div>
 
                       <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                         {service.description[lang]}
                       </p>
-                    </div>
+                    </a>
 
-                    <div className="mt-5 pt-4 border-t border-slate-100 dark:border-[#1E232D] flex items-center justify-between text-xs font-medium text-blue-600 dark:text-blue-400">
-                      <span>{t.openService}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    <div className="mt-5 pt-4 border-t border-slate-100 dark:border-[#1E232D] flex items-center justify-between gap-3 text-xs">
+                      <a
+                        href={targetHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-medium text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
+                      >
+                        <span>{t.openService}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+
+                      <button
+                        type="button"
+                        onClick={() => onSelectService(service)}
+                        className="inline-flex items-center gap-1 font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
+                      >
+                        <Info className="w-3.5 h-3.5" />
+                        <span>{t.inspectService}</span>
+                      </button>
                     </div>
-                  </a>
+                  </div>
                 );
               }
 

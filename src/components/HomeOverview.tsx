@@ -242,26 +242,39 @@ export function HomeOverview({
                 const targetHref = svc.launchUrl || `https://${svc.primaryDomain}`;
                 if (isDirectLive) {
                   return (
-                    <a
+                    <div
                       key={svc.id}
-                      href={targetHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-4 rounded-lg bg-[#FAFAFA] dark:bg-[#0E1117] border border-slate-200 dark:border-[#232732] hover:border-blue-500/60 transition-colors flex items-start justify-between gap-3"
+                      className="rounded-lg bg-[#FAFAFA] dark:bg-[#0E1117] border border-slate-200 dark:border-[#232732] hover:border-blue-500/60 dark:hover:border-blue-400/60 transition-colors flex items-stretch justify-between overflow-hidden"
                     >
-                      <div className="min-w-0">
-                        <div className="font-display text-sm font-semibold text-slate-900 dark:text-white truncate">
-                          {svc.name[lang]}
+                      <a
+                        href={targetHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex-1 min-w-0 p-4 flex items-start justify-between gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600"
+                      >
+                        <div className="min-w-0">
+                          <div className="font-display text-sm font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
+                            {svc.name[lang]}
+                          </div>
+                          <div className="font-mono text-xs text-blue-600 dark:text-blue-400 truncate">
+                            {svc.primaryDomain}
+                          </div>
+                          <div className="mt-1 text-xs text-slate-500 dark:text-slate-400 truncate">
+                            {svc.shortType[lang]}
+                          </div>
                         </div>
-                        <div className="font-mono text-xs text-blue-600 dark:text-blue-400 truncate">
-                          {svc.primaryDomain}
-                        </div>
-                        <div className="mt-1 text-xs text-slate-500 dark:text-slate-400 truncate">
-                          {svc.shortType[lang]}
-                        </div>
-                      </div>
-                      <ArrowUpRight className="w-4 h-4 text-slate-400 shrink-0" />
-                    </a>
+                        <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors shrink-0 mt-0.5" />
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => onSelectService(svc)}
+                        aria-label={`${dirCopy.inspectService} ${svc.name[lang]}`}
+                        title={`${dirCopy.inspectService} · ${svc.name[lang]}`}
+                        className="px-3 border-l border-slate-200/80 dark:border-[#232732] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-[#161B24] transition-colors flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600"
+                      >
+                        <Info className="w-4 h-4" />
+                      </button>
+                    </div>
                   );
                 }
                 return (
@@ -451,6 +464,13 @@ export function HomeOverview({
                     <p className="mt-0.5 font-mono text-xs text-blue-600 dark:text-blue-400">
                       {domainLine}
                     </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                      <span className="font-medium text-emerald-700 dark:text-emerald-400">
+                        {dirCopy.statusLabels.live}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{service.shortType[lang]}</span>
+                    </div>
                     <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                       {service.description[lang]}
                     </p>
@@ -460,30 +480,30 @@ export function HomeOverview({
                     <span className="font-medium text-blue-600 dark:text-blue-400 truncate pr-2">
                       {dirCopy.viewInfoAndOpen}
                     </span>
-                    <span className="font-medium text-emerald-700 dark:text-emerald-400 shrink-0">
-                      {dirCopy.statusLabels.live}
-                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
                   </div>
                 </button>
               );
             }
 
             return (
-              <a
+              <div
                 key={service.id}
-                href={targetHref}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="group p-5 rounded-xl bg-white dark:bg-[#13161C] border border-slate-200 dark:border-[#232732] hover:border-blue-500/60 dark:hover:border-blue-400/60 transition-colors flex flex-col justify-between"
               >
-                <div>
+                <a
+                  href={targetHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-lg"
+                >
                   <div className="flex items-start justify-between gap-3">
                     <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                       <ServiceIcon name={service.iconName} className="w-4 h-4" />
                     </div>
                     <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors shrink-0" />
                   </div>
-                  <h3 className="mt-3.5 font-display text-base font-semibold text-slate-900 dark:text-white">
+                  <h3 className="mt-3.5 font-display text-base font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                     {service.name[lang]}
                   </h3>
                   <p className="mt-0.5 font-mono text-xs text-blue-600 dark:text-blue-400">
@@ -492,18 +512,39 @@ export function HomeOverview({
                       ? ` · ${service.altDomains[0]}`
                       : ''}
                   </p>
+                  <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                    <span className="font-medium text-emerald-700 dark:text-emerald-400">
+                      {dirCopy.statusLabels.live}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>{service.shortType[lang]}</span>
+                  </div>
                   <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                     {service.description[lang]}
                   </p>
-                </div>
+                </a>
 
-                <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#1E232D] flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                  <span className="truncate pr-2">{service.shortType[lang]}</span>
-                  <span className="font-medium text-emerald-700 dark:text-emerald-400 shrink-0">
-                    {dirCopy.statusLabels.live}
-                  </span>
+                <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#1E232D] flex items-center justify-between gap-3 text-xs">
+                  <a
+                    href={targetHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-medium text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
+                  >
+                    <span>{dirCopy.openService}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => onSelectService(service)}
+                    className="inline-flex items-center gap-1 font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
+                  >
+                    <Info className="w-3.5 h-3.5" />
+                    <span>{dirCopy.inspectService}</span>
+                  </button>
                 </div>
-              </a>
+              </div>
             );
           })}
         </div>

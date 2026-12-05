@@ -33,7 +33,7 @@ export const UI_COPY = {
     directory: {
       sectionTitle: 'Direktori Layanan Ekosistem',
       sectionSubtitle:
-        'Layanan aktif dapat dibuka langsung. Layanan yang masih dalam pengembangan menampilkan rincian fungsi, arsitektur, dan pemetaan domain klien.',
+        'Layanan aktif dapat dibuka langsung atau ditinjau spesifikasinya melalui tombol Rincian. Layanan yang masih dalam pengembangan menampilkan rincian fungsi, arsitektur, dan pemetaan domain klien.',
       tabs: {
         all: 'Semua',
         live: 'Sudah Tersedia',
@@ -53,6 +53,7 @@ export const UI_COPY = {
       viewInfoAndOpen: 'Lihat Info & Buka',
       verifyAgeToOpen: 'Verifikasi 21+ untuk Membuka',
       viewDetails: 'Lihat Rincian',
+      inspectService: 'Rincian',
       clientDomainsCount: 'domain klien',
       liveAppsCount: 'aplikasi aktif',
       sponsoredBy: 'Sponsor:',
@@ -262,7 +263,7 @@ export const UI_COPY = {
     directory: {
       sectionTitle: 'Ecosystem Service Directory',
       sectionSubtitle:
-        'Live services open directly. Services currently in development open a specification sheet detailing capabilities, architecture, and client domain options.',
+        'Live services can be opened directly or inspected via their Details button. Services currently in development open a specification sheet detailing capabilities, architecture, and client domain options.',
       tabs: {
         all: 'All',
         live: 'Available Now',
@@ -282,6 +283,7 @@ export const UI_COPY = {
       viewInfoAndOpen: 'View Info & Open',
       verifyAgeToOpen: 'Verify 21+ to Open',
       viewDetails: 'View Details',
+      inspectService: 'Details',
       clientDomainsCount: 'client domains',
       liveAppsCount: 'live apps',
       sponsoredBy: 'Sponsor:',
