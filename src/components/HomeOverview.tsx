@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Globe,
   GraduationCap,
+  Info,
   LayoutGrid,
   ShieldCheck,
 } from 'lucide-react';
@@ -234,9 +235,12 @@ export function HomeOverview({
           ) : (
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
               {instantMatches.map((svc) => {
-                const isLive = svc.status === 'live' && !svc.ageRestricted;
+                const isDirectLive =
+                  svc.status === 'live' && !svc.ageRestricted && !svc.openModalBeforeLaunch;
+                const isLiveModal =
+                  svc.status === 'live' && !svc.ageRestricted && Boolean(svc.openModalBeforeLaunch);
                 const targetHref = svc.launchUrl || `https://${svc.primaryDomain}`;
-                if (isLive) {
+                if (isDirectLive) {
                   return (
                     <a
                       key={svc.id}
@@ -265,20 +269,34 @@ export function HomeOverview({
                     key={svc.id}
                     type="button"
                     onClick={() => onSelectService(svc)}
-                    className="text-left p-4 rounded-lg bg-[#FAFAFA] dark:bg-[#0E1117] border border-slate-200 dark:border-[#232732] hover:border-slate-300 dark:hover:border-[#343B4C] transition-colors flex items-start justify-between gap-3 cursor-pointer"
+                    className={`text-left p-4 rounded-lg bg-[#FAFAFA] dark:bg-[#0E1117] border border-slate-200 dark:border-[#232732] transition-colors flex items-start justify-between gap-3 cursor-pointer ${
+                      isLiveModal
+                        ? 'hover:border-blue-500/60'
+                        : 'hover:border-slate-300 dark:hover:border-[#343B4C]'
+                    }`}
                   >
                     <div className="min-w-0">
                       <div className="font-display text-sm font-semibold text-slate-900 dark:text-white truncate">
                         {svc.name[lang]}
                       </div>
-                      <div className="font-mono text-xs text-slate-500 dark:text-slate-400 truncate">
+                      <div
+                        className={`font-mono text-xs truncate ${
+                          isLiveModal
+                            ? 'text-blue-600 dark:text-blue-400'
+                            : 'text-slate-500 dark:text-slate-400'
+                        }`}
+                      >
                         {svc.primaryDomain}
                       </div>
                       <div className="mt-1 text-xs text-slate-500 dark:text-slate-400 truncate">
                         {svc.shortType[lang]}
                       </div>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                    {isLiveModal ? (
+                      <Info className="w-4 h-4 text-blue-500 shrink-0" />
+                    ) : (
+                      <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                    )}
                   </button>
                 );
               })}
@@ -407,6 +425,49 @@ export function HomeOverview({
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {paginatedLiveServices.map((service) => {
             const targetHref = service.launchUrl || `https://${service.primaryDomain}`;
+            const domainLine =
+              service.altDomains && service.altDomains.length > 0
+                ? `${service.primaryDomain} · ${service.altDomains.join(' · ')}`
+                : service.primaryDomain;
+
+            if (service.openModalBeforeLaunch) {
+              return (
+                <button
+                  key={service.id}
+                  type="button"
+                  onClick={() => onSelectService(service)}
+                  className="group text-left p-5 rounded-xl bg-white dark:bg-[#13161C] border border-slate-200 dark:border-[#232732] hover:border-blue-500/60 dark:hover:border-blue-400/60 transition-colors flex flex-col justify-between cursor-pointer"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                        <ServiceIcon name={service.iconName} className="w-4 h-4" />
+                      </div>
+                      <Info className="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors shrink-0" />
+                    </div>
+                    <h3 className="mt-3.5 font-display text-base font-semibold text-slate-900 dark:text-white">
+                      {service.name[lang]}
+                    </h3>
+                    <p className="mt-0.5 font-mono text-xs text-blue-600 dark:text-blue-400">
+                      {domainLine}
+                    </p>
+                    <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {service.description[lang]}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#1E232D] flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                    <span className="font-medium text-blue-600 dark:text-blue-400 truncate pr-2">
+                      {dirCopy.viewInfoAndOpen}
+                    </span>
+                    <span className="font-medium text-emerald-700 dark:text-emerald-400 shrink-0">
+                      {dirCopy.statusLabels.live}
+                    </span>
+                  </div>
+                </button>
+              );
+            }
+
             return (
               <a
                 key={service.id}

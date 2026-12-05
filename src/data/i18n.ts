@@ -50,6 +50,7 @@ export const UI_COPY = {
         coming_soon: 'Segera Hadir (Belum Tersedia)',
       },
       openService: 'Buka Layanan',
+      viewInfoAndOpen: 'Lihat Info & Buka',
       verifyAgeToOpen: 'Verifikasi 21+ untuk Membuka',
       viewDetails: 'Lihat Rincian',
       clientDomainsCount: 'domain klien',
@@ -134,7 +135,7 @@ export const UI_COPY = {
     liveAndDomains: {
       sectionTitle: 'Aplikasi Aktif & Peta Domain Klien',
       sectionSubtitle:
-        'Platform inti seperti VZ Desk (+ view.vz.gay & pub.vz.gay), VZ Games, VZ Play, VZ App Hub, VZ Builder, Go-Blog, Blog Resmi VZ, VZ Business, VZ Codeplace, WonderPlace, VZ AI, VZ Support, VZ Menfess, VZ Ads, dan VZ Green kini sudah aktif bersama peta domain kustom pengguna.',
+        'Platform inti seperti VZ Desk (+ view.vz.gay & pub.vz.gay), VZ RTC (rtc.vz.gay · Talk, Room & Cast), VZ Games, VZ Play, VZ App Hub, VZ Builder, Go-Blog, Blog Resmi VZ, VZ Business, VZ Codeplace, WonderPlace, VZ AI, VZ Support, VZ Menfess, VZ Ads, dan VZ Green kini sudah aktif bersama peta domain kustom pengguna.',
       liveSpotlightTitle: 'Sub-Aplikasi & Publikasi Aktif',
       imageAlt: 'Ruang kerja digital ekosistem vz.gay',
       imageCaption: 'Ekosistem multi-aplikasi vz.gay · Seluruh layanan utama aktif',
@@ -278,6 +279,7 @@ export const UI_COPY = {
         coming_soon: 'Coming Soon (Not Yet Available)',
       },
       openService: 'Open Service',
+      viewInfoAndOpen: 'View Info & Open',
       verifyAgeToOpen: 'Verify 21+ to Open',
       viewDetails: 'View Details',
       clientDomainsCount: 'client domains',
@@ -362,7 +364,7 @@ export const UI_COPY = {
     liveAndDomains: {
       sectionTitle: 'Live Apps & Client Domain Matrix',
       sectionSubtitle:
-        'Core platforms including VZ Desk (+ view.vz.gay & pub.vz.gay), VZ Games, VZ Play, VZ App Hub, VZ Builder, Go-Blog, Official VZ Blog, VZ Business, VZ Codeplace, WonderPlace, VZ AI, VZ Support, VZ Menfess, VZ Ads, and VZ Green are now live alongside multi-domain client routing.',
+        'Core platforms including VZ Desk (+ view.vz.gay & pub.vz.gay), VZ RTC (rtc.vz.gay · Talk, Room & Cast), VZ Games, VZ Play, VZ App Hub, VZ Builder, Go-Blog, Official VZ Blog, VZ Business, VZ Codeplace, WonderPlace, VZ AI, VZ Support, VZ Menfess, VZ Ads, and VZ Green are now live alongside multi-domain client routing.',
       liveSpotlightTitle: 'Live Sub-Apps & Publishing Endpoints',
       imageAlt: 'Digital workspace for vz.gay ecosystem',
       imageCaption: 'vz.gay Multi-App Ecosystem · Core Suites Live',

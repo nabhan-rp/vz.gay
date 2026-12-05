@@ -364,7 +364,11 @@ export function ServiceModal({ service, lang, onNavigate, onClose }: ServiceModa
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
-              <span>{t.serviceModal.launchLive}</span>
+              <span>
+                {service.openModalBeforeLaunch
+                  ? `${t.serviceModal.launchLive} (${service.primaryDomain})`
+                  : t.serviceModal.launchLive}
+              </span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
           )}

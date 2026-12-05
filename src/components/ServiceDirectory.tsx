@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Plus, ShieldAlert } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Info, Plus, ShieldAlert } from 'lucide-react';
 import { UI_COPY, type Language } from '../data/i18n';
 import type { ServiceCategory, VzService } from '../data/services';
 import { ServiceIcon } from './ServiceIcon';
@@ -221,12 +221,14 @@ export function ServiceDirectory({
           <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {paginatedServices.map((service) => {
               const isLive = service.status === 'live' && !service.ageRestricted;
+              const isDirectLive = isLive && !service.openModalBeforeLaunch;
+              const isLiveInfoModal = isLive && Boolean(service.openModalBeforeLaunch);
               const statusText = t.statusLabels[service.status];
               const domainCount = service.clientDomainPatterns?.length ?? 0;
               const liveChildrenCount = service.liveChildren?.length ?? 0;
               const targetHref = service.launchUrl || `https://${service.primaryDomain}`;
 
-              if (isLive) {
+              if (isDirectLive) {
                 return (
                   <a
                     key={service.id}
@@ -282,7 +284,9 @@ export function ServiceDirectory({
                   className={`group text-left flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-[#13161C] border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer ${
                     service.ageRestricted
                       ? 'border-amber-200 dark:border-amber-900/60 hover:border-amber-400 dark:hover:border-amber-700'
-                      : 'border-slate-200 dark:border-[#232732] hover:border-slate-300 dark:hover:border-[#343B4C]'
+                      : isLiveInfoModal
+                        ? 'border-slate-200 dark:border-[#232732] hover:border-blue-500/60 dark:hover:border-blue-400/60'
+                        : 'border-slate-200 dark:border-[#232732] hover:border-slate-300 dark:hover:border-[#343B4C]'
                   }`}
                 >
                   <div>
@@ -291,13 +295,17 @@ export function ServiceDirectory({
                         className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
                           service.ageRestricted
                             ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400'
-                            : 'bg-slate-100 dark:bg-[#1C202B] text-slate-700 dark:text-slate-200'
+                            : isLiveInfoModal
+                              ? 'bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400'
+                              : 'bg-slate-100 dark:bg-[#1C202B] text-slate-700 dark:text-slate-200'
                         }`}
                       >
                         <ServiceIcon name={service.iconName} />
                       </div>
                       {service.ageRestricted ? (
                         <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                      ) : isLiveInfoModal ? (
+                        <Info className="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors shrink-0" />
                       ) : (
                         <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors shrink-0" />
                       )}
@@ -306,7 +314,13 @@ export function ServiceDirectory({
                     <h3 className="mt-4 font-display text-lg font-semibold text-slate-900 dark:text-white tracking-tight">
                       {service.name[lang]}
                     </h3>
-                    <p className="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                    <p
+                      className={`mt-0.5 font-mono text-xs ${
+                        isLiveInfoModal
+                          ? 'text-blue-600 dark:text-blue-400'
+                          : 'text-slate-500 dark:text-slate-400'
+                      }`}
+                    >
                       {service.primaryDomain}
                       {service.altDomains && service.altDomains.length > 0
                         ? ` · ${service.altDomains.join(' · ')}`
@@ -319,9 +333,11 @@ export function ServiceDirectory({
                         className={`font-medium ${
                           service.ageRestricted
                             ? 'text-amber-700 dark:text-amber-400'
-                            : service.status === 'coming_soon'
-                              ? 'text-violet-700 dark:text-violet-400'
-                              : 'text-amber-700 dark:text-amber-400'
+                            : isLiveInfoModal
+                              ? 'text-emerald-700 dark:text-emerald-400'
+                              : service.status === 'coming_soon'
+                                ? 'text-violet-700 dark:text-violet-400'
+                                : 'text-amber-700 dark:text-amber-400'
                         }`}
                       >
                         {service.ageRestricted ? '21+ Gate' : statusText}
@@ -356,15 +372,25 @@ export function ServiceDirectory({
                       className={`font-medium transition-colors ${
                         service.ageRestricted
                           ? 'text-amber-700 dark:text-amber-400'
-                          : 'text-slate-700 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400'
+                          : isLiveInfoModal
+                            ? 'text-blue-600 dark:text-blue-400'
+                            : 'text-slate-700 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400'
                       }`}
                     >
-                      {service.ageRestricted ? t.verifyAgeToOpen : t.viewDetails}
+                      {service.ageRestricted
+                        ? t.verifyAgeToOpen
+                        : isLiveInfoModal
+                          ? t.viewInfoAndOpen
+                          : t.viewDetails}
                     </span>
-                    {service.sponsor && (
-                      <span className="text-slate-400 dark:text-slate-500 truncate">
-                        {t.sponsoredBy} {service.sponsor}
-                      </span>
+                    {isLiveInfoModal ? (
+                      <ArrowUpRight className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+                    ) : (
+                      service.sponsor && (
+                        <span className="text-slate-400 dark:text-slate-500 truncate">
+                          {t.sponsoredBy} {service.sponsor}
+                        </span>
+                      )
                     )}
                   </div>
                 </button>

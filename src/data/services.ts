@@ -116,6 +116,7 @@ export interface VzService {
   primaryDomain: string;
   launchUrl?: string;
   internalRoute?: string;
+  openModalBeforeLaunch?: boolean;
   altDomains?: string[];
   category: ServiceCategory;
   secondaryCategories?: ServiceCategory[];
@@ -2514,62 +2515,93 @@ export const VZ_SERVICES: VzService[] = [
   },
   {
     id: 'realtime-comm-group',
-    primaryDomain: 'talk.vz.gay',
-    altDomains: ['room.vz.gay', 'cast.vz.gay'],
+    primaryDomain: 'rtc.vz.gay',
+    altDomains: ['talk.vz.gay', 'room.vz.gay', 'cast.vz.gay'],
+    openModalBeforeLaunch: true,
     category: 'productivity',
     secondaryCategories: ['media_content', 'system_community', 'web_business'],
-    status: 'coming_soon',
+    status: 'live',
     iconName: 'phone-call',
     name: {
-      id: 'VZ Talk, Room & Cast',
-      en: 'VZ Talk, Room & Cast',
+      id: 'VZ RTC (Talk, Room & Cast)',
+      en: 'VZ RTC (Talk, Room & Cast)',
     },
     shortType: {
-      id: 'Grup Komunikasi Real-Time 3-in-1: Panggilan 1:1, Video Conference 100+ & Podcast Live',
-      en: '3-in-1 Realtime Communication Suite: 1:1 Calls, 100+ Video Rooms & Live Podcasts',
+      id: 'Hub Komunikasi Real-Time 3-in-1: Talk 1:1, Room 100+ & Cast Live',
+      en: '3-in-1 Realtime Communication Hub: Talk 1:1, Room 100+ & Live Cast',
     },
     description: {
-      id: 'Satu grup layanan komunikasi suara dan video real-time terpadu di atas ekosistem Cloudflare Workers, Durable Objects, dan Cloudflare Realtime: mencakup panggilan personal 1-lawan-1 berlatensi rendah (talk.vz.gay), ruang konferensi video grup hingga 100+ peserta tanpa drop FPS (room.vz.gay), serta siaran podcast audio live interaktif ala Spaces dan katalog episode rekaman on-demand (cast.vz.gay).',
-      en: 'Unified 3-in-1 real-time voice, video, and audio broadcasting suite built on Cloudflare Workers, Durable Objects, and Cloudflare Realtime: combining low-latency 1-on-1 personal calls (talk.vz.gay), 100+ participant group video conferencing rooms without FPS drops (room.vz.gay), and interactive live audio spaces plus on-demand podcast episodes (cast.vz.gay).',
+      id: 'Hub layanan komunikasi suara, video, dan podcast real-time yang sudah aktif (Live) di rtc.vz.gay beserta 3 subdomain produksinya: panggilan 1:1 privat berverifikasi Auth0 SSO (talk.vz.gay), ruang konferensi video grup hingga 100+ peserta (room.vz.gay), serta direktori podcast publik, RSS 2.0, dan siaran audio live interaktif (cast.vz.gay).',
+      en: 'Live 3-in-1 real-time voice, video, and podcast hub at rtc.vz.gay uniting its three production subdomains: private 1-on-1 calls with two-way Auth0 SSO verification (talk.vz.gay), 100+ participant group video conferencing rooms (room.vz.gay), and a public podcast directory, open RSS 2.0 feeds, and live audio stage (cast.vz.gay).',
     },
     clientDomainPatterns: [
+      'rtc.vz.gay',
       'talk.vz.gay',
       'room.vz.gay',
       'cast.vz.gay',
     ],
+    liveChildren: [
+      {
+        name: 'VZ Talk',
+        domain: 'talk.vz.gay',
+        kind: 'app',
+        description: {
+          id: 'Panggilan suara & video 1 lawan 1 privat dengan verifikasi dua arah Auth0 SSO serta kontrol kamera dan mikrofon opt-in',
+          en: 'Private 1-on-1 voice & video calling with two-way Auth0 SSO verification and opt-in camera/microphone controls',
+        },
+      },
+      {
+        name: 'VZ Room',
+        domain: 'room.vz.gay',
+        kind: 'app',
+        description: {
+          id: 'Konferensi video grup hingga 100+ peserta dengan nama panggilan tamu, kode PIN, Ruang Tunggu Host, Allowlist Email SSO & berbagi layar',
+          en: 'Group video conferencing for up to 100+ participants with guest nicknames, PIN codes, Host Waiting Room, SSO Email Allowlist & screen sharing',
+        },
+      },
+      {
+        name: 'VZ Cast',
+        domain: 'cast.vz.gay',
+        kind: 'app',
+        description: {
+          id: 'Direktori publik episode podcast on-demand, feed RSS 2.0 terbuka, dan panggung siaran audio live interaktif',
+          en: 'Public on-demand podcast episode directory, open RSS 2.0 feeds, and interactive live audio broadcast stage',
+        },
+      },
+    ],
     architectureNotes: {
-      id: 'Segera Hadir (Coming Soon). Ketiga subdomain dijalankan secara efisien dalam satu ekosistem Cloudflare Workers Paid + database pengguna D1 & Auth0 SSO terpusat: (1) talk.vz.gay memakai arsitektur P2P WebRTC langsung dengan Durable Objects WebSocket signaling + Cloudflare Realtime STUN/TURN (~85% trafik P2P langsung = 0 GB egress, sisanya ditopang kuota gratis TURN 1.000 GB/bulan); (2) room.vz.gay mengadaptasi arsitektur Cloudflare Meet (Orange Meets / RealtimeKit) dengan Durable Objects room state + Cloudflare Realtime SFU & TURN, dioptimalkan dengan Grid Pagination (12–16 video per halaman), Dynamic Track Subscription (otomatis unsubscribe video off-screen sementara audio tetap aktif), Active Speaker Prioritization, dan Simulcast adaptif agar lancar menampung 100+ peserta; (3) cast.vz.gay memadukan ruang diskusi audio live interaktif berbasis Cloudflare Realtime SFU (audio-only hemat ~30–60 MB/jam) dengan penyimpanan episode rekaman MP3/M4A/Opus & RSS feed di Cloudflare R2 (0 biaya egress) + D1.',
-      en: 'Coming Soon (Not Yet Available). All three subdomains share a unified Cloudflare Workers Paid architecture, D1 user database, and Auth0 SSO: (1) talk.vz.gay uses direct P2P WebRTC with Durable Objects WebSocket signaling + Cloudflare Realtime STUN/TURN (~85% direct P2P = 0 GB egress, backed by the 1,000 GB/month free TURN allowance); (2) room.vz.gay builds on Cloudflare Meet (Orange Meets / RealtimeKit) with Durable Objects room state + Cloudflare Realtime SFU & TURN, enhanced with 12–16 tile Grid Pagination, Dynamic Track Subscription (unsubscribing off-screen video tracks while keeping audio active), Active Speaker Prioritization, and adaptive Simulcast to scale smoothly to 100+ participants; (3) cast.vz.gay pairs interactive live audio rooms via Cloudflare Realtime SFU (audio-only at ~30–60 MB/hour) with on-demand recorded episodes (MP3/M4A/Opus & RSS feeds) hosted on zero-egress Cloudflare R2 + D1.',
+      id: 'Sudah aktif di produksi (HTTPS 200) pada hub rtc.vz.gay beserta ketiga subdomainnya (talk.vz.gay, room.vz.gay, dan cast.vz.gay) di atas Cloudflare Workers, Durable Objects, Cloudflare Realtime (STUN/TURN & SFU), R2, D1, dan Auth0 SSO: (1) talk.vz.gay melayani panggilan 1:1 privat dengan verifikasi dua arah Auth0 SSO dan kamera/mikrofon opt-in via P2P WebRTC + TURN; (2) room.vz.gay menjalankan konferensi video grup 100+ peserta via Realtime SFU lengkap dengan nama panggilan tamu, kode PIN, Ruang Tunggu Host, Allowlist Email SSO, berbagi layar, Grid Pagination, dan Simulcast adaptif; (3) cast.vz.gay menyajikan direktori podcast on-demand, feed RSS 2.0 terbuka di R2 + D1, serta panggung siaran audio live interaktif.',
+      en: 'Live in production (HTTPS 200) across hub domain rtc.vz.gay and all three subdomains (talk.vz.gay, room.vz.gay, and cast.vz.gay) powered by Cloudflare Workers, Durable Objects, Cloudflare Realtime (STUN/TURN & SFU), R2, D1, and Auth0 SSO: (1) talk.vz.gay handles private 1-on-1 calls with two-way Auth0 SSO verification and opt-in camera/mic via P2P WebRTC + TURN; (2) room.vz.gay powers 100+ participant group video conferences via Realtime SFU with guest nicknames, PIN access codes, Host Waiting Room, SSO Email Allowlist, screen sharing, Grid Pagination, and adaptive Simulcast; (3) cast.vz.gay delivers a public on-demand podcast directory, open RSS 2.0 feeds on R2 + D1, and interactive live audio broadcast stages.',
     },
     highlights: [
       {
         label: {
-          id: '1. VZ Talk (talk.vz.gay — Panggilan 1:1 P2P + TURN)',
-          en: '1. VZ Talk (talk.vz.gay — 1:1 P2P Voice & Video + TURN)',
+          id: '1. VZ Talk (talk.vz.gay — Panggilan 1:1 Privat · Live)',
+          en: '1. VZ Talk (talk.vz.gay — Private 1:1 Calls · Live)',
         },
         value: {
-          id: 'Telepon suara & video privat 1-lawan-1 via WebSocket Durable Objects signaling + Cloudflare STUN/TURN (85% P2P langsung = 0 GB egress)',
-          en: '1-on-1 private voice & video calls via Durable Objects WebSocket signaling + Cloudflare STUN/TURN (85% direct P2P = 0 GB egress)',
+          id: 'Panggilan suara & video 1 lawan 1 privat dengan verifikasi dua arah Auth0 SSO, kamera/mikrofon opt-in, Durable Objects signaling & Cloudflare STUN/TURN',
+          en: 'Private 1-on-1 voice & video calls with two-way Auth0 SSO verification, opt-in camera/mic, Durable Objects signaling & Cloudflare STUN/TURN',
         },
       },
       {
         label: {
-          id: '2. VZ Room (room.vz.gay — Video Conference 100+ Peserta via SFU)',
-          en: '2. VZ Room (room.vz.gay — 100+ Participant SFU Video Conferencing)',
+          id: '2. VZ Room (room.vz.gay — Konferensi Video 100+ Peserta · Live)',
+          en: '2. VZ Room (room.vz.gay — 100+ Participant Video Rooms · Live)',
         },
         value: {
-          id: 'Berbasis Cloudflare Realtime SFU + Grid Pagination (12–16 video/halaman), Dynamic Off-Screen Unsubscribe, Active Speaker & Simulcast',
-          en: 'Powered by Cloudflare Realtime SFU + Grid Pagination (12–16 tiles/page), Dynamic Off-Screen Video Unsubscribe, Active Speaker & Simulcast',
+          id: 'Konferensi video grup Cloudflare Realtime SFU dengan dukungan nama panggilan tamu, kode PIN, Ruang Tunggu Host, Allowlist Email SSO, berbagi layar & Simulcast',
+          en: 'Cloudflare Realtime SFU group conferencing supporting guest nicknames, PIN codes, Host Waiting Room, SSO Email Allowlist, screen sharing & Simulcast',
         },
       },
       {
         label: {
-          id: '3. VZ Cast (cast.vz.gay — Podcast Live Interaktif & Episode R2)',
-          en: '3. VZ Cast (cast.vz.gay — Live Audio Spaces & R2 Recorded Podcasts)',
+          id: '3. VZ Cast (cast.vz.gay — Direktori Podcast & Audio Live · Live)',
+          en: '3. VZ Cast (cast.vz.gay — Podcast Directory & Live Audio · Live)',
         },
         value: {
-          id: 'Siaran podcast audio live interaktif (Realtime SFU audio-only ~40 MB/jam) + penyimpanan episode rekaman & RSS feed di Cloudflare R2 + D1',
-          en: 'Interactive live audio podcast rooms (Realtime SFU audio-only ~40 MB/hr) + on-demand episode hosting & RSS feeds on Cloudflare R2 + D1',
+          id: 'Direktori publik episode podcast on-demand, feed RSS 2.0 terbuka (R2 + D1), serta panggung siaran audio live interaktif berbasis Realtime SFU',
+          en: 'Public on-demand podcast directory, open RSS 2.0 feeds (R2 + D1), and interactive live audio broadcast stage via Realtime SFU',
         },
       },
     ],
@@ -2852,20 +2884,25 @@ export const CLIENT_DOMAIN_MATRIX = [
     routingNoteEn: 'Live (HTTP 200) on Cloudflare featuring daily carbon tracking, flora-fauna conservation, green actions, Auth0 SSO & Turnstile reporting',
   },
   {
+    service: 'rtc.vz.gay / talk.vz.gay / room.vz.gay / cast.vz.gay (Live)',
+    roleId: 'Hub Komunikasi Real-Time 3-in-1 (Talk 1:1, Room 100+ & Cast Live)',
+    roleEn: '3-in-1 Realtime Communication Hub (Talk 1:1, Room 100+ & Live Cast)',
+    patterns: [
+      'rtc.vz.gay (Hub)',
+      'talk.vz.gay (1:1 Privat SSO)',
+      'room.vz.gay (100+ SFU Conference)',
+      'cast.vz.gay (Podcast RSS 2.0 & Live Audio)',
+    ],
+    routingNoteId: 'Aktif (HTTPS 200) di seluruh 4 domain — Workers + Durable Objects + Cloudflare Realtime (SFU & TURN) + R2/D1 & Auth0 SSO',
+    routingNoteEn: 'Live (HTTPS 200) across all 4 domains — Workers + Durable Objects + Cloudflare Realtime (SFU & TURN) + R2/D1 & Auth0 SSO',
+  },
+  {
     service: 'work.vz.gay / biz.vz.gay (Planned)',
     roleId: 'Ruang Kerja Enterprise & CRM',
     roleEn: 'Enterprise Workspace & CRM',
     patterns: ['work.vz.gay', 'biz.vz.gay'],
     routingNoteId: 'Domain biz.vz.gay kini dipasangkan dengan work.vz.gay untuk operasional enterprise',
     routingNoteEn: 'biz.vz.gay is now paired with work.vz.gay for enterprise workspace operations',
-  },
-  {
-    service: 'talk.vz.gay / room.vz.gay / cast.vz.gay (Segera Hadir)',
-    roleId: 'Grup Komunikasi Real-Time 3-in-1 (1:1, Room 100+ & Podcast)',
-    roleEn: '3-in-1 Realtime Suite (1:1 Calls, 100+ Rooms & Podcasts)',
-    patterns: ['talk.vz.gay (1:1 P2P + TURN)', 'room.vz.gay (100+ SFU Conference)', 'cast.vz.gay (Live Audio SFU + R2 Episodes)'],
-    routingNoteId: 'Segera Hadir — Workers + Durable Objects + Cloudflare Realtime (SFU & TURN 1.000 GB) + R2/D1',
-    routingNoteEn: 'Coming Soon — Workers + Durable Objects + Cloudflare Realtime (SFU & TURN 1,000 GB) + R2/D1',
   },
   {
     service: 'video.vz.gay (Segera Hadir)',
