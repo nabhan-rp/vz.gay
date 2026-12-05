@@ -68,7 +68,9 @@ export type ServiceIconName =
   | 'sun'
   | 'video'
   | 'leaf'
-  | 'phone-call';
+  | 'phone-call'
+  | 'arrow-left-right'
+  | 'terminal';
 
 export interface LiveChildApp {
   name: string;
@@ -765,6 +767,61 @@ export const VZ_SERVICES: VzService[] = [
       id: 'Sudah aktif dengan URL kanonik SEO https://files.vz.gay dan alias file.vz.gay. Seluruh unggahan ditangani melalui API VikingFiles dengan manajemen riwayat berpaginasi serta Recycle Bin 14 hari.',
       en: 'Live with SEO canonical https://files.vz.gay and alias file.vz.gay. All uploads are delegated cleanly to the VikingFiles API with paginated history management and a 14-day Recycle Bin.',
     },
+  },
+  {
+    id: 'convert',
+    primaryDomain: 'convert.vz.gay',
+    category: 'productivity',
+    secondaryCategories: ['developer_cloud'],
+    status: 'coming_soon',
+    iconName: 'arrow-left-right',
+    name: {
+      id: 'VZ Convert',
+      en: 'VZ Convert',
+    },
+    shortType: {
+      id: 'Konverter File Multi-Ekstensi (Segera Hadir)',
+      en: 'Multi-Extension File Converter (Coming Soon)',
+    },
+    description: {
+      id: '[SEGERA HADIR — BELUM TERSEDIA] Layanan konversi berkas multi-ekstensi cepat di convert.vz.gay untuk mengubah format dokumen (DOCX, PDF, MD, HTML, TXT), data & tabel (CSV, XLSX, JSON, YAML), gambar (WebP, AVIF, PNG, JPG, SVG), hingga media & arsip tanpa instalasi aplikasi tambahan.',
+      en: '[COMING SOON — NOT YET AVAILABLE] Fast multi-extension file conversion utility at convert.vz.gay for transforming documents (DOCX, PDF, MD, HTML, TXT), spreadsheets & structured data (CSV, XLSX, JSON, YAML), images (WebP, AVIF, PNG, JPG, SVG), and media or archive formats directly in the browser.',
+    },
+    clientDomainPatterns: ['convert.vz.gay'],
+    architectureNotes: {
+      id: 'STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Dirancang mengutamakan pemrosesan ringan sisi-klien (WebAssembly/browser) dan konversi sementara tanpa penyimpanan berkas permanen di server, melengkapi alur kerja VZ Files dan ekspor format kantor VZ Desk.',
+      en: 'STATUS: COMING SOON (not yet publicly launched). Planned around lightweight client-side (WebAssembly/browser) and ephemeral edge conversion with zero permanent server file retention, complementing VZ Files transfers and VZ Desk office exports.',
+    },
+    highlights: [
+      {
+        label: { id: 'Status Ketersediaan', en: 'Availability Status' },
+        value: {
+          id: 'Segera Hadir (Coming Soon) — Cetak biru konverter file multi-ekstensi untuk ekosistem vz.gay',
+          en: 'Coming Soon — Planned multi-extension file conversion utility for the vz.gay ecosystem',
+        },
+      },
+      {
+        label: { id: 'Dokumen & Data Terstruktur', en: 'Documents & Structured Data' },
+        value: {
+          id: 'DOC/DOCX · PDF · Markdown (.md) · HTML · TXT · CSV · XLS/XLSX · JSON · YAML',
+          en: 'DOC/DOCX · PDF · Markdown (.md) · HTML · TXT · CSV · XLS/XLSX · JSON · YAML',
+        },
+      },
+      {
+        label: { id: 'Gambar, Media & Arsip', en: 'Images, Media & Archives' },
+        value: {
+          id: 'WebP · AVIF · PNG · JPG · SVG · Audio/Video ringan & ekstraksi/kompresi arsip (ZIP)',
+          en: 'WebP · AVIF · PNG · JPG · SVG · Lightweight audio/video & archive packaging (ZIP)',
+        },
+      },
+      {
+        label: { id: 'Privasi & Integrasi Ekosistem', en: 'Privacy & Ecosystem Fit' },
+        value: {
+          id: 'Konversi lokal di browser / sementara tanpa retensi permanen · Selaras dengan VZ Files & VZ Desk',
+          en: 'Browser-first / ephemeral processing with zero permanent storage · Paired with VZ Files & VZ Desk',
+        },
+      },
+    ],
   },
   {
     id: 'demo-jajanan',
@@ -1615,13 +1672,88 @@ export const VZ_SERVICES: VzService[] = [
       en: 'REST API & Webhook Gateway',
     },
     description: {
-      id: 'Dokumentasi pengembang (OpenAPI/JSON), manajemen kunci akses, dan endpoint REST API terpadu untuk mengintegrasikan seluruh layanan vz.gay.',
-      en: 'Developer documentation (OpenAPI/JSON), access key management, and unified REST API endpoints connecting the vz.gay ecosystem.',
+      id: 'Gerbang endpoint REST API, manajemen kunci akses (API Key), dan webhook terpadu untuk mengintegrasikan seluruh layanan vz.gay—didampingi dokumentasi pengembang di dev.vz.gay serta komunitas developer di community.dev.vz.gay.',
+      en: 'Unified REST API gateway, API key management, and webhook endpoints connecting the vz.gay ecosystem—documented in full at dev.vz.gay with community support at community.dev.vz.gay.',
     },
+    clientDomainPatterns: [
+      'platform.vz.gay',
+      'platform.vz.gay/v1/ai/responses',
+      'dev.vz.gay',
+      'community.dev.vz.gay',
+    ],
     architectureNotes: {
-      id: 'Menyediakan endpoint REST API standar dengan pertukaran payload JSON dan skema OpenAPI.',
-      en: 'Provides standard REST API endpoints with JSON payload exchange and OpenAPI schema exports.',
+      id: 'Menyediakan endpoint REST API standar dengan pertukaran payload JSON dan skema OpenAPI. Seluruh panduan integrasi, referensi endpoint, dan contoh SDK dipusatkan di dev.vz.gay, sementara forum tanya-jawab pengembang tersedia di community.dev.vz.gay.',
+      en: 'Provides standard REST API endpoints with JSON payload exchange and OpenAPI schemas. Complete integration guides, endpoint references, and SDK examples live at dev.vz.gay, paired with developer discussions at community.dev.vz.gay.',
     },
+    highlights: [
+      {
+        label: { id: 'Dokumentasi API Resmi', en: 'Official API Documentation' },
+        value: {
+          id: 'dev.vz.gay — Referensi OpenAPI/JSON, panduan autentikasi, dan contoh integrasi endpoint platform.vz.gay',
+          en: 'dev.vz.gay — OpenAPI/JSON reference, authentication guides, and platform.vz.gay endpoint walkthroughs',
+        },
+      },
+      {
+        label: { id: 'Komunitas Pengembang', en: 'Developer Community' },
+        value: {
+          id: 'community.dev.vz.gay — Ruang diskusi teknis, showcase integrasi, dan tanya-jawab API',
+          en: 'community.dev.vz.gay — Technical Q&A, integration showcases, and API troubleshooting',
+        },
+      },
+    ],
+  },
+  {
+    id: 'dev',
+    primaryDomain: 'dev.vz.gay',
+    altDomains: ['community.dev.vz.gay'],
+    category: 'developer_cloud',
+    secondaryCategories: ['system_community'],
+    status: 'development',
+    iconName: 'terminal',
+    name: {
+      id: 'VZ Developers',
+      en: 'VZ Developers',
+    },
+    shortType: {
+      id: 'Dokumentasi API platform.vz.gay & Komunitas Developer',
+      en: 'platform.vz.gay API Docs & Developer Community',
+    },
+    description: {
+      id: 'Portal dokumentasi resmi pengembang di dev.vz.gay yang menjelaskan seluruh arsitektur, autentikasi, webhook, dan referensi REST API dari platform.vz.gay, terhubung langsung dengan ruang komunitas pengembang di community.dev.vz.gay.',
+      en: 'Official developer documentation hub at dev.vz.gay detailing endpoints, authentication flows, webhooks, and OpenAPI references for platform.vz.gay, connected directly with the developer community at community.dev.vz.gay.',
+    },
+    clientDomainPatterns: [
+      'dev.vz.gay',
+      'platform.vz.gay',
+      'community.dev.vz.gay',
+    ],
+    architectureNotes: {
+      id: 'Memisahkan dokumentasi teknis (dev.vz.gay) dari runtime API produksi (platform.vz.gay) dan forum komunitas pengembang (community.dev.vz.gay) agar referensi OpenAPI, changelog, panduan SDK, serta diskusi developer mudah ditelusuri.',
+      en: 'Cleanly separates technical documentation (dev.vz.gay) from the production API gateway (platform.vz.gay) and the developer community space (community.dev.vz.gay) for fast discovery of OpenAPI specs, changelogs, SDK guides, and peer discussions.',
+    },
+    highlights: [
+      {
+        label: { id: 'Penjelasan & Referensi API (platform.vz.gay)', en: 'API Reference & Guides (platform.vz.gay)' },
+        value: {
+          id: 'Dokumentasi lengkap endpoint REST JSON, skema OpenAPI, batas kuota, webhook, serta contoh request/response platform.vz.gay',
+          en: 'Comprehensive REST JSON endpoint reference, OpenAPI specs, rate limits, webhooks, and request/response examples for platform.vz.gay',
+        },
+      },
+      {
+        label: { id: 'Autentikasi & Panduan Integrasi', en: 'Authentication & Integration Guides' },
+        value: {
+          id: 'Panduan pengelolaan API Key (X-API-Key), Auth0 SSO (accounts.vz.gay), serta contoh integrasi lintas layanan vz.gay',
+          en: 'Guides for API Key (X-API-Key) management, Auth0 SSO (accounts.vz.gay), and cross-service vz.gay integrations',
+        },
+      },
+      {
+        label: { id: 'Komunitas Developer (community.dev.vz.gay)', en: 'Developer Community (community.dev.vz.gay)' },
+        value: {
+          id: 'Kanal diskusi pengembang, berbagi plugin/template, laporan bug SDK, dan dukungan sesama developer ekosistem',
+          en: 'Dedicated developer discussions, plugin/template showcases, SDK issue tracking, and peer engineering support',
+        },
+      },
+    ],
   },
   {
     id: 'tools',
@@ -2109,6 +2241,55 @@ export const VZ_SERVICES: VzService[] = [
       id: 'Mendukung endpoint zona/node khusus pengguna dengan format $RANDOM-GENERATED_$ZONE-OR-NODES_$USER-cdn.vz.gay.',
       en: 'Supports per-user zone/node distribution hostnames using the $RANDOM-GENERATED_$ZONE-OR-NODES_$USER-cdn.vz.gay pattern.',
     },
+  },
+  {
+    id: 'uptime',
+    primaryDomain: 'uptime.vz.gay',
+    altDomains: ['status.vz.gay'],
+    category: 'system_community',
+    status: 'development',
+    iconName: 'activity',
+    name: {
+      id: 'VZ Uptime',
+      en: 'VZ Uptime',
+    },
+    shortType: {
+      id: 'Pemantauan Kesehatan Sistem & Status Layanan',
+      en: 'System Health Monitoring & Service Status',
+    },
+    description: {
+      id: 'Dasbor pemantauan kesehatan sistem (system health monitoring), ketersediaan endpoint, latensi jaringan, dan riwayat insiden secara terpusat untuk seluruh layanan ekosistem vz.gay melalui uptime.vz.gay dengan domain alias/parked status.vz.gay.',
+      en: 'Centralized system health monitoring dashboard tracking endpoint uptime, response latency, and incident history across all vz.gay ecosystem services at uptime.vz.gay, with status.vz.gay configured as its alias/parked domain.',
+    },
+    clientDomainPatterns: ['uptime.vz.gay', 'status.vz.gay'],
+    redirectRules: [{ from: 'status.vz.gay', to: 'https://uptime.vz.gay', code: 301 }],
+    architectureNotes: {
+      id: 'Layanan sistem pemantauan kesehatan infrastruktur untuk seluruh subdomain *.vz.gay. Domain status.vz.gay ditetapkan sebagai alias / parked domain resmi yang mengarah ke uptime.vz.gay.',
+      en: 'Core infrastructure health monitoring service covering *.vz.gay subdomains and endpoints. Domain status.vz.gay operates as the official alias / parked domain pointing to uptime.vz.gay.',
+    },
+    highlights: [
+      {
+        label: { id: 'Pemantauan Endpoint & Latensi', en: 'Endpoint & Latency Monitoring' },
+        value: {
+          id: 'Pemeriksaan ketersediaan berkala (HTTP/API), pelacakan waktu respons, dan metrik uptime lintas layanan vz.gay',
+          en: 'Periodic HTTP/API availability checks, response latency tracking, and historical uptime metrics across vz.gay services',
+        },
+      },
+      {
+        label: { id: 'Log Insiden & Pemeliharaan', en: 'Incident & Maintenance Log' },
+        value: {
+          id: 'Transparansi jadwal pemeliharaan sistem, pemberitahuan gangguan, serta status pemulihan layanan secara terbuka',
+          en: 'Transparent scheduled maintenance notices, outage updates, and service recovery timelines',
+        },
+      },
+      {
+        label: { id: 'Domain Alias / Parked (status.vz.gay)', en: 'Alias / Parked Domain (status.vz.gay)' },
+        value: {
+          id: 'status.vz.gay diparkir dan dialihkan (301) sebagai alias resmi menuju uptime.vz.gay',
+          en: 'status.vz.gay is parked and redirected (301) as the official alias pointing to uptime.vz.gay',
+        },
+      },
+    ],
   },
   {
     id: 'media',
@@ -2717,6 +2898,36 @@ export const CLIENT_DOMAIN_MATRIX = [
     patterns: ['[vault-id]-nurdb.vz.gay', 'nurdb.vz.gay/v1/[vault-id]', 'cloud.vz.gay/console/nurdb'],
     routingNoteId: 'Segera Hadir (Coming Soon) — Cetak biru hostname satu tingkat & konsol',
     routingNoteEn: 'Coming Soon (Not Yet Available) — Planned single-level hostnames & console',
+  },
+  {
+    service: 'convert.vz.gay (Segera Hadir)',
+    roleId: 'Konverter File Multi-Ekstensi',
+    roleEn: 'Multi-Extension File Converter',
+    patterns: ['convert.vz.gay'],
+    routingNoteId:
+      'Segera Hadir — Konversi dokumen (DOCX/PDF/MD), data (CSV/XLSX/JSON/YAML), gambar (WebP/AVIF/SVG) & arsip ringan di browser',
+    routingNoteEn:
+      'Coming Soon — Browser-first conversion for documents (DOCX/PDF/MD), data (CSV/XLSX/JSON/YAML), images (WebP/AVIF/SVG) & archives',
+  },
+  {
+    service: 'uptime.vz.gay / status.vz.gay (In Dev)',
+    roleId: 'Pemantauan Kesehatan Sistem & Status Layanan',
+    roleEn: 'System Health Monitoring & Status Page',
+    patterns: ['uptime.vz.gay', 'status.vz.gay (Alias / Parked)'],
+    routingNoteId:
+      '301 status.vz.gay ke uptime.vz.gay · Pemantauan uptime, latensi & riwayat insiden seluruh layanan vz.gay',
+    routingNoteEn:
+      '301 status.vz.gay to uptime.vz.gay · Endpoint uptime, latency & incident history across vz.gay services',
+  },
+  {
+    service: 'dev.vz.gay / platform.vz.gay / community.dev.vz.gay (In Dev)',
+    roleId: 'Dokumentasi API, Gerbang REST & Komunitas Developer',
+    roleEn: 'API Documentation, REST Gateway & Developer Community',
+    patterns: ['dev.vz.gay', 'platform.vz.gay', 'community.dev.vz.gay'],
+    routingNoteId:
+      'dev.vz.gay menjelaskan API platform.vz.gay (OpenAPI/JSON, Auth0, Webhook) & terhubung ke komunitas developer community.dev.vz.gay',
+    routingNoteEn:
+      'dev.vz.gay documents platform.vz.gay APIs (OpenAPI/JSON, Auth0, Webhooks) & connects to developer community at community.dev.vz.gay',
   },
   {
     service: 'cdn.vz.gay',

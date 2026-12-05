@@ -1,5 +1,6 @@
 import {
   Activity,
+  ArrowLeftRight,
   BarChart3,
   BookMarked,
   BookOpen,
@@ -53,6 +54,7 @@ import {
   Store,
   Sun,
   Table2,
+  Terminal,
   TrendingUp,
   UserCircle2,
   Users,
@@ -189,5 +191,9 @@ export function ServiceIcon({ name, className = 'w-5 h-5' }: ServiceIconProps) {
       return <Leaf className={className} />;
     case 'phone-call':
       return <PhoneCall className={className} />;
+    case 'arrow-left-right':
+      return <ArrowLeftRight className={className} />;
+    case 'terminal':
+      return <Terminal className={className} />;
   }
 }
