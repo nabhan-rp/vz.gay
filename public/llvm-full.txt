@@ -1,0 +1,1303 @@
+# vz.gay — Dokumentasi Lengkap Ekosistem & Referensi AI Crawler (llms-full.txt)
+
+> Dokumen ini adalah referensi teknis dan katalog lengkap dwibahasa (Indonesia & Inggris) untuk seluruh ekosistem vz.gay di bawah naungan PT Galeri Langkah Bahagia Yuwana (galbay) dan sponsor jajanserver.com. Mencakup 59 layanan utama (29 Live, 20 Dalam Pengembangan, 10 Segera Hadir), 17 aplikasi kerja aktif di dalam suite VZ Desk (desk.vz.gay), 4 modul terencana di bawah payung VZ Edu (edu.vz.gay / lms.vz.gay), serta matriks 28 pemetaan domain klien & aturan pengalihan 301.
+>
+> This document is the unabridged bilingual (Indonesian & English) technical and product reference for the entire vz.gay ecosystem operated under PT Galeri Langkah Bahagia Yuwana (galbay) and infrastructure partner jajanserver.com. It details all 59 primary services (29 Live, 20 In Development, 10 Coming Soon), all 17 live modular productivity apps inside VZ Desk (desk.vz.gay), 4 planned VZ Edu umbrella modules (edu.vz.gay / lms.vz.gay), and the 28-row client domain routing & 301 redirect matrix.
+
+## Ringkasan Statistik Ekosistem / Ecosystem Inventory Summary
+- **Total Layanan Utama / Primary Services**: 59 layanan
+  - **Live / Sudah Tersedia (HTTP 200)**: 29 layanan utama
+  - **In Development / Dalam Pengembangan**: 20 layanan utama
+  - **Coming Soon / Segera Hadir (Belum Tersedia)**: 10 layanan utama
+- **Sub-Aplikasi VZ Desk (Live)**: 17 aplikasi kerja aktif di bawah `desk.vz.gay` (+ domain publikasi UGC `view.vz.gay` & `pub.vz.gay`)
+- **Modul Payung VZ Edu (Coming Soon + Live WiyataxLMS Demo)**: 4 modul di bawah `edu.vz.gay` & `lms.vz.gay` (dengan demo aktif `wiyataxlms.code.vz.gay` / `wiyataxlms.orgz.top`)
+- **Identitas Tunggal (SSO)**: Auth0 SSO melalui `accounts.vz.gay` dan dasbor pengguna `myaccount.vz.gay`
+- **Naungan Hukum & Mitra**: PT Galeri Langkah Bahagia Yuwana (galbay) · Sponsor: `jajanserver.com`
+
+---
+
+## Bagian A: Layanan Utama yang Sudah Aktif / Live Production Services (29 Layanan)
+
+### 1. VZ Search (search.vz.gay)
+- **ID Layanan / Service ID**: `search`
+- **Domain Utama / Primary Domain**: `search.vz.gay` (https://search.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Utilitas & Kerja / Utilities & Mail
+- **Tipe Layanan (ID)**: Mesin Pencari Web & Integrasi OpenSearch
+- **Service Type (EN)**: Web Search Engine & OpenSearch Integration
+- **Deskripsi (ID)**: Mesin pencari web utama di ekosistem vz.gay untuk menelusuri informasi dan layanan lintas web secara cepat, dilengkapi panduan integrasi OpenSearch peramban serta catatan rilis (changelog).
+- **Description (EN)**: Primary web search engine in the vz.gay ecosystem for fast discovery across the open web and network services, complete with a browser OpenSearch tutorial and release changelog.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif dan terhubung langsung dengan bilah pencarian utama di halaman beranda vz.gay serta mendukung pemasangan sebagai mesin pencari bawaan browser melalui protokol OpenSearch.
+- **Architecture & Privacy Notes (EN)**: Live in production, integrated directly with the main search bar on the vz.gay home portal, and installable as a native browser search engine via the OpenSearch specification.
+
+### 2. VZ Files (files.vz.gay)
+- **ID Layanan / Service ID**: `files`
+- **Domain Utama / Primary Domain**: `files.vz.gay` (https://files.vz.gay)
+- **Domain Alias / Alias Domains**: `file.vz.gay`
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Utilitas & Kerja / Utilities & Mail
+- **Tipe Layanan (ID)**: Transfer File Sementara & Recycle Bin 14 Hari
+- **Service Type (EN)**: Ephemeral File Transfer & 14-Day Recycle Bin
+- **Deskripsi (ID)**: Layanan berbagi dan transfer file sementara menggunakan API VikingFiles tanpa menyimpan berkas permanen di server vz.gay, kini dilengkapi sistem Recycle Bin retensi 14 hari untuk memulihkan atau menghapus permanen riwayat transfer.
+- **Description (EN)**: Temporary file transfer powered by the VikingFiles API without permanent file storage on vz.gay servers, now featuring a 14-day Recycle Bin retention system to restore or permanently purge transfer history.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif dengan URL kanonik SEO https://files.vz.gay dan alias file.vz.gay. Seluruh unggahan ditangani melalui API VikingFiles dengan manajemen riwayat berpaginasi serta Recycle Bin 14 hari.
+- **Architecture & Privacy Notes (EN)**: Live with SEO canonical https://files.vz.gay and alias file.vz.gay. All uploads are delegated cleanly to the VikingFiles API with paginated history management and a 14-day Recycle Bin.
+
+### 3. SkripX Marketplace & Reseller Code (demo.jajanan.online)
+- **ID Layanan / Service ID**: `demo-jajanan`
+- **Domain Utama / Primary Domain**: `demo.jajanan.online` (https://demo.jajanan.online)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Developer & Cloud
+- **Kategori Sekunder / Secondary Categories**: Web & Bisnis / Web & Business
+- **Tipe Layanan (ID)**: Source Code Self-Hosted Marketplace & SaaS Reseller
+- **Service Type (EN)**: Self-Hosted Marketplace & SaaS Reseller Code
+- **Deskripsi (ID)**: Source code platform marketplace & portal reseller multi-tenant siap Self-Hosted (termasuk layanan pengecekan dokumen & kemiripan AI). Menggunakan domain tunggal demo.jajanan.online untuk edisi kode mandiri, sedangkan *.jajanan.online dialokasikan khusus untuk edisi SaaS.
+- **Description (EN)**: Self-hosted multi-tenant marketplace and reseller portal source code (featuring document checking & AI similarity business modules). Hosted on the single domain demo.jajanan.online for the self-hosted code edition, while *.jajanan.online is reserved for the SaaS edition.
+- **Catatan Arsitektur & Privasi (ID)**: Ditampilkan pada kategori Developer & Cloud (Codeplace) sekaligus Web & Bisnis. Hanya memiliki 1 domain demo resmi (demo.jajanan.online) untuk paket kode self-hosting, terpisah dari domain wildcard *.jajanan.online milik versi SaaS.
+- **Architecture & Privacy Notes (EN)**: Indexed under both Developer & Cloud (Codeplace) and Web & Business. Uses the single dedicated domain demo.jajanan.online for self-hosted code buyers, distinct from the *.jajanan.online wildcard used by the managed SaaS platform.
+- **Pola Domain & Endpoint / Client Domain Patterns**: `demo.jajanan.online`
+- **Sponsor**: jajanserver.com
+
+### 4. OmniPost AI (omnipostai.code.vz.gay)
+- **ID Layanan / Service ID**: `omnipostai`
+- **Domain Utama / Primary Domain**: `omnipostai.code.vz.gay` (https://omnipostai.code.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Developer & Cloud
+- **Kategori Sekunder / Secondary Categories**: Web & Bisnis / Web & Business
+- **Tipe Layanan (ID)**: Otomasi Konten & Penerbitan Multi-Kanal AI
+- **Service Type (EN)**: AI Multi-Channel Content & Publishing Suite
+- **Deskripsi (ID)**: Platform otomasi pembuatan konten, penjadwalan, dan penerbitan lintas kanal berbasis kecerdasan buatan yang berjalan aktif di bawah ekosistem Codeplace (*.code.vz.gay).
+- **Description (EN)**: AI-driven content creation, scheduling, and multi-channel publishing platform live under the Codeplace (*.code.vz.gay) ecosystem.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif dan dapat diakses langsung melalui omnipostai.code.vz.gay.
+- **Architecture & Privacy Notes (EN)**: Live and directly accessible at omnipostai.code.vz.gay.
+
+### 5. LoveLogic AI (lovelogicai.kopi.pw)
+- **ID Layanan / Service ID**: `lovelogicai`
+- **Domain Utama / Primary Domain**: `lovelogicai.kopi.pw` (https://lovelogicai.kopi.pw)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Media & Hiburan / Media & Culture
+- **Kategori Sekunder / Secondary Categories**: Developer & Cloud
+- **Tipe Layanan (ID)**: Aplikasi Web Analisis Relasi & Logika AI
+- **Service Type (EN)**: AI Relationship & Logic Analysis Web App
+- **Deskripsi (ID)**: Aplikasi web interaktif berbasis AI untuk eksplorasi perspektif komunikasi, kompatibilitas, dan penalaran logis dalam dinamika relasi.
+- **Description (EN)**: Interactive AI-powered web application exploring communication dynamics, compatibility insights, and logical reasoning in relationships.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif dan dapat langsung diakses melalui domain klien lovelogicai.kopi.pw.
+- **Architecture & Privacy Notes (EN)**: Live and directly accessible via client domain lovelogicai.kopi.pw.
+
+### 6. WiyataxLMS (wiyataxlms.code.vz.gay)
+- **ID Layanan / Service ID**: `wiyataxlms`
+- **Domain Utama / Primary Domain**: `wiyataxlms.code.vz.gay` (https://wiyataxlms.code.vz.gay)
+- **Domain Alias / Alias Domains**: `wiyataxlms.orgz.top`
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Edukasi / Education
+- **Tipe Layanan (ID)**: Portal Akademik & LMS Multi-Tenant
+- **Service Type (EN)**: Multi-Tenant Academic Portal & LMS
+- **Deskripsi (ID)**: Template portal akademik & sistem manajemen pembelajaran (LMS) white-label multi-tenant siap Self-Hosted maupun SaaS Cloud dengan modul PPDB Online, Rapor Digital, Portal Siswa, CMS, AI FAQ, dan Open API.
+- **Description (EN)**: Multi-tenant white-label academic portal & LMS platform ready for Self-Hosted or SaaS Cloud with Online Admissions (PPDB), Digital Gradebook, Student Portal, Theme Studio, AI FAQ, and Open API.
+- **Catatan Arsitektur & Privasi (ID)**: Demo aktif di *.code.vz.gay dengan domain alias wiyataxlms.orgz.top. Merupakan bagian inti dari ekosistem VZ Edu (edu.vz.gay) dengan rencana edisi SaaS Cloud terkelola di lms.vz.gay (Segera Hadir).
+- **Architecture & Privacy Notes (EN)**: Active demo service under *.code.vz.gay with live alias domain wiyataxlms.orgz.top. Part of the upcoming VZ Edu umbrella (edu.vz.gay) with a planned managed Cloud SaaS edition at lms.vz.gay (Coming Soon).
+
+### 7. Mari Menulis (marimenulis.web.id)
+- **ID Layanan / Service ID**: `marimenulis`
+- **Domain Utama / Primary Domain**: `marimenulis.web.id` (https://www.marimenulis.web.id/)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Edukasi / Education
+- **Tipe Layanan (ID)**: Platform Literasi & Kepenulisan
+- **Service Type (EN)**: Writing & Literacy Portal
+- **Deskripsi (ID)**: Platform ekosistem edukasi dan literasi kepenulisan Indonesia. Saat ini sudah online pada tahap awal (rilis fondasi 0) dan terus dikembangkan secara bertahap.
+- **Description (EN)**: Indonesian writing and digital literacy ecosystem platform. Live in its initial foundation stage (release 0) with ongoing editorial expansion.
+- **Catatan Arsitektur & Privasi (ID)**: Tersedia di marimenulis.web.id (www.marimenulis.web.id) sebagai bagian dari ekosistem edukasi dan literasi vz.gay.
+- **Architecture & Privacy Notes (EN)**: Live at marimenulis.web.id (www.marimenulis.web.id) as part of the vz.gay education and literacy network.
+
+### 8. Republik Jomokerto (republikjomokerto.vercel.app)
+- **ID Layanan / Service ID**: `republikjomokerto`
+- **Domain Utama / Primary Domain**: `republikjomokerto.vercel.app` (https://republikjomokerto.vercel.app)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Media & Hiburan / Media & Culture
+- **Tipe Layanan (ID)**: Portal Komunitas Hiburan
+- **Service Type (EN)**: Community & Entertainment Portal
+- **Deskripsi (ID)**: Portal warga & komunitas hiburan Republik Jomokerto dengan Kartu Tanda Penjomok (KTP), link-in-bio, timeline teks dan gambar, chat real-time, serta peta hybrid Ngawi dan dunia game.
+- **Description (EN)**: Republik Jomokerto entertainment community portal featuring digital citizen cards (KTP), link-in-bio, text/image timeline, real-time chat, and hybrid maps.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif dan dapat langsung diakses di republikjomokerto.vercel.app.
+- **Architecture & Privacy Notes (EN)**: Live and directly accessible at republikjomokerto.vercel.app.
+
+### 9. VZ Desk (desk.vz.gay)
+- **ID Layanan / Service ID**: `desk`
+- **Domain Utama / Primary Domain**: `desk.vz.gay` (https://desk.vz.gay)
+- **Domain Alias / Alias Domains**: `view.vz.gay`, `pub.vz.gay`
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Utilitas & Kerja / Utilities & Mail
+- **Tipe Layanan (ID)**: Suite Produktivitas & Kreatif (17 Layanan + View/Pub)
+- **Service Type (EN)**: Productivity & Creative Suite (17 Apps + View/Pub)
+- **Deskripsi (ID)**: Meja kerja digital terpadu yang sudah aktif bersama 17 sub-aplikasinya (Docs, Sheets, Presentations, Craft 3D, Design, Motion, Draw, Forms, Math, Ekonometrics, Metrics, Diary, Press, Flowcharts, Chat, Groups, Contacts) serta subdomain publikasi UGC view.vz.gay dan pub.vz.gay dengan dukungan ekspor format perkantoran (DOC/DOCX, XLS/XLSX, PPT/PPTX, PDF, CSV, SVG, OBJ, VCF).
+- **Description (EN)**: Live unified cloud workspace uniting all 17 active productivity, creative, analytics, and communication apps plus public UGC publishing domains view.vz.gay and pub.vz.gay, backed by plain-text storage and full office format exports (DOC/DOCX, XLS/XLSX, PPT/PPTX, PDF, CSV, SVG, OBJ, VCF).
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif di desk.vz.gay beserta seluruh 17 sub-aplikasi dan 2 domain publikasi UGC (view.vz.gay & pub.vz.gay). Kini dilengkapi pemeriksa ejaan Hunspell (spellcheck bergaris bawah bergelombang) di VZ Docs, integrasi pemendek tautan kustom berautentikasi SSO dengan links.vz.gay, penyimpanan hemat ruang (.md, .csv, .svg, .typ, .vcf) dengan ekspor DOC/DOCX, XLS/XLSX, PPT/PPTX, PDF, serta enkripsi offline .enc via myvault.app.vz.gay.
+- **Architecture & Privacy Notes (EN)**: Live at desk.vz.gay along with all 17 sub-apps and 2 public UGC publishing subdomains (view.vz.gay & pub.vz.gay). Now equipped with Hunspell-based wavy-underline spellcheck in VZ Docs, SSO-authenticated custom shortlink integration with links.vz.gay, compact plain-text source storage (.md, .csv, .svg, .typ, .vcf) with DOC/DOCX, XLS/XLSX, PPT/PPTX, PDF exports, and offline .enc encryption via myvault.app.vz.gay.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *17 Sub-Aplikasi, Hunspell & Shortlink SSO / 17 Live Sub-Apps, Hunspell & SSO Shortlinks*: 17 sub-aplikasi produktivitas aktif + view.vz.gay & pub.vz.gay · Pemeriksa ejaan Hunspell di Docs & tautan pendek links.vz.gay | All 17 productivity sub-apps live + view.vz.gay & pub.vz.gay · Hunspell spellcheck in Docs & custom links.vz.gay shortlinks
+  - *Ekspor Format Kantor & Standar / Office & Open Format Exports*: DOC/DOCX · XLS/XLSX · PPT/PPTX · PDF · CSV · SVG · OBJ · VCF · WebP/AVIF | DOC/DOCX · XLS/XLSX · PPT/PPTX · PDF · CSV · SVG · OBJ · VCF · WebP/AVIF
+  - *Mode Web & Offline (.enc) / Web & Offline Modes (.enc)*: Autosave SSO di browser + kontainer terenkripsi AES .enc via myvault.app.vz.gay | Browser SSO autosave + encrypted .enc containers via myvault.app.vz.gay
+- **Pola Domain & Endpoint / Client Domain Patterns**: `view.vz.gay`, `pub.vz.gay`, `docs.vz.gay`, `sheets.vz.gay`, `presentations.vz.gay`, `craft.vz.gay`, `design.vz.gay`, `motion.vz.gay`, `draw.vz.gay`, `forms.vz.gay`, `math.vz.gay`, `ekonometrics.vz.gay`, `metrics.vz.gay`, `diary.vz.gay`, `press.vz.gay`, `flowcharts.vz.gay`, `chat.vz.gay`, `groups.vz.gay`, `contacts.vz.gay`
+- **Sub-Aplikasi / Demo yang Sudah Aktif / Live Child Apps & Demos**:
+  - `view.vz.gay` — VZ Desk View (UGC Viewer) [app]: Subdomain publik untuk membaca dan menampilkan hasil karya atau dokumen VZ Desk secara publik | Public viewer subdomain for sharing and displaying published VZ Desk creations and documents
+  - `pub.vz.gay` — VZ Desk Pub (UGC Publishing) [app]: Subdomain penerbitan konten buatan pengguna (UGC) langsung dari seluruh aplikasi VZ Desk | User-generated content (UGC) publishing endpoint for instant sharing from VZ Desk apps
+
+### 10. VZ App Hub (app.vz.gay)
+- **ID Layanan / Service ID**: `app`
+- **Domain Utama / Primary Domain**: `app.vz.gay` (https://app.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Utilitas & Kerja / Utilities & Mail
+- **Tipe Layanan (ID)**: Peluncur Aplikasi Web (*.app.vz.gay)
+- **Service Type (EN)**: Web App Launcher (*.app.vz.gay)
+- **Deskripsi (ID)**: Pusat aplikasi web terpadu yang sudah aktif untuk mengakses berbagai utilitas harian dan aplikasi mandiri di bawah namespace *.app.vz.gay bersama VZ Play.
+- **Description (EN)**: Live unified web application launcher for accessing daily utility tools and standalone web apps under *.app.vz.gay alongside VZ Play.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif di app.vz.gay dan bersinergi dengan play.vz.gay untuk mengindeks aplikasi utilitas *.app.vz.gay.
+- **Architecture & Privacy Notes (EN)**: Live at app.vz.gay and paired with play.vz.gay for indexing *.app.vz.gay utility applications.
+- **Pola Domain & Endpoint / Client Domain Patterns**: `*.app.vz.gay`, `*.game.vz.gay`
+
+### 11. VZ Mail (mail.vz.gay)
+- **ID Layanan / Service ID**: `mail`
+- **Domain Utama / Primary Domain**: `mail.vz.gay` (https://mail.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Utilitas & Kerja / Utilities & Mail
+- **Tipe Layanan (ID)**: Email Privat Antarmuka Percakapan
+- **Service Type (EN)**: Offline-First Conversational Email
+- **Deskripsi (ID)**: Klien surat elektronik dengan tampilan gelembung percakapan cepat yang terhubung dengan chat.vz.gay. Data disimpan lokal di perangkat tanpa retensi kotak surat di server.
+- **Description (EN)**: Email client with a fast conversational bubble interface connected to chat.vz.gay. Messages live locally on your device with zero server mailbox retention.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif di mail.vz.gay dengan prinsip privasi maksimal tanpa penyimpanan email di server. Sinkronisasi antar perangkat dilakukan melalui ekspor & impor berkas cadangan terenkripsi (.eml, .mbox, .enc).
+- **Architecture & Privacy Notes (EN)**: Live at mail.vz.gay with a privacy-first local-device architecture and zero server mailbox storage; cross-device sync works via encrypted backup files (.eml, .mbox, .enc).
+
+### 12. VZ Builder (builder.vz.gay)
+- **ID Layanan / Service ID**: `builder`
+- **Domain Utama / Primary Domain**: `builder.vz.gay` (https://builder.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Web & Bisnis / Web & Business
+- **Tipe Layanan (ID)**: Studio Website Modular, Go-Blog & Marketplace Hub
+- **Service Type (EN)**: Modular Website Studio, Go-Blog & Marketplace Hub
+- **Deskripsi (ID)**: Studio pembuat situs web, blog, dan etalase toko berbasis cloud yang sudah aktif di builder.vz.gay dengan 60 template kreatif + mode DIY dari nol, editor mobile 3-mode (Kanvas, Blok, Edit & Tema), pemilih warna kustom (HEX/RGB/Slider), unggah font kustom & pemeriksa ejaan kamus Hunspell LibreOffice, tab SEO & Open Graph khusus, Audit Log terisolasi per akun, serta modul & blok kanvas opt-in per-situs (Flipbook 3D + Audio, Kuis Edukatif, Booking & Portfolio Lightbox, Kalender & Unduhan Multi-CDN, Ulasan Bintang, Tiket Bantuan TKT-..., REST API v1 X-API-Key, dan 5-Mode Backup SHA-256).
+- **Description (EN)**: Live cloud website, blog, and storefront studio at builder.vz.gay featuring 60 creative templates + Start-from-Scratch DIY mode, a mobile-optimized 3-mode Studio Editor (Canvas, Blocks, Edit & Theme), custom color picker (HEX/RGB/sliders), custom font uploader & Hunspell LibreOffice dictionary spellcheck, dedicated SEO & Open Graph studio, per-account isolated Audit Log, and per-site opt-in canvas blocks & modules (3D Flipbook + Web Audio, Educational Quiz, Service Booking & Portfolio Lightbox, Calendar & Multi-CDN Downloads, Star Reviews, TKT-... Customer Support Tickets, Open REST API v1 X-API-Key, and 5-Mode SHA-256 Backup/Restore).
+- **Catatan Arsitektur & Privasi (ID)**: Berjalan di Cloudflare D1 + R2 + KV dengan isolasi penuh per-situs (seluruh modul tambahan dari InkFrame Flipbook, LensaStudio, WiyataxLMS, dan Republik Jomokerto bersifat opt-in per situs agar portal utama tetap bersih). Dilengkapi sanitasi ketat pada Canonical/Open Graph URL, importer WordPress XML (WXR)/JSON/MD/HTML, serta Recycle Bin 14 hari.
+- **Architecture & Privacy Notes (EN)**: Powered by Cloudflare D1 + R2 + KV with strict per-site tenant isolation (all capabilities adopted from InkFrame Flipbook, LensaStudio, WiyataxLMS, and Republik Jomokerto are per-site opt-in modules and canvas blocks so the main portal stays clean). Includes strict Canonical/Open Graph sanitization, WordPress XML (WXR)/JSON/MD/HTML importing, and a 14-day Recycle Bin.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Studio Visual Mobile 3-Mode, Warna/Font Kustom & Hunspell / 3-Mode Mobile Studio, Custom Color/Font & Hunspell*: Sakelar Kanvas/Blok/Tema ramah ponsel · Color Picker (HEX/Slider) · Upload Font Kustom ke Aset · Kamus Ejaan Hunspell LibreOffice | Mobile 3-mode Canvas/Blocks/Theme switcher · Color Picker (HEX/Sliders) · Custom Font Asset Uploader · Hunspell LibreOffice Spellcheck
+  - *Blok Kanvas & Modul Situs Opt-In (Per-Situs Client) / Per-Site Opt-In Canvas Blocks & Public Add-on Modules*: + Flipbook 3D & Audio · + Kuis Edukatif · + Booking & Lightbox · + Kalender Multi-CDN · Ulasan Bintang · Tiket TKT-... · REST API v1 (X-API-Key) | + 3D Flipbook & Audio · + Interactive Quiz · + Booking & Lightbox · + Multi-CDN Calendar · Star Reviews · TKT-... Tickets · REST API v1 (X-API-Key)
+  - *SEO & Open Graph Studio, Audit Log & 5-Mode Backup SHA-256 / SEO & Open Graph Studio, Audit Log & 5-Mode SHA-256 Backup*: Editor Meta/Canonical/OG/Twitter Card · Audit Log terisolasi per akun · Importer WordPress XML/MD/HTML · 5-Mode Backup & Skin Tema JSON/XML | Meta/Canonical/OG/Twitter Card configurator · Isolated per-account Audit Log · WordPress XML/MD/HTML Importer · 5-Mode Backup & Theme Skin JSON/XML
+- **Pola Domain & Endpoint / Client Domain Patterns**: `*.orgz.top`, `*.kopi.pw`, `*.jajanan.online`, `*.kaca.blog`, `*.web.vz.gay`, `*.site.vz.gay`
+- **Sub-Aplikasi / Demo yang Sudah Aktif / Live Child Apps & Demos**:
+  - `lovelogicai.kopi.pw` — LoveLogic AI [app]: Aplikasi web interaktif analisis relasi & penalaran logis berbasis AI | Interactive AI relationship dynamics and logical reasoning web app
+  - `wisatamasalalu.kaca.blog` — UNUL — Dokumentasi Bahasa & Enki Engine [app]: Dokumentasi resmi bahasa pemrograman UNUL & Enki Engine C (sintaksis Indonesia, UI OTIM/SNUL, database Imah · Playground kompiler daring 2-Worker via Service Bindings + Cloudflare Containers GCC non-root tanpa sudo: Segera Hadir / Coming Soon) | Official documentation for the UNUL programming language & Enki Engine C (Indonesian syntax, OTIM/SNUL UI, Imah DB · 2-Worker Service Bindings + Cloudflare Containers non-root GCC online compiler sandbox: Coming Soon)
+  - `ai.wisatamasalalu.kaca.blog` — UNUL AI — Pelatihan Model & Obrolan Bahasa UNUL [app]: Pusat pelatihan dataset ChatML tervalidasi Enki & ruang obrolan multibahasa UNUL (Indonesia, Arab, Jawa, Sunda, Hindi) | Enki-validated ChatML dataset factory & multi-language UNUL AI chat hub (Indonesian, Arabic, Javanese, Sundanese, Hindi)
+
+### 13. Go-Blog (go-blog.vz.gay)
+- **ID Layanan / Service ID**: `go-blog`
+- **Domain Utama / Primary Domain**: `go-blog.vz.gay` (https://go-blog.vz.gay)
+- **Domain Alias / Alias Domains**: `goblog.vz.gay`
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Web & Bisnis / Web & Business
+- **Tipe Layanan (ID)**: Platform Penerbitan Blog, Importer WordPress & *.kaca.blog
+- **Service Type (EN)**: Blog Publishing, WordPress Importer & *.kaca.blog Network
+- **Deskripsi (ID)**: Platform penerbitan blog dan manajemen artikel modern yang sudah aktif di go-blog.vz.gay dan goblog.vz.gay dengan editor Markdown/WYSIWYG berpemeriksa ejaan Hunspell, importer arsip WordPress XML (WXR)/JSON & dokumen (.md/.html/.txt), konfigurasi SEO/Open Graph per situs, modul opt-in ulasan pembaca bersarang & kuis interaktif, serta subdomain penulis *.kaca.blog.
+- **Description (EN)**: Live blog and article publishing platform at go-blog.vz.gay and goblog.vz.gay featuring Markdown/WYSIWYG editing with Hunspell spellcheck, WordPress XML (WXR)/JSON and document (.md/.html/.txt) importing, per-site SEO/Open Graph controls, opt-in nested reader reviews and interactive quizzes, and writer subdomains under *.kaca.blog.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif di go-blog.vz.gay dan goblog.vz.gay. Domain root kaca.blog diarahkan permanen (HTTP 301) ke go-blog.vz.gay, sedangkan blog.vz.gay berdiri sendiri sebagai blog resmi VZ. Mendukung kuota fair-use harian, 5-mode backup SHA-256, dan Open REST API v1 per blog.
+- **Architecture & Privacy Notes (EN)**: Live at go-blog.vz.gay and goblog.vz.gay. Root domain kaca.blog redirects (HTTP 301) to go-blog.vz.gay, while blog.vz.gay operates independently as the official VZ Blog. Supports daily fair-use publishing quotas, 5-mode SHA-256 backups, and per-blog Open REST API v1.
+- **Pola Domain & Endpoint / Client Domain Patterns**: `*.kaca.blog`, `wisatamasalalu.kaca.blog`, `ai.wisatamasalalu.kaca.blog`
+- **Aturan Pengalihan 301 / 301 Redirect Rules**: `301 kaca.blog -> https://go-blog.vz.gay`
+- **Sub-Aplikasi / Demo yang Sudah Aktif / Live Child Apps & Demos**:
+  - `wisatamasalalu.kaca.blog` — UNUL — Dokumentasi Bahasa & Enki Engine [app]: Dokumentasi resmi bahasa pemrograman UNUL & Enki Engine C di *.kaca.blog (Playground kompiler C/UNUL 2-Worker Service Bindings + Cloudflare Containers GCC non-root berbatas ulimit & timeout: Segera Hadir / Coming Soon) | Official UNUL programming language & Enki Engine C documentation on *.kaca.blog (2-Worker Service Bindings + Cloudflare Containers non-root GCC online compiler sandbox with ulimit & timeout isolation: Coming Soon)
+  - `ai.wisatamasalalu.kaca.blog` — UNUL AI — Pelatihan Model & Obrolan Bahasa UNUL [app]: Portal pelatihan dataset ChatML Enki & ruang obrolan multibahasa UNUL (Indonesia, Arab, Jawa, Sunda, Hindi) | Enki ChatML dataset training hub & multi-language UNUL AI conversational portal
+
+### 14. VZ Official Blog (blog.vz.gay)
+- **ID Layanan / Service ID**: `blog`
+- **Domain Utama / Primary Domain**: `blog.vz.gay` (https://blog.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Web & Bisnis / Web & Business
+- **Kategori Sekunder / Secondary Categories**: Media & Hiburan / Media & Culture
+- **Tipe Layanan (ID)**: Blog Resmi & Catatan Rilis Ekosistem
+- **Service Type (EN)**: Official Ecosystem Blog & Release Notes
+- **Deskripsi (ID)**: Publikasi resmi ekosistem vz.gay untuk pengumuman rilis layanan, artikel arsitektur teknis, panduan pengguna, dan pembaruan produk tanpa subdomain klien tingkat dua.
+- **Description (EN)**: Official vz.gay publication for platform release announcements, engineering notes, user guides, and ecosystem updates on a clean dedicated domain without level-2 client subdomains.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif di blog.vz.gay sebagai blog resmi internal VZ (tidak lagi dialihkan ke Go-Blog maupun memakai *.blog.vz.gay karena batas SSL wildcard Cloudflare pada subdomain tingkat 2).
+- **Architecture & Privacy Notes (EN)**: Live at blog.vz.gay as the official VZ blog (no longer redirecting to Go-Blog or using *.blog.vz.gay due to Cloudflare level-2 wildcard SSL limitations).
+
+### 15. VZ Business (business.vz.gay)
+- **ID Layanan / Service ID**: `business`
+- **Domain Utama / Primary Domain**: `business.vz.gay` (https://business.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Web & Bisnis / Web & Business
+- **Tipe Layanan (ID)**: Generator Marketplace SaaS, 6-Channel Checkout & QRIS Dinamis
+- **Service Type (EN)**: SaaS Marketplace Generator, 6-Channel Checkout & Dynamic QRIS
+- **Deskripsi (ID)**: Generator marketplace dan etalase toko online SaaS yang sudah aktif di business.vz.gay dengan subdomain bisnis instan (*.jajanan.online, *.biz.orgz.top). Kini dilengkapi Mesin Pembayaran & Checkout Mandiri 6-Kanal (QRIS Statis & EMVCo QRIS Dinamis CRC-16 otomatis, Opsi Bayar DP vs Lunas, Transfer Bank/E-Wallet, Checkout & Pengingat Multi-Gateway WhatsApp, Tautan/API Pembayaran Eksternal Tripay/Midtrans/Xendit/Mayar, COD, Cetak Invoice Toko PDF INV-..., serta pratinjau VZ Pay pay.vz.gay).
+- **Description (EN)**: Live turnkey SaaS marketplace and online storefront generator at business.vz.gay with instant merchant subdomains (*.jajanan.online, *.biz.orgz.top). Now equipped with a 6-Channel Merchant Payment & Checkout Engine (Static & automated EMVCo Dynamic QRIS CRC-16, Down Payment DP vs Full Payment, Manual Bank/E-Wallet, Multi-Gateway WhatsApp Checkout & Reminders, External Payment Links/APIs for Tripay/Midtrans/Xendit/Mayar, COD, Printable Store Invoice PDFs INV-..., and VZ Pay pay.vz.gay preview).
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif di business.vz.gay dengan dukungan sponsor jajanserver.com. Menyediakan 3 mode alur checkout keranjang, blok opsional Booking Jadwal Layanan & Portfolio Lightbox maupun Katalog Flipbook 3D, ringkasan finansial merchant, serta audit log perubahan pembayaran yang terisolasi per toko.
+- **Architecture & Privacy Notes (EN)**: Live at business.vz.gay and sponsored by jajanserver.com. Offers 3 selectable buyer cart checkout flows, optional Service Booking & Portfolio Lightbox and 3D Flipbook Catalog blocks, merchant financial summaries, and per-store isolated payment audit logging.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Matriks 6 Kanal Pembayaran & EMVCo QRIS Dinamis (CRC-16) / 6-Channel Payment Matrix & EMVCo Dynamic QRIS (CRC-16)*: QRIS Statis & Konversi QRIS Dinamis CRC-16 otomatis · Bank/E-Wallet · WhatsApp · Link/API Eksternal (Midtrans/Xendit/Tripay) · COD · Pratinjau VZ Pay | Static & automated EMVCo Dynamic QRIS CRC-16 · Bank/E-Wallet · WhatsApp · External Links/APIs (Midtrans/Xendit/Tripay) · COD · VZ Pay Preview
+  - *3 Mode Checkout, Opsi Down Payment (DP) & Invoice PDF / 3 Checkout Modes, Down Payment (DP) & Printable Invoice PDF*: Pilihan bayar DP (% / nominal IDR) atau Lunas · Halaman Invoice Toko (INV-...) dengan unggah bukti bayar & Cetak PDF · Multi-Gateway WA (wa.me, Fonnte, Wablas, WA Cloud) | Selectable DP (% or fixed IDR) vs Full Payment · Store Invoice (INV-...) with proof upload & Print to PDF · Multi-Gateway WA (wa.me, Fonnte, Wablas, WA Cloud)
+  - *Modul Toko Opt-In (Booking, Flipbook 3D, Ulasan & Tiket TKT-...) / Opt-In Storefront Modules (Booking, 3D Flipbook, Reviews & Tickets)*: Blok Booking Jadwal & Portfolio Lightbox · Katalog Flipbook 3D · Ulasan Bintang (1–5) · Widget Tiket Bantuan Pelanggan (TKT-YYYY-...) | Service Booking & Portfolio Lightbox block · 3D Flipbook Catalog · 1–5 Star Customer Reviews · Customer Support Ticket Widget (TKT-YYYY-...)
+- **Pola Domain & Endpoint / Client Domain Patterns**: `*.jajanan.online`, `*.biz.orgz.top`
+- **Sub-Aplikasi / Demo yang Sudah Aktif / Live Child Apps & Demos**:
+  - `demo.jajanan.online` — SkripX Self-Hosted Marketplace Demo [demo]: Demo tunggal source code marketplace & portal reseller self-hosted (edisi SaaS menggunakan *.jajanan.online) | Single-domain demo for the self-hosted marketplace & reseller portal code (SaaS edition uses *.jajanan.online)
+  - `jajanan.online` — Jajanan Online SaaS & Qiospay/QRIS Bridge [app]: Portal utama jaringan etalase toko SaaS *.jajanan.online dengan konfigurasi QRIS kustom & mode jembatan pembayaran | Primary network hub for *.jajanan.online SaaS merchant storefronts with custom QRIS and payment bridge support
+- **Sponsor**: jajanserver.com
+
+### 16. VZ Links (links.vz.gay)
+- **ID Layanan / Service ID**: `links`
+- **Domain Utama / Primary Domain**: `links.vz.gay` (https://links.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Web & Bisnis / Web & Business
+- **Tipe Layanan (ID)**: SaaS Link-in-Bio & Pemendek Tautan Lintas Ekosistem
+- **Service Type (EN)**: Link-in-Bio & Cross-Ecosystem URL Shortener
+- **Deskripsi (ID)**: Platform SaaS untuk membuat halaman tautan profil (link-in-bio), pemendek URL kustom cepat, pembuatan kode QR, dan statistik klik yang kini terhubung langsung dengan autentikasi SSO lintas layanan VZ Desk dan VZ Builder.
+- **Description (EN)**: SaaS platform for customizable link-in-bio pages, custom short URLs, QR generation, and click analytics, now natively bridged with cross-service SSO authentication from VZ Desk and VZ Builder.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif di links.vz.gay dengan pengikatan shortlink lintas-tenant yang aman (memvalidasi Origin, header identitas aktor SSO, dan target URL ekosistem *.vz.gay).
+- **Architecture & Privacy Notes (EN)**: Live at links.vz.gay with secure cross-tenant shortlink binding (validating Origin, SSO actor identity headers, and trusted *.vz.gay ecosystem target URLs).
+
+### 17. VZ Ads (ads.vz.gay)
+- **ID Layanan / Service ID**: `ads`
+- **Domain Utama / Primary Domain**: `ads.vz.gay` (https://ads.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Web & Bisnis / Web & Business
+- **Tipe Layanan (ID)**: Gerbang & Sandbox Lelang Jaringan Periklanan Ekosistem VZ
+- **Service Type (EN)**: Official Gateway & Ad Auction Sandbox for the VZ Ad Network
+- **Deskripsi (ID)**: Halaman pengantar resmi dan Sandbox Lelang & Pratinjau Iklan Langsung yang sudah aktif di ads.vz.gay untuk jaringan periklanan kontekstual ekosistem vz.gay (CPC, CPM, & House Sponsor), dilengkapi validator sintaks ads.txt / tag <meta> serta skema bagi hasil transparan 75% Penerbit · 25% Operasional Jaringan (pendaftaran akun mandiri penerbit/pengiklan menyusul, serupa dengan rilis gerbang ai.vz.gay).
+- **Description (EN)**: Official landing gateway and interactive Live Ad Auction & Rendering Sandbox live at ads.vz.gay for the vz.gay contextual ad network (CPC, CPM, & House Sponsor), featuring an instant ads.txt / <meta> syntax validator and a transparent 75% Publisher · 25% Network Operations revenue split (self-serve account onboarding will follow in the next rollout phase, similar to ai.vz.gay).
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif (HTTP 200) di ads.vz.gay menggunakan Cloudflare Pages Functions dengan kriptografi edge untuk penandatanganan token tayangan/klik, skema database properti penerbit & moderasi keamanan konten, serta integrasi ke panel iklan di VZ Builder dan pencairan VZ Pay.
+- **Architecture & Privacy Notes (EN)**: Live (HTTP 200) at ads.vz.gay backed by Cloudflare Pages Functions with edge cryptography for impression/click token signing, publisher property and content moderation database schemas, and planned payout bridging to VZ Pay.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Landing Gateway & Sandbox Lelang Langsung (Aktif di ads.vz.gay) / Landing Gateway & Live Auction Sandbox (Live at ads.vz.gay)*: Simulasi lelang kampanye CPC/CPM/House Sponsor & validator sintaks ads.txt (<meta>) interaktif (pendaftaran mandiri segera dibuka) | Interactive CPC/CPM/House Sponsor auction simulator & instant ads.txt (<meta>) syntax validator (self-serve onboarding opening next)
+  - *Skema Bagi Hasil Transparan & Anti-Fraud Edge / Transparent Revenue Split & Edge Anti-Fraud*: 75% Pendapatan Penerbit · 25% Operasional Jaringan · 0% Biaya House Backfill · Penandatanganan token kriptografi di Cloudflare Edge | 75% Publisher Revenue · 25% Network Operations · 0% House Backfill Fee · Edge cryptographic impression/click token signing
+- **Pola Domain & Endpoint / Client Domain Patterns**: `ads.vz.gay`
+
+### 18. VZ Codeplace (codeplace.vz.gay)
+- **ID Layanan / Service ID**: `codeplace`
+- **Domain Utama / Primary Domain**: `codeplace.vz.gay` (https://codeplace.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Developer & Cloud
+- **Tipe Layanan (ID)**: Katalog Source Code & Template Aplikasi
+- **Service Type (EN)**: Source Code & App Template Marketplace
+- **Deskripsi (ID)**: Pusat distribusi template aplikasi dan source code siap pakai berbasis Node.js, TypeScript, PHP, hingga aplikasi Android Kotlin yang sudah aktif di codeplace.vz.gay dan dilengkapi demo langsung.
+- **Description (EN)**: Live source code and application template marketplace at codeplace.vz.gay for Node.js, TypeScript, PHP, and Kotlin Android projects, each paired with an interactive preview.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif di codeplace.vz.gay. Setiap paket kode atau template aplikasi memiliki lingkungan pratinjau langsung di bawah *.code.vz.gay atau domain demo khusus seperti demo.jajanan.online.
+- **Architecture & Privacy Notes (EN)**: Live at codeplace.vz.gay. Every template or self-hosted code package includes a live preview environment under *.code.vz.gay or dedicated demo hostnames such as demo.jajanan.online.
+- **Pola Domain & Endpoint / Client Domain Patterns**: `*.code.vz.gay`, `demo.jajanan.online`
+- **Sub-Aplikasi / Demo yang Sudah Aktif / Live Child Apps & Demos**:
+  - `lensastudio.code.vz.gay` — Lensa Studio [demo]: Demo aplikasi & showcase template kreatif aktif | Live creative studio application & template showcase
+  - `wiyataxlms.code.vz.gay` (alias `wiyataxlms.orgz.top`) — WiyataxLMS [demo]: Portal akademik & LMS white-label multi-tenant (PPDB Online, Rapor, CMS, AI FAQ, Open API) | Multi-tenant white-label academic portal & LMS (Online PPDB, Gradebook, CMS, AI FAQ, Open API)
+  - `omnipostai.code.vz.gay` — OmniPost AI [demo]: Platform otomasi konten & penerbitan multi-kanal berbasis AI | AI-powered multi-channel content creation & publishing platform
+  - `demo.jajanan.online` — SkripX Marketplace Code [demo]: Source code self-hosted marketplace & portal reseller multi-tenant (1 domain demo khusus kode mandiri) | Self-hosted multi-tenant marketplace & reseller portal code (single dedicated demo domain)
+
+### 19. VZ AI (ai.vz.gay)
+- **ID Layanan / Service ID**: `ai`
+- **Domain Utama / Primary Domain**: `ai.vz.gay` (https://ai.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Developer & Cloud
+- **Kategori Sekunder / Secondary Categories**: Utilitas & Kerja / Utilities & Mail
+- **Tipe Layanan (ID)**: Gerbang Resmi VZ AI & Pratinjau Interaktif chat.ai.vz.gay
+- **Service Type (EN)**: Official VZ AI Gateway & Interactive chat.ai.vz.gay Preview
+- **Deskripsi (ID)**: Halaman pengantar resmi VZ AI yang sudah aktif di ai.vz.gay dengan kotak pratinjau (sandbox) interaktif lokal di browser, sementara portal percakapan penuh sedang dikembangkan secara terpisah di chat.ai.vz.gay dengan dukungan Auth0 SSO (accounts.vz.gay), asisten dokumen & tabel VZ Desk (DOC/DOCX, CSV, XLS/XLSX), serta gerbang API platform.vz.gay.
+- **Description (EN)**: Official VZ AI gateway live at ai.vz.gay featuring a 100% in-browser interactive preview sandbox, while the full conversational workspace is being built on chat.ai.vz.gay with Auth0 SSO (accounts.vz.gay), VZ Desk document and spreadsheet assistance (DOC/DOCX, CSV, XLS/XLSX), and the platform.vz.gay API gateway.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif (HTTP 200) di ai.vz.gay sebagai landing page statis murni di Cloudflare Pages (.pages.dev) dengan konsumsi 0 kuota Workers dan dilengkapi mesin pratinjau lokal di browser serta pendaftaran akses awal. Mengikuti pemisahan domain modern: ai.vz.gay berperan sebagai gerbang pengantar aktif, sedangkan antarmuka obrolan penuh ditempatkan di subdomain terdedikasi chat.ai.vz.gay (Dalam Pengembangan) dan REST API di platform.vz.gay/v1/ai/responses.
+- **Architecture & Privacy Notes (EN)**: Live (HTTP 200) at ai.vz.gay as a pure static landing gateway on Cloudflare Pages (.pages.dev) with zero Workers quota usage, complete with a local in-browser preview engine and early-access registration. Follows a clean domain split: ai.vz.gay serves as the live front door, while the full conversational workspace lives on chat.ai.vz.gay (In Development) and the REST API on platform.vz.gay/v1/ai/responses.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Gerbang Statis & Sandbox Lokal (Aktif di ai.vz.gay) / Static Gateway & In-Browser Sandbox (Live at ai.vz.gay)*: Halaman pengantar statis di Cloudflare Pages (0 kuota Workers) + pratinjau prompt interaktif 100% di browser & daftar akses awal | Pure static Cloudflare Pages gateway (0 Workers quota) + 100% local in-browser interactive prompt sandbox & early-access waitlist
+  - *Portal Chat Terdedikasi (chat.ai.vz.gay — Dalam Pengembangan) / Dedicated Chat Portal (chat.ai.vz.gay — In Development)*: Ruang percakapan penuh dengan riwayat utas, unggah dokumen & Auth0 SSO (accounts.vz.gay), terpisah bersih dari landing page ai.vz.gay | Full conversational workspace with thread history, document uploads & Auth0 SSO (accounts.vz.gay), cleanly separated from ai.vz.gay
+  - *Integrasi VZ Desk & Gerbang API Developer / VZ Desk Integration & Developer API Gateway*: Asisten penulisan & analisis data VZ Desk (DOC/DOCX, CSV, XLS/XLSX) · Endpoint REST JSON direncanakan di platform.vz.gay/v1/ai/responses | VZ Desk document & tabular data assistant (DOC/DOCX, CSV, XLS/XLSX) · Planned REST JSON endpoint at platform.vz.gay/v1/ai/responses
+- **Pola Domain & Endpoint / Client Domain Patterns**: `ai.vz.gay`, `chat.ai.vz.gay`, `platform.vz.gay/v1/ai/responses`
+
+### 20. VZ Play (play.vz.gay)
+- **ID Layanan / Service ID**: `play`
+- **Domain Utama / Primary Domain**: `play.vz.gay` (https://play.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Media & Hiburan / Media & Culture
+- **Tipe Layanan (ID)**: Pusat Game & Aplikasi Web
+- **Service Type (EN)**: Games & Web Apps Hub
+- **Deskripsi (ID)**: Direktori game ringan dan aplikasi utilitas web interaktif yang sudah aktif di play.vz.gay bersama app.vz.gay dan games.vz.gay.
+- **Description (EN)**: Live hub for browser games and interactive web utilities at play.vz.gay alongside app.vz.gay and games.vz.gay.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif di play.vz.gay. Memisahkan namespace *.game.vz.gay untuk game dan *.app.vz.gay untuk aplikasi utilitas web non-game.
+- **Architecture & Privacy Notes (EN)**: Live at play.vz.gay. Separates *.game.vz.gay for games and *.app.vz.gay for non-game web utilities.
+- **Pola Domain & Endpoint / Client Domain Patterns**: `*.game.vz.gay`, `*.app.vz.gay`
+- **Sub-Aplikasi / Demo yang Sudah Aktif / Live Child Apps & Demos**:
+  - `myvault.app.vz.gay` — MyVault [app]: Aplikasi penyimpanan catatan & mesin enkripsi berkas .enc (CipherVaultPro) | Personal vault and .enc file encryption engine (CipherVaultPro)
+  - `pdftoblade.app.vz.gay` — PDF to Blade [app]: Konversi dokumen PDF ke sintaks template HTML/Blade secara cepat | Fast PDF document to HTML/Blade template converter
+  - `directqr.app.vz.gay` — DirectQR [app]: Generator kode QR instan (ekspor PNG/SVG) tanpa perantara pelacakan | Instant direct QR code generator (PNG/SVG export) without tracking hops
+  - `inkframeflipbook.game.vz.gay` (alias `flipbook.semangatliterasi.orgz.top`) — InkFrame Flipbook [game]: Flipbook 3D WebGL interaktif, komik edukasi APE, kuis, & papan peringkat pembaca | Interactive 3D WebGL flipbook, educational APE comics, quizzes & reader leaderboard
+  - `reaksi-cepat.game.vz.gay` — Reaksi Cepat [game]: Mini-game uji ketangkasan & kecepatan refleks langsung di browser | Fast-paced browser reflex and reaction-speed challenge mini-game
+
+### 21. VZ Games (games.vz.gay)
+- **ID Layanan / Service ID**: `games`
+- **Domain Utama / Primary Domain**: `games.vz.gay` (https://games.vz.gay)
+- **Domain Alias / Alias Domains**: `game.vz.gay`
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Media & Hiburan / Media & Culture
+- **Kategori Sekunder / Secondary Categories**: Developer & Cloud
+- **Tipe Layanan (ID)**: Portal 96+ Mini-Games Lintas Usia, Multiplayer & Creator Studio
+- **Service Type (EN)**: 96+ Cross-Age Mini-Games Portal, Multiplayer & Creator Studio
+- **Deskripsi (ID)**: Portal 96+ mini-games web lintas usia (remaja, dewasa, hingga lansia) dengan dukungan 5 bahasa dan mode Multiplayer Online yang sudah aktif di games.vz.gay (game.vz.gay), dilengkapi Creator Studio untuk merancang dan memublikasikan game ke subdomain *.game.vz.gay.
+- **Description (EN)**: Live portal featuring 96+ cross-age browser mini-games (teens, adults, and seniors) across 5 languages with Online Multiplayer at games.vz.gay (game.vz.gay), paired with an interactive Creator Studio for publishing games to *.game.vz.gay.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif di games.vz.gay dan alias game.vz.gay dengan pemilihan target audiens granular di Creator Studio, dukungan multiplayer real-time, serta peluncur game ringan langsung di browser.
+- **Architecture & Privacy Notes (EN)**: Live at games.vz.gay and alias game.vz.gay with granular audience targeting in Creator Studio, real-time multiplayer, and an instant browser game launcher.
+- **Pola Domain & Endpoint / Client Domain Patterns**: `*.game.vz.gay`, `reaksi-cepat.game.vz.gay`, `inkframeflipbook.game.vz.gay`
+- **Sub-Aplikasi / Demo yang Sudah Aktif / Live Child Apps & Demos**:
+  - `reaksi-cepat.game.vz.gay` — Reaksi Cepat [game]: Game ketangkasan refleks aktif di jaringan *.game.vz.gay | Live reflex & reaction speed mini-game on *.game.vz.gay
+  - `inkframeflipbook.game.vz.gay` (alias `flipbook.semangatliterasi.orgz.top`) — InkFrame Flipbook 3D [game]: Flipbook 3D interaktif dengan gamifikasi XP, kuis APE & papan peringkat | 3D interactive flipbook with XP gamification, APE quizzes & leaderboards
+
+### 22. WonderPlace (wonderplace.vz.gay)
+- **ID Layanan / Service ID**: `wonderplace`
+- **Domain Utama / Primary Domain**: `wonderplace.vz.gay` (https://wonderplace.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Media & Hiburan / Media & Culture
+- **Tipe Layanan (ID)**: Jejaring Sosial Ruang Aman & Inklusif
+- **Service Type (EN)**: Inclusive Safe-Space Social Network
+- **Deskripsi (ID)**: Platform jejaring sosial komunitas yang sudah aktif di wonderplace.vz.gay sebagai ruang aman inklusif untuk berbagi kiriman, foto, dan interaksi berlandaskan humanisme universal sesuai ToS TLD .gay.
+- **Description (EN)**: Live community social networking platform at wonderplace.vz.gay built as an inclusive safe space for sharing posts, photos, and connections rooted in universal humanism and .gay TLD Terms of Service.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif (HTTP 200) di wonderplace.vz.gay dengan moderasi komunitas aktif untuk menjaga ruang interaksi yang aman, setara, dan bebas ujaran kebencian sesuai kebijakan TLD .gay.
+- **Architecture & Privacy Notes (EN)**: Live (HTTP 200) at wonderplace.vz.gay and operated with active community moderation to uphold an inclusive, harassment-free environment aligned with .gay TLD policy.
+
+### 23. VZ Green (green.vz.gay)
+- **ID Layanan / Service ID**: `green`
+- **Domain Utama / Primary Domain**: `green.vz.gay` (https://green.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Edukasi / Education
+- **Kategori Sekunder / Secondary Categories**: Sistem & Komunitas / System & Community
+- **Tipe Layanan (ID)**: Edukasi Lingkungan, Jejak Karbon & Konservasi Flora-Fauna
+- **Service Type (EN)**: Environmental Education, Carbon Index & Conservation Hub
+- **Deskripsi (ID)**: Layanan edukasi lingkungan hidup, umpan berita & komunitas aksi hijau, pelacak indeks jejak karbon harian, pusat konservasi flora-fauna, serta kanal pelaporan perlindungan satwa berverifikasi Turnstile yang sudah aktif di green.vz.gay. Melalui VZ Green, vz.gay memperluas kebijakan anti-kekerasan bawaan TLD .gay agar melindungi bukan hanya manusia, melainkan seluruh makhluk hidup.
+- **Description (EN)**: Live environmental education platform, green-action community feed, daily carbon footprint tracker, flora and fauna conservation hub, and Turnstile-protected wildlife & ecological abuse reporting center at green.vz.gay. Through VZ Green, vz.gay expands the foundational .gay TLD anti-harassment policy to protect not only humans, but all living beings.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif (HTTP 200) di green.vz.gay melalui jaringan Cloudflare dengan Auth0 SSO, kompresi gambar sisi-klien, pelacak emisi karbon harian, direktori konservasi flora & fauna, linimasa aksi hijau, serta formulir pelaporan isu ekologi & perlindungan hewan dengan Cloudflare Turnstile dan moderasi admin.
+- **Architecture & Privacy Notes (EN)**: Live (HTTP 200) at green.vz.gay on Cloudflare with Auth0 SSO, client-side image compression, daily carbon footprint tracking, flora and fauna conservation directories, a green action feed, and a Cloudflare Turnstile-protected ecological & animal-welfare reporting pipeline with admin moderation.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Indeks Jejak Karbon Harian / Daily Carbon Footprint Index*: Pelacakan emisi harian transportasi, energi & pola konsumsi lengkap dengan target pengurangan bertahap | Daily emissions tracking across transit, energy & habits with actionable reduction benchmarks
+  - *Konservasi Flora, Fauna & Satwa / Flora, Fauna & Animal Protection*: Edukasi keanekaragaman hayati, pemetaan habitat, serta kampanye perlindungan & kesejahteraan hewan | Biodiversity literacy, habitat awareness, and wildlife conservation & animal welfare advocacy
+  - *Komunitas Pegiat & Aktivis Lingkungan / Environmental Activist Community*: Ruang kolaborasi aksi hijau, proyek penghijauan, dan pelaporan isu kerusakan ekologi secara terbuka | Collaborative hub for green initiatives, reforestation drives, and transparent ecological advocacy
+  - *Perluasan Kebijakan Non-Kekerasan .gay / Expanded .gay All-Beings Protection*: Melindungi seluruh makhluk hidup (manusia, hewan & ekosistem) dari kekerasan, pelecehan, dan kekejaman | Protecting all living beings (humans, animals & ecosystems) from violence, harassment, and cruelty
+- **Pola Domain & Endpoint / Client Domain Patterns**: `green.vz.gay`
+
+### 24. VZ Support (support.vz.gay)
+- **ID Layanan / Service ID**: `support`
+- **Domain Utama / Primary Domain**: `support.vz.gay` (https://support.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Sistem & Komunitas / System & Community
+- **Tipe Layanan (ID)**: Pusat Tiket Dukungan (Worker + D1), Konsol Teknisi & Roadmap CS AI
+- **Service Type (EN)**: Support Ticket Intake (Worker + D1), Tech Console & AI Support Roadmap
+- **Deskripsi (ID)**: Pusat layanan bantuan dan tiket dukungan resmi ekosistem vz.gay yang sudah aktif di support.vz.gay. Rilis fondasi v1 berbasis Cloudflare Worker + D1 menyediakan intake tiket publik (POST /api/public/tickets) yang dilindungi Cloudflare Turnstile serta Konsol Teknisi (Technician Console) yang diamankan dengan Cloudflare Access JWT, disusul tahap pengembangan berikutnya untuk Customer Panel, Live Chat, dan AI Agents Chatbox.
+- **Description (EN)**: Official support and ticket management center for the vz.gay ecosystem, now live at support.vz.gay. Its v1 Cloudflare Worker + D1 foundation provides Turnstile-protected public ticket intake (POST /api/public/tickets) and a Cloudflare Access JWT-protected Technician Console, with upcoming roadmap phases adding a Customer Lookup Panel, real-time Live Chat, and an AI Agents Chatbox.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif di produksi sebagai Cloudflare Worker dengan database D1 (SUPPORT_DB / vz_support_db), validasi CORS + Cloudflare Turnstile (0x4AAAAAAGWaOorjmzmCqhEP) untuk pelaporan publik dari vz.gay/legal/abuse, serta autentikasi Cloudflare Access JWT untuk rute staf (/, /api/tickets). Fitur notifikasi email, lampiran berkas, pelacakan status mandiri (Customer Panel), Live Chat, dan AI Agents Chatbox masuk dalam peta jalan (roadmap) tahap berikutnya.
+- **Architecture & Privacy Notes (EN)**: Live in production as a Cloudflare Worker backed by D1 (SUPPORT_DB / vz_support_db), enforcing CORS + server-side Turnstile verification (0x4AAAAAAGWaOorjmzmCqhEP) for public submissions from vz.gay/legal/abuse and Cloudflare Access JWT validation for staff routes (/, /api/tickets). Email notifications, attachments, public customer ticket lookup, Live Chat, and the AI Agents Chatbox are scheduled for upcoming roadmap phases.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Modul Inti v1 Aktif (Worker + D1 + Turnstile + Access) / Live Core v1 Modules (Worker + D1 + Turnstile + Access)*: Public Ticket Intake (POST /api/public/tickets) · Penyimpanan D1 (vz_support_db) · Technician Console dengan Cloudflare Access JWT | Public Ticket Intake (POST /api/public/tickets) · D1 Storage (vz_support_db) · Cloudflare Access JWT Technician Console
+  - *Roadmap Tahap Berikutnya (Pengembangan Lanjutan) / Upcoming Roadmap Phases (Planned Post-v1)*: Customer Panel & Cek Status Tiket Publik · Live Chat Real-Time · AI Agents Chatbox · Notifikasi Email & SLA | Customer Ticket Lookup Panel · Real-Time Live Chat · AI Agents Chatbox · Automated Email & SLA Workflows
+- **Pola Domain & Endpoint / Client Domain Patterns**: `support.vz.gay`, `support.vz.gay/api/public/tickets`
+
+### 25. VZ Health (health.vz.gay)
+- **ID Layanan / Service ID**: `health`
+- **Domain Utama / Primary Domain**: `health.vz.gay` (https://health.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Sistem & Komunitas / System & Community
+- **Kategori Sekunder / Secondary Categories**: Edukasi / Education
+- **Tipe Layanan (ID)**: Portal RSS Kesehatan Resmi & Komunitas Pemulihan
+- **Service Type (EN)**: Official Health RSS Portal & Recovery Community
+- **Deskripsi (ID)**: Portal informasi kesehatan aktif di health.vz.gay yang mengagregasi berita RSS kesehatan resmi dari Kemenkes RI, WHO, NIH MedlinePlus, dan CDC, dipadukan dengan linimasa komunitas dukungan pemulihan publik serta check-in harian.
+- **Description (EN)**: Live public health portal at health.vz.gay aggregating official health RSS feeds from Kemenkes RI, WHO, NIH MedlinePlus, and CDC, paired with an open recovery support community timeline and daily wellness check-ins.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif (Live · HTTP 200) di health.vz.gay. Menggabungkan agregasi feed RSS kesehatan resmi (Kemenkes RI, WHO, NIH MedlinePlus, CDC) dengan linimasa komunitas dukungan pemulihan publik serta fitur check-in harian.
+- **Architecture & Privacy Notes (EN)**: Live in production (HTTP 200) at health.vz.gay. Combines official health RSS feed aggregation (Kemenkes RI, WHO, NIH MedlinePlus, CDC) with a chronological public recovery community timeline and daily check-in logs.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Status Produksi / Production Status*: Aktif (Live · HTTPS 200) di health.vz.gay · Konten penuh siap digunakan | Live (HTTPS 200) at health.vz.gay · Full production content ready to use
+  - *Agregasi Feed RSS Kesehatan Resmi / Official Health RSS Aggregation*: Umpan berita resmi terkurasi dari Kemenkes RI, WHO, NIH MedlinePlus & CDC | Curated official health feeds from Kemenkes RI, WHO, NIH MedlinePlus & CDC
+  - *Komunitas Pemulihan & Check-In Harian / Recovery Community & Daily Check-Ins*: Linimasa komunitas dukungan pemulihan publik dilengkapi check-in harian untuk saling menyemangati | Public recovery support community timeline paired with daily check-ins for peer encouragement
+- **Pola Domain & Endpoint / Client Domain Patterns**: `health.vz.gay`
+
+### 26. VZ Fit (fit.vz.gay)
+- **ID Layanan / Service ID**: `fit`
+- **Domain Utama / Primary Domain**: `fit.vz.gay` (https://fit.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Utilitas & Kerja / Utilities & Mail
+- **Kategori Sekunder / Secondary Categories**: Sistem & Komunitas / System & Community
+- **Tipe Layanan (ID)**: Pelacak BMI/IMT, Workout Harian & Hub Olahraga
+- **Service Type (EN)**: BMI/IMT Tracker, Daily Workouts & Sports Hub
+- **Deskripsi (ID)**: Platform kebugaran dan olahraga aktif di fit.vz.gay untuk memantau BMI/IMT standar Kemenkes Asia-Pasifik & WHO, mencatat workout harian dengan kalkulator kalori MET & GPX, mengecek kesiapan udara luar ruang Open-Meteo, serta berbagi progres di linimasa komunitas olahraga.
+- **Description (EN)**: Live sports and fitness hub at fit.vz.gay for tracking Kemenkes Asia-Pacific & WHO BMI/IMT metrics, logging daily workouts with MET & GPX calorie calculations, checking Open-Meteo outdoor air readiness, and sharing milestones on the sports community timeline.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif (Live · HTTP 200) di fit.vz.gay. Menyediakan kalkulator & riwayat BMI/IMT (standar Kemenkes Asia-Pasifik & WHO), catatan workout harian (MET & GPX), indikator kesiapan udara luar ruang Open-Meteo, konektor aktivitas, dan linimasa komunitas olahraga.
+- **Architecture & Privacy Notes (EN)**: Live in production (HTTP 200) at fit.vz.gay. Delivers Kemenkes Asia-Pacific & WHO BMI/IMT tracking, daily workout logging with MET & GPX calorie calculators, Open-Meteo outdoor air quality readiness, activity connectors, and a sports community timeline.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Status Produksi / Production Status*: Aktif (Live · HTTPS 200) di fit.vz.gay · Konten penuh siap digunakan | Live (HTTPS 200) at fit.vz.gay · Full production content ready to use
+  - *Pelacak BMI/IMT & Workout MET/GPX / BMI/IMT & MET/GPX Workout Logs*: Standar Kemenkes Asia-Pasifik & WHO · Catatan latihan harian, kalkulator kalori MET & dukungan jalur GPX | Kemenkes Asia-Pacific & WHO standards · Daily workout logs, MET calorie calculator & GPX route support
+  - *Kesiapan Udara Open-Meteo & Komunitas / Open-Meteo Air Readiness & Community*: Pemantauan kualitas udara luar ruang Open-Meteo + linimasa komunitas olahraga interaktif | Open-Meteo outdoor air readiness checks + interactive sports community timeline
+- **Pola Domain & Endpoint / Client Domain Patterns**: `fit.vz.gay`
+
+### 27. VZ Menfess (menfess.vz.gay)
+- **ID Layanan / Service ID**: `menfess`
+- **Domain Utama / Primary Domain**: `menfess.vz.gay` (https://menfess.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Media & Hiburan / Media & Culture
+- **Kategori Sekunder / Secondary Categories**: Sistem & Komunitas / System & Community
+- **Tipe Layanan (ID)**: Pesan Anonim, Inbox Q&A @username & Studio Kartu 1080p
+- **Service Type (EN)**: Anonymous Confessions, @username Q&A Inboxes & 1080p Card Studio
+- **Deskripsi (ID)**: Platform layanan menfess anonim tanpa login, kotak tanya-jawab (Q&A) @username dengan 4 mode privasi & isolasi ketat pemilik inbox, tautan privat 1-per-1 (/q/, /m/, /c/, /k/), ruang obrolan tematik, serta Studio Kartu Visual 1080p siap bagikan yang sudah aktif di menfess.vz.gay.
+- **Description (EN)**: Live anonymous confession platform at menfess.vz.gay featuring no-login menfess drops, @username Q&A inboxes with 4 privacy modes and strict owner isolation, 1-on-1 private links (/q/, /m/, /c/, /k/), thematic community chat rooms, and a 1080p Visual Card Studio.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif (HTTP 200, Rilis Alpha) di atas Cloudflare Workers terpadu dengan binding D1/KV, pembatasan domain eksklusif menfess.vz.gay/*, penyaringan privasi inbox sisi-server & sisi-klien, pengiriman terjadwal, slow-mode, serta filter pemicu kata khusus (custom triggers) sesuai standar keselamatan TLD .gay.
+- **Architecture & Privacy Notes (EN)**: Live (HTTP 200, Alpha Release) on unified Cloudflare Workers with D1/KV bindings, strict domain locking to menfess.vz.gay/*, server-side and client-side personal inbox privacy filtering, scheduled drops, slow-mode, and custom trigger moderation aligned with .gay TLD safety standards.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Linimasa Menfess, Papan Privat (/m/) & Tautan 1:1 (/q/, /c/, /k/) / Public Timeline, Private Boards (/m/) & 1:1 Links (/q/, /c/, /k/)*: Kirim menfess terjadwal atau instan tanpa login · Papan menfess komunitas privat & tautan rahasia berproteksi kode pengelola | Instant or scheduled anonymous menfess drops without login · Private boards & secret management-code links
+  - *Inbox Q&A @username (4 Mode Privasi) & Studio Kartu 1080p / @username Q&A Inbox (4 Privacy Modes) & 1080p Card Studio*: Penyaringan server-side khusus pemilik inbox untuk pesan pribadi · Ekspor kartu visual 1080p multi-rasio & ruang chat tematik | Strict server-side owner filtering for private inbox messages · Multi-aspect 1080p visual card generator & thematic chat rooms
+- **Pola Domain & Endpoint / Client Domain Patterns**: `menfess.vz.gay`, `menfess.vz.gay/@$USERNAME`, `menfess.vz.gay/m/$BOARD_ID`, `menfess.vz.gay/q/$LINK_ID`
+
+### 28. VZ RTC (Talk, Room & Cast) (rtc.vz.gay)
+- **ID Layanan / Service ID**: `realtime-comm-group`
+- **Domain Utama / Primary Domain**: `rtc.vz.gay` (https://rtc.vz.gay)
+- **Domain Alias / Alias Domains**: `talk.vz.gay`, `room.vz.gay`, `cast.vz.gay`
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Utilitas & Kerja / Utilities & Mail
+- **Kategori Sekunder / Secondary Categories**: Media & Hiburan / Media & Culture, Sistem & Komunitas / System & Community, Web & Bisnis / Web & Business
+- **Tipe Layanan (ID)**: Hub Komunikasi Real-Time 3-in-1: Talk 1:1, Room 100+ & Cast Live
+- **Service Type (EN)**: 3-in-1 Realtime Communication Hub: Talk 1:1, Room 100+ & Live Cast
+- **Deskripsi (ID)**: Hub layanan komunikasi suara, video, dan podcast real-time yang sudah aktif (Live) di rtc.vz.gay beserta 3 subdomain produksinya: panggilan 1:1 privat berverifikasi Auth0 SSO (talk.vz.gay), ruang konferensi video grup hingga 100+ peserta (room.vz.gay), serta direktori podcast publik, RSS 2.0, dan siaran audio live interaktif (cast.vz.gay).
+- **Description (EN)**: Live 3-in-1 real-time voice, video, and podcast hub at rtc.vz.gay uniting its three production subdomains: private 1-on-1 calls with two-way Auth0 SSO verification (talk.vz.gay), 100+ participant group video conferencing rooms (room.vz.gay), and a public podcast directory, open RSS 2.0 feeds, and live audio stage (cast.vz.gay).
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif di produksi (HTTPS 200) pada hub rtc.vz.gay beserta ketiga subdomainnya (talk.vz.gay, room.vz.gay, dan cast.vz.gay) di atas Cloudflare Workers, Durable Objects, Cloudflare Realtime (STUN/TURN & SFU), R2, D1, dan Auth0 SSO: (1) talk.vz.gay melayani panggilan 1:1 privat dengan verifikasi dua arah Auth0 SSO dan kamera/mikrofon opt-in via P2P WebRTC + TURN; (2) room.vz.gay menjalankan konferensi video grup 100+ peserta via Realtime SFU lengkap dengan nama panggilan tamu, kode PIN, Ruang Tunggu Host, Allowlist Email SSO, berbagi layar, Grid Pagination, dan Simulcast adaptif; (3) cast.vz.gay menyajikan direktori podcast on-demand, feed RSS 2.0 terbuka di R2 + D1, serta panggung siaran audio live interaktif.
+- **Architecture & Privacy Notes (EN)**: Live in production (HTTPS 200) across hub domain rtc.vz.gay and all three subdomains (talk.vz.gay, room.vz.gay, and cast.vz.gay) powered by Cloudflare Workers, Durable Objects, Cloudflare Realtime (STUN/TURN & SFU), R2, D1, and Auth0 SSO: (1) talk.vz.gay handles private 1-on-1 calls with two-way Auth0 SSO verification and opt-in camera/mic via P2P WebRTC + TURN; (2) room.vz.gay powers 100+ participant group video conferences via Realtime SFU with guest nicknames, PIN access codes, Host Waiting Room, SSO Email Allowlist, screen sharing, Grid Pagination, and adaptive Simulcast; (3) cast.vz.gay delivers a public on-demand podcast directory, open RSS 2.0 feeds on R2 + D1, and interactive live audio broadcast stages.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *1. VZ Talk (talk.vz.gay — Panggilan 1:1 Privat · Live) / 1. VZ Talk (talk.vz.gay — Private 1:1 Calls · Live)*: Panggilan suara & video 1 lawan 1 privat dengan verifikasi dua arah Auth0 SSO, kamera/mikrofon opt-in, Durable Objects signaling & Cloudflare STUN/TURN | Private 1-on-1 voice & video calls with two-way Auth0 SSO verification, opt-in camera/mic, Durable Objects signaling & Cloudflare STUN/TURN
+  - *2. VZ Room (room.vz.gay — Konferensi Video 100+ Peserta · Live) / 2. VZ Room (room.vz.gay — 100+ Participant Video Rooms · Live)*: Konferensi video grup Cloudflare Realtime SFU dengan dukungan nama panggilan tamu, kode PIN, Ruang Tunggu Host, Allowlist Email SSO, berbagi layar & Simulcast | Cloudflare Realtime SFU group conferencing supporting guest nicknames, PIN codes, Host Waiting Room, SSO Email Allowlist, screen sharing & Simulcast
+  - *3. VZ Cast (cast.vz.gay — Direktori Podcast & Audio Live · Live) / 3. VZ Cast (cast.vz.gay — Podcast Directory & Live Audio · Live)*: Direktori publik episode podcast on-demand, feed RSS 2.0 terbuka (R2 + D1), serta panggung siaran audio live interaktif berbasis Realtime SFU | Public on-demand podcast directory, open RSS 2.0 feeds (R2 + D1), and interactive live audio broadcast stage via Realtime SFU
+- **Pola Domain & Endpoint / Client Domain Patterns**: `rtc.vz.gay`, `talk.vz.gay`, `room.vz.gay`, `cast.vz.gay`
+- **Sub-Aplikasi / Demo yang Sudah Aktif / Live Child Apps & Demos**:
+  - `talk.vz.gay` — VZ Talk [app]: Panggilan suara & video 1 lawan 1 privat dengan verifikasi dua arah Auth0 SSO serta kontrol kamera dan mikrofon opt-in | Private 1-on-1 voice & video calling with two-way Auth0 SSO verification and opt-in camera/microphone controls
+  - `room.vz.gay` — VZ Room [app]: Konferensi video grup hingga 100+ peserta dengan nama panggilan tamu, kode PIN, Ruang Tunggu Host, Allowlist Email SSO & berbagi layar | Group video conferencing for up to 100+ participants with guest nicknames, PIN codes, Host Waiting Room, SSO Email Allowlist & screen sharing
+  - `cast.vz.gay` — VZ Cast [app]: Direktori publik episode podcast on-demand, feed RSS 2.0 terbuka, dan panggung siaran audio live interaktif | Public on-demand podcast episode directory, open RSS 2.0 feeds, and interactive live audio broadcast stage
+
+### 29. VZ Forum (forum.vz.gay)
+- **ID Layanan / Service ID**: `forum`
+- **Domain Utama / Primary Domain**: `forum.vz.gay` (https://forum.vz.gay)
+- **Status**: `LIVE`
+- **Kategori Utama / Primary Category**: Sistem & Komunitas / System & Community
+- **Tipe Layanan (ID)**: Forum Resmi Dukungan, Komunitas Publik & Developer
+- **Service Type (EN)**: Official Support, Public & Developer Forum
+- **Deskripsi (ID)**: Forum diskusi resmi aktif (Official VZ Forum Support) di forum.vz.gay berbasis Flarum untuk berbagi pengetahuan, tanya-jawab dukungan layanan vz.gay, serta kolaborasi terbuka komunitas publik dan developer.
+- **Description (EN)**: Live official discussion forum (Official VZ Forum Support) at forum.vz.gay powered by Flarum for knowledge sharing, vz.gay platform support Q&A, and open collaboration among community members and developers.
+- **Catatan Arsitektur & Privasi (ID)**: Sudah aktif (Live · HTTP 200) di forum.vz.gay menggunakan mesin forum modern Flarum dengan dukungan tema terang/gelap otomatis, utas diskusi terstruktur, dan kanal tanya-jawab ekosistem vz.gay.
+- **Architecture & Privacy Notes (EN)**: Live in production (HTTP 200) at forum.vz.gay powered by Flarum with automatic light/dark theme support, structured discussion threads, and dedicated vz.gay ecosystem support channels.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Status Produksi / Production Status*: Aktif (Live · HTTPS 200) di forum.vz.gay — Official VZ Forum Support | Live (HTTPS 200) at forum.vz.gay — Official VZ Forum Support
+  - *Mesin Forum & Ruang Diskusi / Forum Engine & Discussion Channels*: Berbasis Flarum ringan & responsif · Utas dukungan layanan, pengumuman, berbagi tips & kolaborasi komunitas | Lightweight responsive Flarum platform · Service support Q&A, announcements, community guides & developer collaboration
+- **Pola Domain & Endpoint / Client Domain Patterns**: `forum.vz.gay`
+
+---
+
+## Bagian B: 17 Sub-Aplikasi Aktif di Dalam Suite VZ Desk (desk.vz.gay)
+
+Seluruh 17 aplikasi kerja modular di bawah `desk.vz.gay` sudah aktif (Live) dengan penyimpanan sumber teks polos yang ringan (`.md`, `.csv`, `.svg`, `.typ`, `.vcf`), ekspor penuh ke format dokumen perkantoran (`DOC/DOCX`, `XLS/XLSX`, `PPT/PPTX`, `PDF`), publikasi UGC publik ke `view.vz.gay` dan `pub.vz.gay`, serta enkripsi offline `.enc` lewat MyVault (`myvault.app.vz.gay`):
+
+### B.1. VZ Docs (docs.vz.gay)
+- **URL**: https://docs.vz.gay
+- **Grup / Group**: `documents_publishing`
+- **Referensi Fungsi (ID)**: Pengolah Kata & Dokumen (Ekspor DOC/DOCX, PDF, .md)
+- **Function Reference (EN)**: Word Processor & Documents (Export DOC/DOCX, PDF, .md)
+- **Deskripsi (ID)**: Editor dokumen kolaboratif ringan berbasis teks polos (.md) dengan kompresi media WebP/AVIF, autosave SSO, serta dukungan ekspor langsung ke format dokumen kantor DOC/DOCX, ODT, dan PDF.
+- **Description (EN)**: Lightweight collaborative document editor built on plain text (.md) with WebP/AVIF media compression, SSO autosave, and direct export to office document formats DOC/DOCX, ODT, and PDF.
+- **Format & Ekspor (ID)**: Sumber .md + ekspor DOC/DOCX & PDF · Bundel offline terenkripsi .enc (MyVault)
+- **Formats & Export (EN)**: .md source + DOC/DOCX & PDF export · Offline encrypted .enc bundle (MyVault)
+
+### B.2. VZ Sheets (sheets.vz.gay)
+- **URL**: https://sheets.vz.gay
+- **Grup / Group**: `documents_publishing`
+- **Referensi Fungsi (ID)**: Lembar Kerja & Spreadsheet (Ekspor XLS/XLSX, CSV)
+- **Function Reference (EN)**: Spreadsheet & Tabular Data (Export XLS/XLSX, CSV)
+- **Deskripsi (ID)**: Lembar kerja data tabular berkecepatan tinggi berbasis .csv yang mendukung impor dan ekspor langsung ke format spreadsheet kantor XLS/XLSX, ODS, maupun PDF.
+- **Description (EN)**: High-speed tabular spreadsheet workspace backed by lightweight .csv storage with full import and export support for office spreadsheet formats XLS/XLSX, ODS, and PDF.
+- **Format & Ekspor (ID)**: Sumber .csv ringan · Ekspor/impor XLS/XLSX & rencana integrasi NurDB (Segera Hadir)
+- **Formats & Export (EN)**: Lightweight .csv source · XLS/XLSX export/import & planned NurDB sync (Coming Soon)
+
+### B.3. VZ Presentations (presentations.vz.gay)
+- **URL**: https://presentations.vz.gay
+- **Grup / Group**: `documents_publishing`
+- **Referensi Fungsi (ID)**: Slide Presentasi (Ekspor PPT/PPTX, PDF)
+- **Function Reference (EN)**: Slide Decks & Presentations (Export PPT/PPTX, PDF)
+- **Deskripsi (ID)**: Pembuat slide presentasi modern berbasis struktur teks polos yang ringan, siap ditampilkan layar penuh di browser, serta dapat diekspor ke format presentasi kantor PPT/PPTX dan PDF.
+- **Description (EN)**: Modern plain-text-backed slide deck creator with fullscreen browser presenter view and direct export to office presentation formats PPT/PPTX and PDF.
+- **Format & Ekspor (ID)**: Slide berbasis teks polos (---) · Ekspor PPT/PPTX, PDF & visual WebP/AVIF
+- **Formats & Export (EN)**: Plain-text slide decks (---) · Export to PPT/PPTX, PDF & WebP/AVIF visuals
+
+### B.4. VZ Forms (forms.vz.gay)
+- **URL**: https://forms.vz.gay
+- **Grup / Group**: `documents_publishing`
+- **Referensi Fungsi (ID)**: Formulir & Survei Online (Ekspor CSV, XLS/XLSX)
+- **Function Reference (EN)**: Online Forms & Surveys (Export CSV, XLS/XLSX)
+- **Deskripsi (ID)**: Pembuat formulir survei, pendaftaran, dan kuesioner publik dengan validasi kolom otomatis yang menyimpan respons ke VZ Sheets serta dapat diunduh dalam format CSV maupun XLS/XLSX.
+- **Description (EN)**: Public survey, registration, and questionnaire builder with automated field validation that streams responses to VZ Sheets and exports to CSV or XLS/XLSX.
+- **Format & Ekspor (ID)**: Formulir publik instan · Ekspor respons ke VZ Sheets, CSV & XLS/XLSX
+- **Formats & Export (EN)**: Instant public forms · Export responses to VZ Sheets, CSV & XLS/XLSX
+
+### B.5. VZ Diary (diary.vz.gay)
+- **URL**: https://diary.vz.gay
+- **Grup / Group**: `documents_publishing`
+- **Referensi Fungsi (ID)**: Buku Catatan & Jurnal Digital (Ekspor .md, DOCX, PDF)
+- **Function Reference (EN)**: Digital Notebooks & Journals (Export .md, DOCX, PDF)
+- **Deskripsi (ID)**: Ruang buku catatan multi-bab, kliping ide, dan jurnal pribadi dengan penandaan YAML frontmatter, tautan silang antar catatan, serta ekspor ke DOC/DOCX, PDF, atau arsip terenkripsi .enc.
+- **Description (EN)**: Multi-section digital notebooks, idea clippings, and personal journals with YAML metadata, cross-note backlinks, and export to DOC/DOCX, PDF, or encrypted .enc archives.
+- **Format & Ekspor (ID)**: Markdown + YAML Frontmatter · Ekspor DOCX/PDF & arsip offline .enc (MyVault)
+- **Formats & Export (EN)**: Markdown + YAML Frontmatter · DOCX/PDF export & offline .enc vaults (MyVault)
+
+### B.6. VZ Press (press.vz.gay)
+- **URL**: https://press.vz.gay
+- **Grup / Group**: `documents_publishing`
+- **Referensi Fungsi (ID)**: Tata Letak Cetak & Publikasi (Ekspor PDF Cetak, DOCX)
+- **Function Reference (EN)**: Desktop Publishing & Print Layout (Export Print PDF, DOCX)
+- **Deskripsi (ID)**: Alat tata letak publikasi desktop untuk menyusun brosur, buletin, pamflet, zine, dan dokumen siap cetak berpresisi tinggi dengan ekspor PDF resolusi cetak serta DOC/DOCX.
+- **Description (EN)**: Precision desktop publishing workspace for brochures, newsletters, pamphlets, and print-ready layouts with press-grade PDF and DOC/DOCX export.
+- **Format & Ekspor (ID)**: Sumber tata letak ringan (.typ / HTML+CSS) · Ekspor PDF siap cetak & DOCX
+- **Formats & Export (EN)**: Lightweight layout source (.typ / HTML+CSS) · Print-ready PDF & DOCX output
+
+### B.7. VZ Craft (craft.vz.gay)
+- **URL**: https://craft.vz.gay
+- **Grup / Group**: `visual_3d`
+- **Referensi Fungsi (ID)**: Studio Pemodelan Objek 3D (Ekspor .obj, .stl, .gltf)
+- **Function Reference (EN)**: 3D Object Modeling Studio (Export .obj, .stl, .gltf)
+- **Deskripsi (ID)**: Studio pemodelan 3D berbasis browser untuk merancang, menginspeksi mesh, dan mengekspor aset objek 3D (.obj, .stl, .gltf) secara langsung tanpa instalasi perangkat lunak berat.
+- **Description (EN)**: Browser-native 3D modeling workspace to design, inspect meshes, and export 3D object (.obj, .stl, .gltf) assets directly online without heavy desktop software.
+- **Format & Ekspor (ID)**: Ekspor standar .obj / .stl / .gltf · Ringan dijalankan langsung di browser
+- **Formats & Export (EN)**: Standard .obj / .stl / .gltf export · Runs smoothly in the browser
+
+### B.8. VZ Design (design.vz.gay)
+- **URL**: https://design.vz.gay
+- **Grup / Group**: `visual_3d`
+- **Referensi Fungsi (ID)**: Studio Desain Grafis & Olah Gambar (WebP, AVIF, PNG, SVG, PDF)
+- **Function Reference (EN)**: Graphic Design & Image Editor (WebP, AVIF, PNG, SVG, PDF)
+- **Deskripsi (ID)**: Studio desain grafis berbasis layer dan penyuntingan foto di browser untuk membuat poster, materi publikasi, serta aset visual dengan ekspor ke WebP, AVIF, PNG, JPG, SVG, dan PDF.
+- **Description (EN)**: Layer-based graphic design studio and raster/vector image editor in the browser for posters, visual layouts, and social assets with export to WebP, AVIF, PNG, JPG, SVG, and PDF.
+- **Format & Ekspor (ID)**: Ekspor multi-format WebP/AVIF, PNG, SVG & PDF · Terhubung dengan media.vz.gay
+- **Formats & Export (EN)**: Multi-format WebP/AVIF, PNG, SVG & PDF export · Integrated with media.vz.gay
+
+### B.9. VZ Motion (motion.vz.gay)
+- **URL**: https://motion.vz.gay
+- **Grup / Group**: `visual_3d`
+- **Referensi Fungsi (ID)**: Pembuat & Editor Animasi (Ekspor SVG, WebM, MP4, GIF)
+- **Function Reference (EN)**: Animation Maker & Timeline Editor (Export SVG, WebM, MP4, GIF)
+- **Deskripsi (ID)**: Studio animasi berbasis timeline keyframe di browser untuk menyusun motion graphics, animasi vektor, dan klip interaktif dengan ekspor ke SVG animasi, WebM, MP4, atau GIF.
+- **Description (EN)**: Keyframe timeline animation studio in the browser for motion graphics, vector animations, and interactive clips with export to animated SVG, WebM, MP4, or GIF.
+- **Format & Ekspor (ID)**: Timeline keyframe ringan · Ekspor SVG animasi, WebM, MP4, atau GIF
+- **Formats & Export (EN)**: Lightweight keyframe timeline · Export animated SVG, WebM, MP4, or GIF
+
+### B.10. VZ Draw (draw.vz.gay)
+- **URL**: https://draw.vz.gay
+- **Grup / Group**: `visual_3d`
+- **Referensi Fungsi (ID)**: Kanvas Gambar & Ilustrasi Vektor (Ekspor .svg, PNG, PDF)
+- **Function Reference (EN)**: Vector Drawing & Illustration Canvas (Export .svg, PNG, PDF)
+- **Deskripsi (ID)**: Kanvas gambar vektor bebas berbasis SVG/JSON ringan untuk membuat ilustrasi garis, sketsa teknis, dan bagan visual yang dapat diekspor ke .svg, PNG, PDF, atau disematkan ke VZ Docs & Presentations.
+- **Description (EN)**: Freeform vector drawing canvas stored as lightweight SVG/JSON for line illustrations, technical sketches, and visual callouts with .svg, PNG, and PDF export.
+- **Format & Ekspor (ID)**: Vektor murni .svg / JSON · Ekspor PNG/PDF & sematkan langsung ke dokumen
+- **Formats & Export (EN)**: Pure .svg / JSON vector format · PNG/PDF export & direct document embedding
+
+### B.11. VZ Flowcharts (flowcharts.vz.gay)
+- **URL**: https://flowcharts.vz.gay
+- **Grup / Group**: `visual_3d`
+- **Referensi Fungsi (ID)**: Diagram Alur & Arsitektur Sistem (Ekspor SVG, PNG, PDF)
+- **Function Reference (EN)**: Flowcharts & System Architecture Diagrams (Export SVG, PNG, PDF)
+- **Deskripsi (ID)**: Perangkat pembuat diagram alur kerja (flowchart), peta jaringan, ERD basis data, dan arsitektur sistem yang memadukan editor node visual dengan kode deklaratif serta ekspor ke SVG, PNG, dan PDF.
+- **Description (EN)**: Workflow flowchart, network topology, database ERD, and system architecture diagramming tool combining a visual node canvas with declarative syntax and SVG, PNG, and PDF export.
+- **Format & Ekspor (ID)**: Kanvas node visual + sintaks deklaratif · Ekspor SVG, PNG & PDF presisi
+- **Formats & Export (EN)**: Visual node canvas + declarative syntax · Crisp SVG, PNG & PDF export
+
+### B.12. VZ Math (math.vz.gay)
+- **URL**: https://math.vz.gay
+- **Grup / Group**: `analytics_math`
+- **Referensi Fungsi (ID)**: Kalkulator Ilmiah & Editor Persamaan (LaTeX, MathML, CSV)
+- **Function Reference (EN)**: Scientific Calculator & Equation Workbench (LaTeX, MathML, CSV)
+- **Deskripsi (ID)**: Kalkulator ilmiah online, pembuat grafik fungsi multi-variabel, serta penyusun notasi persamaan matematika yang dapat diekspor ke LaTeX, MathML, SVG, atau disisipkan ke VZ Docs.
+- **Description (EN)**: Online scientific calculator, multi-variable function plotter, and mathematical equation workbench with export to LaTeX, MathML, SVG, and VZ Docs.
+- **Format & Ekspor (ID)**: Ekspor notasi LaTeX / MathML & grafik SVG · Siap disematkan ke VZ Docs
+- **Formats & Export (EN)**: LaTeX / MathML notation & SVG plot export · Ready to embed into VZ Docs
+
+### B.13. VZ Ekonometrics (ekonometrics.vz.gay)
+- **URL**: https://ekonometrics.vz.gay
+- **Grup / Group**: `analytics_math`
+- **Referensi Fungsi (ID)**: Analisis Ekonometrika & Statistik (Impor/Ekspor CSV, XLS/XLSX)
+- **Function Reference (EN)**: Econometrics & Statistical Analysis (Import/Export CSV, XLS/XLSX)
+- **Deskripsi (ID)**: Perangkat analisis ekonometrika, regresi linier/panel, pemodelan deret waktu, dan uji hipotesis statistik di browser dengan dukungan impor/ekspor dataset CSV, XLS/XLSX, serta laporan PDF.
+- **Description (EN)**: Browser-based econometrics, regression, time-series modeling, and statistical hypothesis suite supporting CSV and XLS/XLSX dataset import/export and PDF reports.
+- **Format & Ekspor (ID)**: Impor/ekspor dataset .csv & XLS/XLSX · Rencana integrasi NurDB (Segera Hadir)
+- **Formats & Export (EN)**: Import/export .csv & XLS/XLSX datasets · Planned NurDB pipeline (Coming Soon)
+
+### B.14. VZ Metrics (metrics.vz.gay)
+- **URL**: https://metrics.vz.gay
+- **Grup / Group**: `analytics_math`
+- **Referensi Fungsi (ID)**: Analitik Trafik Web & Telemetri (Ekspor Laporan CSV, XLS/XLSX, PDF)
+- **Function Reference (EN)**: Web Traffic & Product Telemetry Analytics (Export CSV, XLS/XLSX, PDF)
+- **Deskripsi (ID)**: Dasbor analitik kunjungan situs web, pemantauan konversi, peta interaksi halaman, dan metrik performa aplikasi yang ringan serta ramah privasi dengan ekspor laporan ke CSV, XLS/XLSX, dan PDF.
+- **Description (EN)**: Lightweight, privacy-conscious web traffic analytics, conversion funnel tracking, and application performance metrics with report exports to CSV, XLS/XLSX, and PDF.
+- **Format & Ekspor (ID)**: Skrip telemetri ringan · Ekspor laporan CSV/XLSX & rencana sinkronisasi NurDB
+- **Formats & Export (EN)**: Minimal telemetry script · CSV/XLSX report export & planned NurDB sync
+
+### B.15. VZ Chat (chat.vz.gay)
+- **URL**: https://chat.vz.gay
+- **Grup / Group**: `communication`
+- **Referensi Fungsi (ID)**: Pesan Instan & Ruang Kolaborasi Tim (Terhubung VZ Mail)
+- **Function Reference (EN)**: Instant Messaging & Team Channels (Connected to VZ Mail)
+- **Deskripsi (ID)**: Layanan pesan instan, kanal diskusi proyek, dan kolaborasi tim real-time yang terhubung langsung dengan utas surat elektronik di mail.vz.gay serta akun SSO.
+- **Description (EN)**: Real-time instant messaging, project channels, and team collaboration workspace directly bridged with email threads on mail.vz.gay and SSO identity.
+- **Format & Ekspor (ID)**: Terhubung langsung dengan mail.vz.gay · Ekspor riwayat obrolan ke .txt / .json
+- **Formats & Export (EN)**: Directly bridged with mail.vz.gay · Export chat archives to .txt / .json
+
+### B.16. VZ Groups (groups.vz.gay)
+- **URL**: https://groups.vz.gay
+- **Grup / Group**: `communication`
+- **Referensi Fungsi (ID)**: Milis, Forum Diskusi Tim & Manajemen Hak Akses
+- **Function Reference (EN)**: Mailing Lists, Team Forums & Access Groups
+- **Deskripsi (ID)**: Pengelolaan grup diskusi, milis komunitas, dan pengaturan hak akses kolaborasi dokumen tim secara terpusat untuk seluruh layanan di dalam VZ Desk.
+- **Description (EN)**: Centralized discussion groups, mailing lists, and team document permission management across all VZ Desk applications.
+- **Format & Ekspor (ID)**: Sinkron dengan mail.vz.gay, chat.vz.gay & izin berbagi berkas VZ Desk
+- **Formats & Export (EN)**: Synced with mail.vz.gay, chat.vz.gay & VZ Desk file sharing permissions
+
+### B.17. VZ Contacts (contacts.vz.gay)
+- **URL**: https://contacts.vz.gay
+- **Grup / Group**: `communication`
+- **Referensi Fungsi (ID)**: Buku Alamat & Direktori Kontak (Ekspor/Impor .vcf, .csv, XLSX)
+- **Function Reference (EN)**: Address Book & Contact Directory (Export/Import .vcf, .csv, XLSX)
+- **Deskripsi (ID)**: Buku alamat dan direktori kontak pribadi maupun organisasi berbasis standar terbuka vCard (.vcf) dengan fitur impor/ekspor ke CSV serta XLS/XLSX yang tersinkron dengan VZ Mail & VZ Chat.
+- **Description (EN)**: Personal and organizational address book built on open vCard (.vcf) standards with CSV and XLS/XLSX import/export, synced across VZ Mail and VZ Chat.
+- **Format & Ekspor (ID)**: Standar terbuka .vcf + ekspor/impor CSV & XLSX · Rencana sinkronisasi NurDB
+- **Formats & Export (EN)**: Open .vcf standard + CSV & XLSX export/import · Planned NurDB directory sync
+
+---
+
+## Bagian C: Layanan Dalam Pengembangan / Services In Development (20 Layanan)
+
+### 1. VZ Pay (pay.vz.gay)
+- **ID Layanan / Service ID**: `pay`
+- **Domain Utama / Primary Domain**: `pay.vz.gay` (https://pay.vz.gay)
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Web & Bisnis / Web & Business
+- **Tipe Layanan (ID)**: Gerbang Pembayaran & Integrasi Tripay
+- **Service Type (EN)**: Payment Gateway & Tripay Integration
+- **Deskripsi (ID)**: Layanan pembayaran digital, faktur otomatis, dan manajemen transaksi terpadu untuk layanan vz.gay serta toko klien (*.jajanan.online) dengan rencana dukungan gerbang pembayaran Tripay dan ekspor mutasi CSV/XLSX.
+- **Description (EN)**: Unified digital payment, automated invoicing, and transaction management service for vz.gay tools and merchant storefronts (*.jajanan.online) with planned Tripay payment gateway integration and CSV/XLSX ledger exports.
+- **Catatan Arsitektur & Privasi (ID)**: Saat ini sedang dalam pengembangan (pratinjau katalog channel VZ Pay via Tripay sudah terpasang di panel pembayaran VZ Builder & VZ Business).
+- **Architecture & Privacy Notes (EN)**: Currently in development (the VZ Pay via Tripay automated channel catalog preview is already integrated into the VZ Builder & VZ Business payment panel).
+
+### 2. VZ Platform API (platform.vz.gay)
+- **ID Layanan / Service ID**: `platform`
+- **Domain Utama / Primary Domain**: `platform.vz.gay` (https://platform.vz.gay)
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Developer & Cloud
+- **Tipe Layanan (ID)**: Gerbang REST API & Webhook
+- **Service Type (EN)**: REST API & Webhook Gateway
+- **Deskripsi (ID)**: Gerbang endpoint REST API, manajemen kunci akses (API Key), dan webhook terpadu untuk mengintegrasikan seluruh layanan vz.gay—didampingi dokumentasi pengembang di dev.vz.gay serta komunitas developer di community.dev.vz.gay.
+- **Description (EN)**: Unified REST API gateway, API key management, and webhook endpoints connecting the vz.gay ecosystem—documented in full at dev.vz.gay with community support at community.dev.vz.gay.
+- **Catatan Arsitektur & Privasi (ID)**: Menyediakan endpoint REST API standar dengan pertukaran payload JSON dan skema OpenAPI. Seluruh panduan integrasi, referensi endpoint, dan contoh SDK dipusatkan di dev.vz.gay, sementara forum tanya-jawab pengembang tersedia di community.dev.vz.gay.
+- **Architecture & Privacy Notes (EN)**: Provides standard REST API endpoints with JSON payload exchange and OpenAPI schemas. Complete integration guides, endpoint references, and SDK examples live at dev.vz.gay, paired with developer discussions at community.dev.vz.gay.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Dokumentasi API Resmi / Official API Documentation*: dev.vz.gay — Referensi OpenAPI/JSON, panduan autentikasi, dan contoh integrasi endpoint platform.vz.gay | dev.vz.gay — OpenAPI/JSON reference, authentication guides, and platform.vz.gay endpoint walkthroughs
+  - *Komunitas Pengembang / Developer Community*: community.dev.vz.gay — Ruang diskusi teknis, showcase integrasi, dan tanya-jawab API | community.dev.vz.gay — Technical Q&A, integration showcases, and API troubleshooting
+- **Pola Domain & Endpoint / Client Domain Patterns**: `platform.vz.gay`, `platform.vz.gay/v1/ai/responses`, `dev.vz.gay`, `community.dev.vz.gay`
+
+### 3. VZ Developers (dev.vz.gay)
+- **ID Layanan / Service ID**: `dev`
+- **Domain Utama / Primary Domain**: `dev.vz.gay` (https://dev.vz.gay)
+- **Domain Alias / Alias Domains**: `community.dev.vz.gay`
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Developer & Cloud
+- **Kategori Sekunder / Secondary Categories**: Sistem & Komunitas / System & Community
+- **Tipe Layanan (ID)**: Dokumentasi API platform.vz.gay & Komunitas Developer
+- **Service Type (EN)**: platform.vz.gay API Docs & Developer Community
+- **Deskripsi (ID)**: Portal dokumentasi resmi pengembang di dev.vz.gay yang menjelaskan seluruh arsitektur, autentikasi, webhook, dan referensi REST API dari platform.vz.gay, terhubung langsung dengan ruang komunitas pengembang di community.dev.vz.gay.
+- **Description (EN)**: Official developer documentation hub at dev.vz.gay detailing endpoints, authentication flows, webhooks, and OpenAPI references for platform.vz.gay, connected directly with the developer community at community.dev.vz.gay.
+- **Catatan Arsitektur & Privasi (ID)**: Memisahkan dokumentasi teknis (dev.vz.gay) dari runtime API produksi (platform.vz.gay) dan forum komunitas pengembang (community.dev.vz.gay) agar referensi OpenAPI, changelog, panduan SDK, serta diskusi developer mudah ditelusuri.
+- **Architecture & Privacy Notes (EN)**: Cleanly separates technical documentation (dev.vz.gay) from the production API gateway (platform.vz.gay) and the developer community space (community.dev.vz.gay) for fast discovery of OpenAPI specs, changelogs, SDK guides, and peer discussions.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Penjelasan & Referensi API (platform.vz.gay) / API Reference & Guides (platform.vz.gay)*: Dokumentasi lengkap endpoint REST JSON, skema OpenAPI, batas kuota, webhook, serta contoh request/response platform.vz.gay | Comprehensive REST JSON endpoint reference, OpenAPI specs, rate limits, webhooks, and request/response examples for platform.vz.gay
+  - *Autentikasi & Panduan Integrasi / Authentication & Integration Guides*: Panduan pengelolaan API Key (X-API-Key), Auth0 SSO (accounts.vz.gay), serta contoh integrasi lintas layanan vz.gay | Guides for API Key (X-API-Key) management, Auth0 SSO (accounts.vz.gay), and cross-service vz.gay integrations
+  - *Komunitas Developer (community.dev.vz.gay) / Developer Community (community.dev.vz.gay)*: Kanal diskusi pengembang, berbagi plugin/template, laporan bug SDK, dan dukungan sesama developer ekosistem | Dedicated developer discussions, plugin/template showcases, SDK issue tracking, and peer engineering support
+- **Pola Domain & Endpoint / Client Domain Patterns**: `dev.vz.gay`, `platform.vz.gay`, `community.dev.vz.gay`
+
+### 4. VZ Dev Tools (tools.vz.gay)
+- **ID Layanan / Service ID**: `tools`
+- **Domain Utama / Primary Domain**: `tools.vz.gay` (https://tools.vz.gay)
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Developer & Cloud
+- **Tipe Layanan (ID)**: Utilitas Publik Developer & Konverter Format
+- **Service Type (EN)**: Public Developer Utilities & Format Converters
+- **Deskripsi (ID)**: Kumpulan alat bantu publik serbaguna untuk developer (formatter JSON/YAML/SQL, encoder/decoder, validator, inspektor payload, serta konverter dokumen & tabel CSV/JSON/XLSX cepat).
+- **Description (EN)**: Collection of fast public developer utilities including JSON/YAML/SQL formatters, encoders, validators, payload inspectors, and quick CSV/JSON/XLSX format converters.
+- **Catatan Arsitektur & Privasi (ID)**: Dirancang berjalan ringan langsung di browser agar instan dipakai tanpa login wajib.
+- **Architecture & Privacy Notes (EN)**: Designed to run lightweight directly in the browser for instant access without friction.
+
+### 5. VZ Film (film.vz.gay)
+- **ID Layanan / Service ID**: `film`
+- **Domain Utama / Primary Domain**: `film.vz.gay` (https://film.vz.gay)
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Media & Hiburan / Media & Culture
+- **Tipe Layanan (ID)**: Basis Data & Ensiklopedia Sinema
+- **Service Type (EN)**: Cinema & Film Reference Database
+- **Deskripsi (ID)**: Direktori referensi film, serial, profil pemeran, kru produksi, sinopsis, serta ulasan dan penilaian kurasi komunitas.
+- **Description (EN)**: Comprehensive reference database for movies, series, cast and crew credits, synopses, and community reviews.
+
+### 6. VZ Music Library (music.vz.gay)
+- **ID Layanan / Service ID**: `music`
+- **Domain Utama / Primary Domain**: `music.vz.gay` (https://music.vz.gay)
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Media & Hiburan / Media & Culture
+- **Tipe Layanan (ID)**: Pustaka Lirik, Kredit & Makna Lagu
+- **Service Type (EN)**: Lyrics, Credits & Song Meanings Library
+- **Deskripsi (ID)**: Pustaka referensi musik untuk menelusuri teks lirik, kredit pencipta lagu, metadata rilisan, dan anotasi makna lagu—bukan layanan pemutar audio streaming.
+- **Description (EN)**: Curated music reference library for exploring song lyrics, composer credits, release metadata, and lyrical interpretations—not an audio streaming player.
+- **Catatan Arsitektur & Privasi (ID)**: Berfokus murni pada pengarsipan teks lirik, struktur kredit karya, dan bedah makna lagu tanpa distribusi berkas audio streaming.
+- **Architecture & Privacy Notes (EN)**: Focused strictly on lyrical text archives, songwriting credits, and meaning annotations without audio streaming playback.
+
+### 7. VZ Photo (photo.vz.gay)
+- **ID Layanan / Service ID**: `photo`
+- **Domain Utama / Primary Domain**: `photo.vz.gay` (https://photo.vz.gay)
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Media & Hiburan / Media & Culture
+- **Tipe Layanan (ID)**: Papan Inspirasi Visual & Hosting Gambar Publik
+- **Service Type (EN)**: Visual Moodboards & Public Image Hosting
+- **Deskripsi (ID)**: Platform ganda 2-in-1 untuk menyusun papan kurasi inspirasi visual sekaligus layanan hosting tautan gambar publik yang cepat dan ringan (mendukung WebP, AVIF, PNG, JPG).
+- **Description (EN)**: 2-in-1 visual discovery moodboard and fast public image hosting service supporting optimized WebP, AVIF, PNG, and JPG delivery.
+- **Catatan Arsitektur & Privasi (ID)**: Aset visual publik dioptimalkan dengan kompresi WebP/AVIF untuk pemuatan gambar berkecepatan tinggi dan penyematan lintas dokumen.
+- **Architecture & Privacy Notes (EN)**: Public visual uploads are optimized with WebP/AVIF compression for high-speed delivery and direct document embedding.
+
+### 8. VZ Comic (comic.vz.gay)
+- **ID Layanan / Service ID**: `comic`
+- **Domain Utama / Primary Domain**: `comic.vz.gay` (https://comic.vz.gay)
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Media & Hiburan / Media & Culture
+- **Tipe Layanan (ID)**: Pustaka Komik Digital (WebP/AVIF, CBZ, PDF)
+- **Service Type (EN)**: Digital Comics Hub (WebP/AVIF, CBZ, PDF)
+- **Deskripsi (ID)**: Ruang baca dan katalog komik digital independen maupun seri grafis lintas genre dengan pembaca web ringan serta dukungan arsip komik (.cbz, .pdf).
+- **Description (EN)**: Reading platform and catalog for independent digital comics and graphic series with a lightweight web reader and comic archive (.cbz, .pdf) support.
+
+### 9. VZ Manga (manga.vz.gay)
+- **ID Layanan / Service ID**: `manga`
+- **Domain Utama / Primary Domain**: `manga.vz.gay` (https://manga.vz.gay)
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Media & Hiburan / Media & Culture
+- **Tipe Layanan (ID)**: Pustaka Manga Digital
+- **Service Type (EN)**: Digital Manga Library
+- **Deskripsi (ID)**: Direktori dan pembaca manga digital dengan mode gulir vertikal maupun navigasi halaman kanan-ke-kiri yang responsif di perangkat mobile dan desktop.
+- **Description (EN)**: Digital manga catalog and reader supporting smooth vertical scroll and right-to-left page navigation across mobile and desktop.
+
+### 10. VZ Culture (culture.vz.gay)
+- **ID Layanan / Service ID**: `culture`
+- **Domain Utama / Primary Domain**: `culture.vz.gay` (https://culture.vz.gay)
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Edukasi / Education
+- **Tipe Layanan (ID)**: Portal Edukasi Budaya Global
+- **Service Type (EN)**: International Culture Education
+- **Deskripsi (ID)**: Portal edukasi terbuka seputar sejarah, tradisi, seni, bahasa, dan warisan budaya dari berbagai penjuru dunia.
+- **Description (EN)**: Open educational portal exploring history, traditions, arts, languages, and cultural heritage from around the world.
+
+### 11. VZ Books (books.vz.gay)
+- **ID Layanan / Service ID**: `books`
+- **Domain Utama / Primary Domain**: `books.vz.gay` (https://books.vz.gay)
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Edukasi / Education
+- **Tipe Layanan (ID)**: Katalog & Buku Digital (EPUB, PDF)
+- **Service Type (EN)**: Digital Books Catalog (EPUB, PDF)
+- **Deskripsi (ID)**: Platform katalog, resensi, dan ruang baca buku digital terstruktur (mendukung format standar EPUB dan PDF) untuk literasi umum maupun akademik.
+- **Description (EN)**: Structured catalog, reviews, and digital reading hub (supporting standard EPUB and PDF formats) for general and academic literature.
+
+### 12. VZ Library (library.vz.gay)
+- **ID Layanan / Service ID**: `library`
+- **Domain Utama / Primary Domain**: `library.vz.gay` (https://library.vz.gay)
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Edukasi / Education
+- **Tipe Layanan (ID)**: Perpustakaan Digital Lintas Format
+- **Service Type (EN)**: Multi-Format Digital Library
+- **Deskripsi (ID)**: Perpustakaan digital serba guna yang tidak hanya menghimpun buku (EPUB/PDF), melainkan juga arsip riset, dataset (CSV/XLSX), naskah dokumen (DOCX/MD), materi ajar, dan koleksi multimedia.
+- **Description (EN)**: Comprehensive digital library housing not only books (EPUB/PDF), but also research archives, datasets (CSV/XLSX), manuscripts (DOCX/MD), courseware, and multimedia collections.
+
+### 13. VZ Journal (journal.vz.gay)
+- **ID Layanan / Service ID**: `journal`
+- **Domain Utama / Primary Domain**: `journal.vz.gay` (https://journal.vz.gay)
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Edukasi / Education
+- **Tipe Layanan (ID)**: Sistem Penerbitan Jurnal Ilmiah Terbuka (PDF, DOCX, BibTeX)
+- **Service Type (EN)**: Academic Peer-Reviewed Journal Publishing (PDF, DOCX, BibTeX)
+- **Deskripsi (ID)**: Sistem manajemen dan penerbitan jurnal ilmiah akses terbuka untuk pengiriman naskah (DOC/DOCX, LaTeX, PDF), proses telaah sejawat (peer-review), pengindeksan metadata DOI/BibTeX, dan publikasi riset.
+- **Description (EN)**: Open-access academic journal management and publishing platform for manuscript submissions (DOC/DOCX, LaTeX, PDF), peer-review workflows, DOI/BibTeX metadata indexing, and research publication.
+
+### 14. VZ CDN (cdn.vz.gay)
+- **ID Layanan / Service ID**: `cdn`
+- **Domain Utama / Primary Domain**: `cdn.vz.gay` (https://cdn.vz.gay)
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Sistem & Komunitas / System & Community
+- **Tipe Layanan (ID)**: Layanan Sistem & Distribusi Aset
+- **Service Type (EN)**: System Service & Content Delivery
+- **Deskripsi (ID)**: Jaringan distribusi konten (CDN) internal & publik untuk mempercepat pengiriman aset statis di seluruh ekosistem vz.gay.
+- **Description (EN)**: System-level content delivery network accelerating static assets across the vz.gay ecosystem and user deployments.
+- **Catatan Arsitektur & Privasi (ID)**: Mendukung endpoint zona/node khusus pengguna dengan format $RANDOM-GENERATED_$ZONE-OR-NODES_$USER-cdn.vz.gay.
+- **Architecture & Privacy Notes (EN)**: Supports per-user zone/node distribution hostnames using the $RANDOM-GENERATED_$ZONE-OR-NODES_$USER-cdn.vz.gay pattern.
+- **Pola Domain & Endpoint / Client Domain Patterns**: `cdn.vz.gay`, `$RANDOM-GENERATED_$ZONE-OR-NODES_$USER-cdn.vz.gay`
+
+### 15. VZ Uptime (uptime.vz.gay)
+- **ID Layanan / Service ID**: `uptime`
+- **Domain Utama / Primary Domain**: `uptime.vz.gay` (https://uptime.vz.gay)
+- **Domain Alias / Alias Domains**: `status.vz.gay`
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Sistem & Komunitas / System & Community
+- **Tipe Layanan (ID)**: Pemantauan Kesehatan Sistem & Status Layanan
+- **Service Type (EN)**: System Health Monitoring & Service Status
+- **Deskripsi (ID)**: Dasbor pemantauan kesehatan sistem (system health monitoring), ketersediaan endpoint, latensi jaringan, dan riwayat insiden secara terpusat untuk seluruh layanan ekosistem vz.gay melalui uptime.vz.gay dengan domain alias/parked status.vz.gay.
+- **Description (EN)**: Centralized system health monitoring dashboard tracking endpoint uptime, response latency, and incident history across all vz.gay ecosystem services at uptime.vz.gay, with status.vz.gay configured as its alias/parked domain.
+- **Catatan Arsitektur & Privasi (ID)**: Layanan sistem pemantauan kesehatan infrastruktur untuk seluruh subdomain *.vz.gay. Domain status.vz.gay ditetapkan sebagai alias / parked domain resmi yang mengarah ke uptime.vz.gay.
+- **Architecture & Privacy Notes (EN)**: Core infrastructure health monitoring service covering *.vz.gay subdomains and endpoints. Domain status.vz.gay operates as the official alias / parked domain pointing to uptime.vz.gay.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Pemantauan Endpoint & Latensi / Endpoint & Latency Monitoring*: Pemeriksaan ketersediaan berkala (HTTP/API), pelacakan waktu respons, dan metrik uptime lintas layanan vz.gay | Periodic HTTP/API availability checks, response latency tracking, and historical uptime metrics across vz.gay services
+  - *Log Insiden & Pemeliharaan / Incident & Maintenance Log*: Transparansi jadwal pemeliharaan sistem, pemberitahuan gangguan, serta status pemulihan layanan secara terbuka | Transparent scheduled maintenance notices, outage updates, and service recovery timelines
+  - *Domain Alias / Parked (status.vz.gay) / Alias / Parked Domain (status.vz.gay)*: status.vz.gay diparkir dan dialihkan (301) sebagai alias resmi menuju uptime.vz.gay | status.vz.gay is parked and redirected (301) as the official alias pointing to uptime.vz.gay
+- **Pola Domain & Endpoint / Client Domain Patterns**: `uptime.vz.gay`, `status.vz.gay`
+- **Aturan Pengalihan 301 / 301 Redirect Rules**: `301 status.vz.gay -> https://uptime.vz.gay`
+
+### 16. VZ Media (media.vz.gay)
+- **ID Layanan / Service ID**: `media`
+- **Domain Utama / Primary Domain**: `media.vz.gay` (https://media.vz.gay)
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Sistem & Komunitas / System & Community
+- **Tipe Layanan (ID)**: Layanan Sistem Media Terpusat
+- **Service Type (EN)**: Centralized Media System
+- **Deskripsi (ID)**: Layanan sistem penyimpanan, optimasi format (WebP/AVIF), dan penyajian aset media bersama bagi seluruh aplikasi vz.gay.
+- **Description (EN)**: Core media hosting, format optimization (WebP/AVIF), and delivery service shared across vz.gay applications.
+
+### 17. VZ Profile (profile.vz.gay/$USERNAME)
+- **ID Layanan / Service ID**: `profile`
+- **Domain Utama / Primary Domain**: `profile.vz.gay/$USERNAME` (https://profile.vz.gay)
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Sistem & Komunitas / System & Community
+- **Tipe Layanan (ID)**: Profil Publik Kustom Pengguna
+- **Service Type (EN)**: Customizable Public Profiles
+- **Deskripsi (ID)**: Halaman profil publik terpusat (profile.vz.gay/$USERNAME) yang dapat diatur, dikustomisasi tampilannya, dan dihubungkan dengan layanan ekosistem.
+- **Description (EN)**: Customizable public user profile page (profile.vz.gay/$USERNAME) with flexible layout settings and ecosystem links.
+- **Pola Domain & Endpoint / Client Domain Patterns**: `profile.vz.gay/$USERNAME`
+
+### 18. VZ Work (work.vz.gay)
+- **ID Layanan / Service ID**: `work`
+- **Domain Utama / Primary Domain**: `work.vz.gay` (https://work.vz.gay)
+- **Domain Alias / Alias Domains**: `biz.vz.gay`
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Web & Bisnis / Web & Business
+- **Kategori Sekunder / Secondary Categories**: Utilitas & Kerja / Utilities & Mail
+- **Tipe Layanan (ID)**: Ruang Kerja Enterprise, CRM & Operasional Tim
+- **Service Type (EN)**: Enterprise Workspace, CRM & Team Operations
+- **Deskripsi (ID)**: Platform ruang kerja terpadu untuk perusahaan dan tim (enterprise workspace) mencakup manajemen CRM pelanggan, pipeline penjualan, papan tugas proyek, penjadwalan, persetujuan dokumen, serta operasional tim di work.vz.gay dan biz.vz.gay.
+- **Description (EN)**: Unified enterprise workspace for organizations and teams featuring CRM pipelines, project task boards, scheduling, internal approvals, and team operations across work.vz.gay and biz.vz.gay.
+- **Catatan Arsitektur & Privasi (ID)**: Domain biz.vz.gay kini dialokasikan khusus bersama work.vz.gay sebagai portal ruang kerja enterprise terintegrasi dengan suite VZ Desk dan SSO accounts.vz.gay.
+- **Architecture & Privacy Notes (EN)**: Domain biz.vz.gay is now dedicated alongside work.vz.gay as the enterprise workspace portal integrated with VZ Desk and accounts.vz.gay SSO.
+
+### 19. VZ Religion, Spiritual & Consiousness (religion.vz.gay)
+- **ID Layanan / Service ID**: `spiritual-group`
+- **Domain Utama / Primary Domain**: `religion.vz.gay` (https://religion.vz.gay)
+- **Domain Alias / Alias Domains**: `religi.vz.gay`, `spiritual.vz.gay`, `consiousness.vz.gay`
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Edukasi / Education
+- **Kategori Sekunder / Secondary Categories**: Sistem & Komunitas / System & Community
+- **Tipe Layanan (ID)**: Grup Edukasi Keagamaan, Spiritualitas & Kesadaran Diri
+- **Service Type (EN)**: Religion, Spirituality & Consciousness Suite
+- **Deskripsi (ID)**: Satu grup layanan terpadu untuk studi lintas agama dan literatur keagamaan (religion.vz.gay / religi.vz.gay), ruang refleksi spiritualitas (spiritual.vz.gay), serta kajian kesadaran diri dan ketenangan batin (consiousness.vz.gay).
+- **Description (EN)**: One unified service group covering comparative religious studies and literature (religion.vz.gay / religi.vz.gay), spiritual reflection spaces (spiritual.vz.gay), and mindfulness and consciousness exploration (consiousness.vz.gay).
+- **Catatan Arsitektur & Privasi (ID)**: Menghimpun empat subdomain tematik (religion.vz.gay, religi.vz.gay, spiritual.vz.gay, dan consiousness.vz.gay) ke dalam satu kesatuan grup ruang belajar dan refleksi yang inklusif.
+- **Architecture & Privacy Notes (EN)**: Unifies four thematic subdomains (religion.vz.gay, religi.vz.gay, spiritual.vz.gay, and consiousness.vz.gay) under one cohesive, inclusive learning and reflection hub.
+- **Pola Domain & Endpoint / Client Domain Patterns**: `religion.vz.gay`, `religi.vz.gay`, `spiritual.vz.gay`, `consiousness.vz.gay`
+
+### 20. 21Zone (21+) (21zone.vz.gay)
+- **ID Layanan / Service ID**: `21zone`
+- **Domain Utama / Primary Domain**: `21zone.vz.gay` (https://21zone.vz.gay)
+- **Status**: `DEVELOPMENT`
+- **Kategori Utama / Primary Category**: Media & Hiburan / Media & Culture
+- **Tipe Layanan (ID)**: Area Dewasa Terbatas (Gerbang Usia 21+ & IP Regional)
+- **Service Type (EN)**: Age-Gated Adult Zone (21+ & Regional IP Gate)
+- **Deskripsi (ID)**: Layanan konten dewasa (NSFW) khusus pengguna berusia 21 tahun ke atas. Memerlukan konfirmasi usia 21+ dan persetujuan pembatasan wilayah IP serta kebijakan nol toleransi sebelum tautan dapat dibuka.
+- **Description (EN)**: Restricted adult (NSFW) service exclusively for users aged 21 and older. Requires interactive 21+ age confirmation and regional IP / zero-tolerance compliance acknowledgment before launching.
+- **Catatan Arsitektur & Privasi (ID)**: Ditampilkan di direktori dengan gerbang konfirmasi interaktif usia 21+ dan pembatasan IP regional Cloudflare sebelum membuka tautan eksternal.
+- **Architecture & Privacy Notes (EN)**: Listed in the directory behind an interactive 21+ age and Cloudflare regional IP compliance confirmation gate prior to opening.
+- **Pembatasan Usia & Kepatuhan / Age & Regional Gate**: Khusus 21+ (21+ Age Gate & Cloudflare Regional IP Compliance)
+
+---
+
+## Bagian D: Layanan Segera Hadir (Belum Tersedia) / Coming Soon Services (10 Layanan)
+
+### 1. VZ Convert (convert.vz.gay)
+- **ID Layanan / Service ID**: `convert`
+- **Domain Utama / Primary Domain**: `convert.vz.gay` (https://convert.vz.gay)
+- **Status**: `COMING_SOON`
+- **Kategori Utama / Primary Category**: Utilitas & Kerja / Utilities & Mail
+- **Kategori Sekunder / Secondary Categories**: Developer & Cloud
+- **Tipe Layanan (ID)**: Konverter File Multi-Ekstensi (Segera Hadir)
+- **Service Type (EN)**: Multi-Extension File Converter (Coming Soon)
+- **Deskripsi (ID)**: [SEGERA HADIR — BELUM TERSEDIA] Layanan konversi berkas multi-ekstensi cepat di convert.vz.gay untuk mengubah format dokumen (DOCX, PDF, MD, HTML, TXT), data & tabel (CSV, XLSX, JSON, YAML), gambar (WebP, AVIF, PNG, JPG, SVG), hingga media & arsip tanpa instalasi aplikasi tambahan.
+- **Description (EN)**: [COMING SOON — NOT YET AVAILABLE] Fast multi-extension file conversion utility at convert.vz.gay for transforming documents (DOCX, PDF, MD, HTML, TXT), spreadsheets & structured data (CSV, XLSX, JSON, YAML), images (WebP, AVIF, PNG, JPG, SVG), and media or archive formats directly in the browser.
+- **Catatan Arsitektur & Privasi (ID)**: STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Dirancang mengutamakan pemrosesan ringan sisi-klien (WebAssembly/browser) dan konversi sementara tanpa penyimpanan berkas permanen di server, melengkapi alur kerja VZ Files dan ekspor format kantor VZ Desk.
+- **Architecture & Privacy Notes (EN)**: STATUS: COMING SOON (not yet publicly launched). Planned around lightweight client-side (WebAssembly/browser) and ephemeral edge conversion with zero permanent server file retention, complementing VZ Files transfers and VZ Desk office exports.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Status Ketersediaan / Availability Status*: Segera Hadir (Coming Soon) — Cetak biru konverter file multi-ekstensi untuk ekosistem vz.gay | Coming Soon — Planned multi-extension file conversion utility for the vz.gay ecosystem
+  - *Dokumen & Data Terstruktur / Documents & Structured Data*: DOC/DOCX · PDF · Markdown (.md) · HTML · TXT · CSV · XLS/XLSX · JSON · YAML | DOC/DOCX · PDF · Markdown (.md) · HTML · TXT · CSV · XLS/XLSX · JSON · YAML
+  - *Gambar, Media & Arsip / Images, Media & Archives*: WebP · AVIF · PNG · JPG · SVG · Audio/Video ringan & ekstraksi/kompresi arsip (ZIP) | WebP · AVIF · PNG · JPG · SVG · Lightweight audio/video & archive packaging (ZIP)
+  - *Privasi & Integrasi Ekosistem / Privacy & Ecosystem Fit*: Konversi lokal di browser / sementara tanpa retensi permanen · Selaras dengan VZ Files & VZ Desk | Browser-first / ephemeral processing with zero permanent storage · Paired with VZ Files & VZ Desk
+- **Pola Domain & Endpoint / Client Domain Patterns**: `convert.vz.gay`
+
+### 2. VZ Edu (edu.vz.gay)
+- **ID Layanan / Service ID**: `edu`
+- **Domain Utama / Primary Domain**: `edu.vz.gay` (https://edu.vz.gay)
+- **Domain Alias / Alias Domains**: `lms.vz.gay`
+- **Rute Internal Portal / Internal Portal Route**: https://vz.gay/edu
+- **Status**: `COMING_SOON`
+- **Kategori Utama / Primary Category**: Edukasi / Education
+- **Tipe Layanan (ID)**: Payung Edukasi, Pembelajaran & WiyataxLMS SaaS (Segera Hadir)
+- **Service Type (EN)**: Education Hub, Learning Suite & WiyataxLMS SaaS (Coming Soon)
+- **Deskripsi (ID)**: [SEGERA HADIR — BELUM TERSEDIA] Payung layanan edukasi dan pembelajaran terpadu di edu.vz.gay yang menaungi WiyataxLMS edisi SaaS terkelola (lms.vz.gay), kurikulum & kelas daring, verifikasi sertifikat, konsol institusi multi-tenant, serta tautan lintas aplikasi edukasi vz.gay.
+- **Description (EN)**: [COMING SOON — NOT YET AVAILABLE] Unified education and learning umbrella at edu.vz.gay housing the managed WiyataxLMS SaaS edition (lms.vz.gay), open courses & curriculum tools, verifiable academic credentials, a multi-tenant institutional console, and connected vz.gay learning platforms.
+- **Catatan Arsitektur & Privasi (ID)**: STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara penuh di edu.vz.gay dan lms.vz.gay). VZ Edu dirancang sebagai payung utama ekosistem edukasi vz.gay yang mengintegrasikan WiyataxLMS (lms.vz.gay untuk SaaS terkelola, dengan pratinjau aktif di wiyataxlms.code.vz.gay / wiyataxlms.orgz.top), konsol sekolah/kampus (*.edu.vz.gay), kurikulum terbuka, sertifikat terverifikasi, serta koneksi ke VZ Science & Knowledge (science.vz.gay), VZ Kids (kids.vz.gay), Mari Menulis, VZ Green, VZ Books, VZ Library, VZ Journal, dan VZ Desk.
+- **Architecture & Privacy Notes (EN)**: STATUS: COMING SOON (not yet publicly launched on edu.vz.gay or lms.vz.gay). VZ Edu is planned as the unified vz.gay education hub uniting WiyataxLMS (lms.vz.gay managed SaaS, with its live preview already running at wiyataxlms.code.vz.gay / wiyataxlms.orgz.top), institutional workspaces (*.edu.vz.gay), open courses, verifiable credentials, and connected education platforms including VZ Science & Knowledge (science.vz.gay), VZ Kids (kids.vz.gay), Mari Menulis, VZ Green, VZ Books, VZ Library, VZ Journal, and VZ Desk.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Status Ketersediaan / Availability Status*: Segera Hadir (Coming Soon) — edu.vz.gay & lms.vz.gay sedang dalam tahap cetak biru; pratinjau WiyataxLMS sudah dapat dicoba langsung | Coming Soon — edu.vz.gay & lms.vz.gay are in blueprint phase; the live WiyataxLMS preview is available to explore now
+  - *WiyataxLMS di Dalam VZ Edu / WiyataxLMS Inside VZ Edu*: lms.vz.gay (SaaS terkelola, Segera Hadir) · Pratinjau aktif di wiyataxlms.code.vz.gay & wiyataxlms.orgz.top (PPDB, Rapor Digital, CMS, AI FAQ, Open API) | lms.vz.gay (Managed SaaS, Coming Soon) · Live preview at wiyataxlms.code.vz.gay & wiyataxlms.orgz.top (PPDB, Gradebook, CMS, AI FAQ, Open API)
+  - *Modul Payung VZ Edu / Planned VZ Edu Umbrella Modules*: WiyataxLMS SaaS · Konsol Institusi (*.edu.vz.gay) · Kurikulum & Kelas Terbuka · Sertifikat & Verifikasi Akademik | WiyataxLMS SaaS · Institutional Console (*.edu.vz.gay) · Open Courses & Curriculum · Verifiable Academic Credentials
+  - *Koneksi Ekosistem & SSO / Ecosystem & SSO Integration*: Autentikasi tunggal accounts.vz.gay · Terhubung dengan VZ Science & Knowledge, VZ Kids, VZ Desk, Mari Menulis, VZ Green, VZ Books, VZ Library & VZ Journal | Unified accounts.vz.gay SSO · Connected with VZ Science & Knowledge, VZ Kids, VZ Desk, Mari Menulis, VZ Green, VZ Books, VZ Library & VZ Journal
+- **Pola Domain & Endpoint / Client Domain Patterns**: `edu.vz.gay`, `lms.vz.gay`, `*.edu.vz.gay`, `wiyataxlms.code.vz.gay`, `wiyataxlms.orgz.top`
+- **Sub-Aplikasi / Demo yang Sudah Aktif / Live Child Apps & Demos**:
+  - `wiyataxlms.code.vz.gay` (alias `wiyataxlms.orgz.top`) — WiyataxLMS [demo]: Portal akademik & LMS white-label multi-tenant di dalam VZ Edu (PPDB Online, Rapor Digital, Portal Siswa, Theme Studio, AI FAQ, Open API) — demo aktif tersedia sembari edisi SaaS lms.vz.gay disiapkan | Multi-tenant white-label academic portal & LMS inside VZ Edu (Online PPDB, Digital Gradebook, Student Portal, Theme Studio, AI FAQ, Open API) — live preview available while lms.vz.gay SaaS is in preparation
+
+### 3. NurDB (nurdb.vz.gay)
+- **ID Layanan / Service ID**: `nurdb`
+- **Domain Utama / Primary Domain**: `nurdb.vz.gay` (https://nurdb.vz.gay)
+- **Status**: `COMING_SOON`
+- **Kategori Utama / Primary Category**: Developer & Cloud
+- **Tipe Layanan (ID)**: Native Universal Rapid Databases (Segera Hadir / Belum Tersedia)
+- **Service Type (EN)**: Native Universal Rapid Databases (Coming Soon / Not Yet Available)
+- **Deskripsi (ID)**: [SEGERA HADIR — BELUM TERSEDIA] Native Universal Rapid Databases — terinspirasi dari makna "Nur" (cahaya), rancangan basis data multi-model (Dokumen JSON + Relasional) berkecepatan tinggi dalam satu kontainer portabel (.nur) untuk self-host maupun managed cloud di masa mendatang.
+- **Description (EN)**: [COMING SOON — NOT YET AVAILABLE] Native Universal Rapid Databases — inspired by "Nur" (light), a planned high-velocity multi-model database engine (JSON Document + Relational) packaged in a single portable .nur vault for future self-hosted and managed cloud deployments.
+- **Catatan Arsitektur & Privasi (ID)**: STATUS: SEGERA HADIR (COMING SOON — belum tersedia dan belum masuk tahap rilis pengembangan publik). Cetak biru arsitektur mencakup dokumen JSON fleksibel (Schema-on-Read), pemodelan relasi visual antartabel, isolasi multi-vault .nur per proyek, instant CoW branching, sinkronisasi local-first, TTL ephemeral micro-DB, ekspor/impor CSV/JSON/SQL, serta rencana Fase 3 Polymorphic Query Engine.
+- **Architecture & Privacy Notes (EN)**: STATUS: COMING SOON (not yet available and not yet in active public development release). Architectural blueprint covers schemaless JSON documents, visual relational modeling, isolated per-project multi-vault .nur packaging, instant CoW branching, local-first sync, TTL ephemeral micro-DBs, CSV/JSON/SQL import-export, and a Phase 3 Polymorphic Query Engine.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Status Ketersediaan / Availability Status*: Segera Hadir (Coming Soon) — Saat ini belum tersedia; masih berupa rancangan arsitektur masa depan ekosistem vz.gay | Coming Soon — Not yet available; currently an upcoming architectural blueprint for the vz.gay ecosystem
+  - *Rancangan NURDB Studio / Planned NURDB Studio*: Grids (Tables) · Synapse (Relations) · Lenses (Queries) · Portals (Forms) · Canvas (Reports) · Flows (Triggers) | Grids (Tables) · Synapse (Relations) · Lenses (Queries) · Portals (Forms) · Canvas (Reports) · Flows (Triggers)
+  - *Target Inovasi Inti / Planned Core Innovations*: Instant Branching (<50ms) · Bundel Portabel .nur (Data + UI + Logic) · Ekspor CSV/JSON/XLSX · Auto-Expire TTL Vaults | Instant Branching (<50ms) · Portable .nur Bundles (Data + UI + Logic) · CSV/JSON/XLSX Export · Auto-Expire TTL Vaults
+  - *Rencana Keamanan Fase 3 / Phase 3 Security Blueprint*: Polymorphic Query Engine dengan Custom Dictionary / Tokenizer per-tenant (C/Rust/LLVM) | Polymorphic Query Engine with per-tenant Custom Dictionary / Tokenizer (C/Rust/LLVM)
+- **Pola Domain & Endpoint / Client Domain Patterns**: `nurdb.vz.gay/docs`, `cloud.vz.gay/nurdb`, `cloud.vz.gay/console/nurdb`, `[vault-id]-nurdb.vz.gay`, `nurdb.vz.gay/v1/[vault-id]`
+
+### 4. VZ Cloud (cloud.vz.gay)
+- **ID Layanan / Service ID**: `cloud`
+- **Domain Utama / Primary Domain**: `cloud.vz.gay` (https://cloud.vz.gay)
+- **Status**: `COMING_SOON`
+- **Kategori Utama / Primary Category**: Developer & Cloud
+- **Tipe Layanan (ID)**: Layanan Infrastruktur Cloud (Segera Hadir)
+- **Service Type (EN)**: Cloud Infrastructure (Coming Soon)
+- **Deskripsi (ID)**: [SEGERA HADIR] Payung layanan komputasi, hosting aplikasi, konsol manajemen proyek (cloud.vz.gay/console), dan rencana Managed NurDB Cloud.
+- **Description (EN)**: [COMING SOON] Managed cloud umbrella for compute, app hosting, centralized project console (cloud.vz.gay/console), and future Managed NurDB Cloud.
+- **Catatan Arsitektur & Privasi (ID)**: Berstatus Segera Hadir (Coming Soon) melalui kolaborasi infrastruktur bersama sponsor jajanserver.com.
+- **Architecture & Privacy Notes (EN)**: Status: Coming Soon in infrastructure partnership with sponsor jajanserver.com.
+- **Pola Domain & Endpoint / Client Domain Patterns**: `cloud.vz.gay/nurdb`, `cloud.vz.gay/console/nurdb`
+- **Sponsor**: jajanserver.com
+
+### 5. VZ Science & Knowledge (science.vz.gay)
+- **ID Layanan / Service ID**: `science-knowledge`
+- **Domain Utama / Primary Domain**: `science.vz.gay` (https://science.vz.gay)
+- **Domain Alias / Alias Domains**: `knowledge.vz.gay`
+- **Status**: `COMING_SOON`
+- **Kategori Utama / Primary Category**: Edukasi / Education
+- **Kategori Sekunder / Secondary Categories**: Media & Hiburan / Media & Culture
+- **Tipe Layanan (ID)**: Pusat Pengetahuan, Jurnal, Kelas Kepenulisan, Buku, Komik & Manga (Bagian VZ Edu)
+- **Service Type (EN)**: Knowledge Hub: Journals, Writing Classes, Books, Comics & Manga (Part of VZ Edu)
+- **Deskripsi (ID)**: [SEGERA HADIR — BELUM TERSEDIA] Pusat pengetahuan dan literasi lintas format di science.vz.gay (alias/parked domain knowledge.vz.gay) yang menghimpun portal jurnal ilmiah, kelas kepenulisan, buku digital, komik, manga, hingga ensiklopedia terbuka sebagai bagian terintegrasi dari payung VZ Edu.
+- **Description (EN)**: [COMING SOON — NOT YET AVAILABLE] Multi-format knowledge and literacy hub at science.vz.gay (alias/parked domain knowledge.vz.gay) uniting academic journals, writing classes, digital books, comics, manga, and open knowledge catalogs as an integrated pillar of the VZ Edu umbrella.
+- **Catatan Arsitektur & Privasi (ID)**: STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Berfungsi sebagai pusat kurasi sains dan pengetahuan di bawah payung VZ Edu (edu.vz.gay) dengan domain parkir/alias knowledge.vz.gay (301 ke science.vz.gay), terhubung erat dengan VZ Journal (journal.vz.gay), VZ Books (books.vz.gay), VZ Library (library.vz.gay), dan Mari Menulis.
+- **Architecture & Privacy Notes (EN)**: STATUS: COMING SOON (not yet publicly launched). Serves as the science and multi-format knowledge hub inside the VZ Edu umbrella (edu.vz.gay) with parked alias knowledge.vz.gay (301 to science.vz.gay), closely connected to VZ Journal (journal.vz.gay), VZ Books (books.vz.gay), VZ Library (library.vz.gay), and Mari Menulis.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Status & Domain Alias / Status & Alias Domain*: Segera Hadir (Coming Soon) · Domain utama science.vz.gay dengan alias/parked domain knowledge.vz.gay (301) | Coming Soon · Primary domain science.vz.gay with parked alias knowledge.vz.gay (301)
+  - *Cakupan Pusat Pengetahuan / Knowledge Hub Scope*: Portal Jurnal Ilmiah · Kelas Kepenulisan · Buku Digital · Komik & Manga · Bacaan & Referensi Terbuka | Peer-Reviewed Journal Portal · Writing Classes · Digital Books · Comics & Manga · Open Reference Collections
+  - *Integrasi VZ Edu & Literasi / VZ Edu & Literacy Integration*: Bagian dari payung VZ Edu (/edu) · Terhubung dengan journal.vz.gay, books.vz.gay, library.vz.gay & marimenulis.web.id | Part of the VZ Edu umbrella (/edu) · Connected with journal.vz.gay, books.vz.gay, library.vz.gay & marimenulis.web.id
+- **Pola Domain & Endpoint / Client Domain Patterns**: `science.vz.gay`, `knowledge.vz.gay`
+- **Aturan Pengalihan 301 / 301 Redirect Rules**: `301 knowledge.vz.gay -> science.vz.gay`
+
+### 6. VZ Kids (kids.vz.gay)
+- **ID Layanan / Service ID**: `kids`
+- **Domain Utama / Primary Domain**: `kids.vz.gay` (https://kids.vz.gay)
+- **Status**: `COMING_SOON`
+- **Kategori Utama / Primary Category**: Edukasi / Education
+- **Kategori Sekunder / Secondary Categories**: Media & Hiburan / Media & Culture
+- **Tipe Layanan (ID)**: Ruang Digital Aman & Edukatif untuk Anak-Anak (Segera Hadir)
+- **Service Type (EN)**: Safe & Educational Digital Space for Kids (Coming Soon)
+- **Deskripsi (ID)**: [SEGERA HADIR — BELUM TERSEDIA] Ruang digital aman, ramah keluarga, dan bebas gangguan khusus anak-anak di kids.vz.gay yang menghadirkan bacaan cerita, permainan edukatif, eksplorasi kreativitas, serta kurasi konten ramah usia dengan standar moderasi dan privasi ketat.
+- **Description (EN)**: [COMING SOON — NOT YET AVAILABLE] Safe, family-friendly digital space built specifically for children at kids.vz.gay, offering curated storybooks, educational mini-activities, creative play, and age-appropriate discovery protected by strict moderation and child privacy safeguards.
+- **Catatan Arsitektur & Privasi (ID)**: STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Dirancang dengan prinsip safety-by-default: tanpa pelacakan iklan invasif, kurasi konten ramah usia, pengawasan orang tua, serta koneksi konten belajar ke payung VZ Edu.
+- **Architecture & Privacy Notes (EN)**: STATUS: COMING SOON (not yet publicly launched). Planned around safety-by-default principles: zero invasive ad tracking, age-curated editorial review, parental guidance controls, and educational content links into the VZ Edu umbrella.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Status Ketersediaan / Availability Status*: Segera Hadir (Coming Soon) — Ruang aman ramah keluarga di kids.vz.gay | Coming Soon — Family-safe children workspace at kids.vz.gay
+  - *Pengalaman Ramah Anak / Kid-Safe Experience*: Cerita & literasi anak · Aktivitas kreatif & sains dasar · Gim edukatif terkurasi · Tanpa konten dewasa/iklan invasif | Children stories & literacy · Creative & early-science activities · Curated educational play · Zero adult content or invasive ads
+  - *Keamanan & Privasi Keluarga / Safety & Family Privacy*: Moderasi ketat & isolasi penuh dari kanal dewasa · Terhubung dengan payung pembelajaran VZ Edu | Strict moderation & full isolation from mature spaces · Connected with the VZ Edu learning umbrella
+- **Pola Domain & Endpoint / Client Domain Patterns**: `kids.vz.gay`
+
+### 7. VZ Foods (foods.vz.gay)
+- **ID Layanan / Service ID**: `foods`
+- **Domain Utama / Primary Domain**: `foods.vz.gay` (https://foods.vz.gay)
+- **Status**: `COMING_SOON`
+- **Kategori Utama / Primary Category**: Media & Hiburan / Media & Culture
+- **Kategori Sekunder / Secondary Categories**: Web & Bisnis / Web & Business
+- **Tipe Layanan (ID)**: Eksplorasi Kuliner Lokal & Interlokal (Segera Hadir)
+- **Service Type (EN)**: Local & Inter-Local Culinary Discovery (Coming Soon)
+- **Deskripsi (ID)**: [SEGERA HADIR — BELUM TERSEDIA] Portal eksplorasi kuliner lokal dan interlokal di foods.vz.gay untuk menemukan hidangan khas daerah, jajanan tradisional, rekomendasi santapan lintas wilayah hingga internasional, resep, serta cerita gastronomi nusantara dan dunia.
+- **Description (EN)**: [COMING SOON — NOT YET AVAILABLE] Local and inter-local culinary exploration portal at foods.vz.gay showcasing regional specialties, traditional street food, cross-region and international dining guides, recipes, and gastronomy stories.
+- **Catatan Arsitektur & Privasi (ID)**: STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Dirancang sebagai direktori rasa dan panduan kuliner lokal hingga lintas wilayah/internasional yang dapat bersinergi dengan VZ Tour (tour.vz.gay) dan peta UMKM lokal.
+- **Architecture & Privacy Notes (EN)**: STATUS: COMING SOON (not yet publicly launched). Planned as a culinary directory and food discovery guide spanning local specialties to inter-local and international dishes, complementing VZ Tour (tour.vz.gay) and local hospitality directories.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Status Ketersediaan / Availability Status*: Segera Hadir (Coming Soon) — Eksplorasi kuliner lokal & interlokal di foods.vz.gay | Coming Soon — Local & inter-local culinary guide at foods.vz.gay
+  - *Fokus Konten Kuliner / Culinary Discovery Focus*: Kuliner khas daerah & lokal · Jelajah rasa interlokal & internasional · Direktori hidangan, resep & cerita gastronomi | Regional & local specialties · Inter-local & international food trails · Dish directories, recipes & gastronomy stories
+- **Pola Domain & Endpoint / Client Domain Patterns**: `foods.vz.gay`
+
+### 8. VZ Tour (tour.vz.gay)
+- **ID Layanan / Service ID**: `tour`
+- **Domain Utama / Primary Domain**: `tour.vz.gay` (https://tour.vz.gay)
+- **Status**: `COMING_SOON`
+- **Kategori Utama / Primary Category**: Media & Hiburan / Media & Culture
+- **Kategori Sekunder / Secondary Categories**: Web & Bisnis / Web & Business
+- **Tipe Layanan (ID)**: Eksplorasi Tempat Wisata & Kepariwisatan Nasional–Internasional (Segera Hadir)
+- **Service Type (EN)**: National & International Tourism Discovery (Coming Soon)
+- **Deskripsi (ID)**: [SEGERA HADIR — BELUM TERSEDIA] Portal eksplorasi tempat wisata dan wawasan kepariwisatan nasional hingga internasional di tour.vz.gay, mencakup panduan destinasi alam, budaya, kota, rencana perjalanan (itinerary), serta informasi pariwisata lintas negara.
+- **Description (EN)**: [COMING SOON — NOT YET AVAILABLE] National and international tourism portal at tour.vz.gay featuring destination guides across nature, heritage, and urban landmarks, travel itineraries, and hospitality insights worldwide.
+- **Catatan Arsitektur & Privasi (ID)**: STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Dirancang sebagai pusat referensi destinasi wisata nasional dan mancanegara yang terhubung dengan eksplorasi kuliner VZ Foods (foods.vz.gay) serta edukasi budaya VZ Culture (culture.vz.gay).
+- **Architecture & Privacy Notes (EN)**: STATUS: COMING SOON (not yet publicly launched). Planned as a domestic and international tourism reference hub connected with VZ Foods (foods.vz.gay) culinary trails and VZ Culture (culture.vz.gay) heritage guides.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Status Ketersediaan / Availability Status*: Segera Hadir (Coming Soon) — Panduan wisata nasional–internasional di tour.vz.gay | Coming Soon — National & international tourism guide at tour.vz.gay
+  - *Cakupan Kepariwisatan / Tourism & Travel Scope*: Destinasi wisata nasional & internasional · Panduan rute & itinerary · Wisata alam, budaya, sejarah & tips perjalanan | National & international destinations · Travel itineraries & route tips · Nature, cultural heritage & hospitality insights
+- **Pola Domain & Endpoint / Client Domain Patterns**: `tour.vz.gay`
+
+### 9. VZ News (news.vz.gay)
+- **ID Layanan / Service ID**: `news`
+- **Domain Utama / Primary Domain**: `news.vz.gay` (https://news.vz.gay)
+- **Domain Alias / Alias Domains**: `berita.vz.gay`
+- **Status**: `COMING_SOON`
+- **Kategori Utama / Primary Category**: Media & Hiburan / Media & Culture
+- **Kategori Sekunder / Secondary Categories**: Sistem & Komunitas / System & Community
+- **Tipe Layanan (ID)**: Portal Berita, Redaksi, Majalah, Buletin, Flyer & Politik Nasional–Global (Segera Hadir)
+- **Service Type (EN)**: Newsroom, Magazines, Bulletins, Flyers & National–Global Politics (Coming Soon)
+- **Deskripsi (ID)**: [SEGERA HADIR — BELUM TERSEDIA] Portal berita dan ruang redaksi terpadu di news.vz.gay (alias/parked domain berita.vz.gay) yang menghimpun liputan aktual, majalah digital, buletin berkala, flyer informasi, analisis politik nasional hingga global, serta terbitan editorial lintas topik.
+- **Description (EN)**: [COMING SOON — NOT YET AVAILABLE] Unified newsroom and editorial publishing portal at news.vz.gay (alias/parked domain berita.vz.gay) covering breaking news, digital magazines, periodic bulletins, informational flyers, national and global politics, and multi-topic journalism.
+- **Catatan Arsitektur & Privasi (ID)**: STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Domain utama news.vz.gay dengan domain parkir/alias berita.vz.gay (pengalihan 301). Dirancang terintegrasi dengan alur tata letak publikasi VZ Press (press.vz.gay) untuk edisi majalah, buletin, dan flyer.
+- **Architecture & Privacy Notes (EN)**: STATUS: COMING SOON (not yet publicly launched). Primary domain news.vz.gay with parked alias berita.vz.gay (301 redirect). Planned to pair with VZ Press (press.vz.gay) publishing layouts for digital magazines, bulletins, and flyers.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Status & Domain Alias / Status & Alias Domain*: Segera Hadir (Coming Soon) · Domain utama news.vz.gay dengan alias/parked domain berita.vz.gay (301) | Coming Soon · Primary domain news.vz.gay with parked alias berita.vz.gay (301)
+  - *Format Redaksi & Terbitan / Editorial & Publishing Formats*: Portal berita & meja redaksi · Majalah digital · Buletin berkala · Flyer publikasi · Analisis politik nasional–global | Newsroom & breaking coverage · Digital magazines · Periodic bulletins · Publication flyers · National & global politics
+- **Pola Domain & Endpoint / Client Domain Patterns**: `news.vz.gay`, `berita.vz.gay`
+- **Aturan Pengalihan 301 / 301 Redirect Rules**: `301 berita.vz.gay -> news.vz.gay`
+
+### 10. VZ Video (video.vz.gay)
+- **ID Layanan / Service ID**: `video`
+- **Domain Utama / Primary Domain**: `video.vz.gay` (https://video.vz.gay)
+- **Status**: `COMING_SOON`
+- **Kategori Utama / Primary Category**: Media & Hiburan / Media & Culture
+- **Kategori Sekunder / Secondary Categories**: Developer & Cloud, Sistem & Komunitas / System & Community
+- **Tipe Layanan (ID)**: Platform Berbagi Video Sosial Serverless, Multi-Storage (R2/Nostr/Odysee) & HLS
+- **Service Type (EN)**: Serverless Social Video Sharing, Multi-Storage (R2/Nostr/Odysee) & HLS Platform
+- **Deskripsi (ID)**: Platform sosial berbagi dan streaming video terdesentralisasi berbasis serverless di atas infrastruktur Cloudflare (alternatif ringan YouTube dan PeerTube tanpa VPS 24/7). Mendukung arsitektur Multi-Storage / Bring Your Own Storage (unggah langsung ke Cloudflare R2 bebas biaya egress, server Blossom/Nostr NIP-71/NIP-96, maupun embed/impor tautan eksternal Odysee/LBRY, IPFS & HLS) dalam satu pemutar video HTML5/HLS.js white-label.
+- **Description (EN)**: Serverless decentralized social video sharing and streaming platform built on the Cloudflare ecosystem (a zero-VPS alternative to YouTube and PeerTube). Supports a flexible Multi-Storage / Bring Your Own Storage architecture combining direct zero-egress Cloudflare R2 uploads, Blossom/Nostr (NIP-71/NIP-96) nodes, and external Odysee/LBRY, IPFS, and HLS embeds inside a unified white-label HTML5/HLS.js player.
+- **Catatan Arsitektur & Privasi (ID)**: Segera Hadir (Coming Soon). Dirancang 100% serverless di atas paket Cloudflare Workers Paid tanpa menyewa VPS permanen: (1) Frontend & API di Cloudflare Pages/Workers + database Cloudflare D1 untuk katalog video, saluran, playlist HLS (.m3u8), dan interaksi komentar; (2) Penyimpanan fleksibel Multi-Storage yang memadukan Direct Upload ke Cloudflare R2 via Presigned URL (0 biaya egress CDN + Edge Cache segmen HLS), protokol terdesentralisasi Nostr + Blossom, serta deteksi otomatis embed/stream Odysee & URL eksternal; (3) Pemrosesan video hemat biaya melalui Client-Side Transcoding (WebCodecs / FFmpeg.wasm di browser pengunggah) yang dipadukan dengan Cloudflare Containers scale-to-zero (hitungan per 10 milidetik) untuk proses FFmpeg remuxing cepat (-c copy ke segmen HLS) dan ekstraksi thumbnail (ffprobe), ditambah opsi tracker P2P WebTorrent via Durable Objects.
+- **Architecture & Privacy Notes (EN)**: Coming Soon (Not Yet Available). Architected 100% serverlessly on Cloudflare Workers Paid without 24/7 VPS overhead: (1) Frontend & API on Cloudflare Pages/Workers + Cloudflare D1 for video catalogs, channels, HLS playlists (.m3u8), and social comments; (2) Multi-Storage engine uniting direct browser-to-R2 uploads via Presigned URLs (zero CDN egress + HLS segment edge caching), decentralized Nostr + Blossom nodes, and automatic Odysee/external stream embedding; (3) Cost-efficient media processing combining Client-Side Transcoding (in-browser WebCodecs / FFmpeg.wasm) with scale-to-zero Cloudflare Containers (billed per 10ms with auto-sleep) for fast FFmpeg HLS remuxing (-c copy) and ffprobe thumbnail generation, plus optional WebTorrent P2P tracking via Durable Objects.
+- **Spesifikasi & Modul Utama / Key Specifications & Modules**:
+  - *Multi-Storage & Bring Your Own Storage (R2 + Nostr/Blossom + Odysee) / Multi-Storage & Bring Your Own Storage (R2 + Nostr/Blossom + Odysee)*: Direct upload ke Cloudflare R2 via Presigned URL (egress Rp0) · Dukungan node Blossom/Nostr (NIP-71) · Impor/embed tautan Odysee, IPFS & MP4/HLS | Direct upload to Cloudflare R2 via Presigned URLs ($0 egress) · Blossom/Nostr (NIP-71) node support · Odysee, IPFS & MP4/HLS link import/embed
+  - *Transcoding Serverless: WebCodecs Browser + Cloudflare Containers FFmpeg / Serverless Transcoding: Browser WebCodecs + Cloudflare Containers FFmpeg*: Kompresi client-side (WebCodecs/FFmpeg.wasm) + Cloudflare Containers scale-to-zero (sleepAfter otomatis) untuk remuxing HLS (-c copy) & thumbnail | Client-side compression (WebCodecs/FFmpeg.wasm) + scale-to-zero Cloudflare Containers (auto sleepAfter) for fast HLS remuxing (-c copy) & thumbnails
+  - *Sosial Video D1, CDN Edge Caching & Opsi P2P WebTorrent / D1 Social Metadata, Edge HLS Caching & Optional WebTorrent P2P*: Metadata & komentar di Cloudflare D1 (atau Nostr Relays) · Cache segmen HLS di CDN Cloudflare · Opsi tracker P2P WebRTC via Durable Objects | Metadata & comments in Cloudflare D1 (or Nostr Relays) · Cloudflare CDN HLS segment caching · Optional WebRTC P2P tracker via Durable Objects
+- **Pola Domain & Endpoint / Client Domain Patterns**: `video.vz.gay`
+
+---
+
+## Bagian E: Modul Payung Edukasi VZ Edu (edu.vz.gay & lms.vz.gay)
+
+### E.1. WiyataxLMS (Edisi SaaS VZ Edu) (lms.vz.gay)
+- **Status**: `COMING_SOON`
+- **Domain Target**: `lms.vz.gay` · **Live Demo**: https://wiyataxlms.code.vz.gay (Mirror: https://wiyataxlms.orgz.top)
+- **Referensi (ID / EN)**: Portal Akademik & LMS Multi-Tenant di Dalam VZ Edu | Multi-Tenant Academic Portal & LMS Inside VZ Edu
+- **Deskripsi (ID)**: Edisi SaaS Cloud terkelola dari WiyataxLMS di dalam payung VZ Edu (lms.vz.gay) yang menghimpun PPDB Online, Rapor Digital, Portal Siswa & Guru, Theme Studio white-label, AI FAQ, serta Open API. Demo aktif & versi kode mandiri sudah tersedia di wiyataxlms.code.vz.gay.
+- **Description (EN)**: Managed Cloud SaaS edition of WiyataxLMS inside the VZ Edu umbrella (lms.vz.gay), uniting Online Admissions (PPDB), Digital Gradebook, Student & Faculty Portal, white-label Theme Studio, AI FAQ, and Open API. The live demo & self-hosted preview is already accessible at wiyataxlms.code.vz.gay.
+- **Cakupan (ID / EN)**: SaaS lms.vz.gay: Segera Hadir · Demo aktif: wiyataxlms.code.vz.gay & wiyataxlms.orgz.top | lms.vz.gay SaaS: Coming Soon · Live preview: wiyataxlms.code.vz.gay & wiyataxlms.orgz.top
+
+### E.2. Konsol Institusi & Multi-Tenant (edu.vz.gay/console)
+- **Status**: `COMING_SOON`
+- **Domain Target**: `edu.vz.gay/console`
+- **Referensi (ID / EN)**: Manajemen Sekolah, Kampus, Peran & Domain Kustom (*.edu.vz.gay) | School & Campus Provisioning, Roles & Custom Domains (*.edu.vz.gay)
+- **Deskripsi (ID)**: Konsol onboarding terpadu bagi sekolah, kampus, dan lembaga pelatihan untuk memprovisikan tenant WiyataxLMS, mengatur domain kustom (*.edu.vz.gay), serta mengelola hak akses Admin, Guru, Siswa, dan Orang Tua berbasis Auth0 SSO.
+- **Description (EN)**: Centralized onboarding console for schools, campuses, and training centers to provision WiyataxLMS tenants, map custom subdomains (*.edu.vz.gay), and manage Admin, Teacher, Student, and Guardian roles via Auth0 SSO.
+- **Cakupan (ID / EN)**: Isolasi data per institusi · Autentikasi accounts.vz.gay & cadangan terenkripsi | Per-institution tenant isolation · accounts.vz.gay SSO & encrypted backups
+
+### E.3. Kurikulum & Kelas Terbuka VZ Edu (edu.vz.gay/courses)
+- **Status**: `COMING_SOON`
+- **Domain Target**: `edu.vz.gay/courses`
+- **Referensi (ID / EN)**: Jalur Belajar Mandiri, Modul Interaktif & Kuis Terpadu | Self-Paced Learning Tracks, Modular Lessons & Quizzes
+- **Deskripsi (ID)**: Ruang penyusunan silabus, modul pembelajaran modular, dan kuis interaktif lintas bidang yang terhubung dengan dokumen VZ Docs, presentasi VZ Presentations, serta katalog VZ Books & VZ Library.
+- **Description (EN)**: Structured syllabus builder, modular courseware, and interactive assessments integrated with VZ Docs notes, VZ Presentations decks, and VZ Books & VZ Library catalogs.
+- **Cakupan (ID / EN)**: Sinkronisasi materi VZ Desk (.md, PDF, slide) & publikasi terbuka | Synced with VZ Desk courseware (.md, PDF, decks) & open publishing
+
+### E.4. Sertifikat & Verifikasi Akademik (edu.vz.gay/verify)
+- **Status**: `COMING_SOON`
+- **Domain Target**: `edu.vz.gay/verify`
+- **Referensi (ID / EN)**: Penerbitan Sertifikat Digital, Transkrip PDF & Tautan Validasi | Digital Certificates, PDF Transcripts & Public Verification Links
+- **Deskripsi (ID)**: Layanan penerbitan sertifikat kelulusan, rapor digital, dan transkrip pembelajaran yang dapat diverifikasi secara publik melalui tautan pendek beridentitas institusi.
+- **Description (EN)**: Digital course completion certificates, academic gradebook reports, and verifiable credential pages backed by institutional validation links.
+- **Cakupan (ID / EN)**: Ekspor PDF/CSV standar · Terhubung dengan rapor WiyataxLMS & VZ Edu | Standard PDF/CSV exports · Connected with WiyataxLMS gradebook & VZ Edu
+
+---
+
+## Bagian F: Matriks Pemetaan Domain Klien & Pengalihan 301 / Client Domain & 301 Redirect Matrix (28 Entri)
+
+### F.1. desk.vz.gay (Live)
+- **Peran (ID / EN)**: VZ Desk Suite (17 Aplikasi + UGC) | VZ Desk Suite (17 Apps + UGC)
+- **Pola Domain / Domain Patterns**: `view.vz.gay`, `pub.vz.gay`, `docs.vz.gay`, `sheets.vz.gay`, `presentations.vz.gay`, `+ 14 sub-apps`
+- **Catatan Rute (ID)**: Seluruh 17 sub-aplikasi sudah aktif (HTTP 200) + view.vz.gay & pub.vz.gay untuk publikasi UGC publik
+- **Routing Notes (EN)**: All 17 productivity sub-apps live (HTTP 200) + view.vz.gay & pub.vz.gay for public UGC publishing
+
+### F.2. builder.vz.gay (Live)
+- **Peran (ID / EN)**: Studio Website Modular, Go-Blog & Hub | Modular Website Studio, Go-Blog & Hub
+- **Pola Domain / Domain Patterns**: `*.orgz.top`, `*.kopi.pw`, `*.jajanan.online`, `*.kaca.blog`, `*.web.vz.gay`, `*.site.vz.gay`
+- **Catatan Rute (ID)**: 60 template + blok/modul opt-in per-situs (Flipbook 3D, Kuis, Booking, Multi-CDN, REST API v1, 5-Mode Backup SHA-256)
+- **Routing Notes (EN)**: 60 templates + per-site opt-in blocks/modules (3D Flipbook, Quiz, Booking, Multi-CDN, REST API v1, 5-Mode SHA-256 Backup)
+
+### F.3. go-blog.vz.gay / goblog.vz.gay (Live)
+- **Peran (ID / EN)**: Platform Blogging & Jaringan *.kaca.blog | Blogging Platform & *.kaca.blog Network
+- **Pola Domain / Domain Patterns**: `*.kaca.blog`, `wisatamasalalu.kaca.blog`, `ai.wisatamasalalu.kaca.blog`
+- **Catatan Rute (ID)**: 301 kaca.blog ke go-blog.vz.gay · Importer WordPress XML/MD/HTML · Situs aktif: UNUL Docs & UNUL AI
+- **Routing Notes (EN)**: 301 kaca.blog to go-blog.vz.gay · WordPress XML/MD/HTML importer · Live sites: UNUL Docs & UNUL AI
+
+### F.4. blog.vz.gay (Live)
+- **Peran (ID / EN)**: Blog Resmi Ekosistem VZ | Official VZ Ecosystem Blog
+- **Pola Domain / Domain Patterns**: `blog.vz.gay`
+- **Catatan Rute (ID)**: Tanpa subdomain klien tingkat 2 karena batas SSL wildcard Cloudflare
+- **Routing Notes (EN)**: Single official domain without level-2 client wildcards due to Cloudflare SSL limits
+
+### F.5. business.vz.gay (Live)
+- **Peran (ID / EN)**: Marketplace SaaS & 6-Channel Checkout | SaaS Marketplace & 6-Channel Checkout
+- **Pola Domain / Domain Patterns**: `*.jajanan.online (SaaS)`, `demo.jajanan.online (Self-Hosted Code)`, `*.biz.orgz.top`
+- **Catatan Rute (ID)**: Sponsor jajanserver.com · 6-Channel Payment (QRIS Statis & Dinamis CRC-16, DP, Multi-Gateway WA, Invoice PDF, Tripay preview)
+- **Routing Notes (EN)**: Sponsored by jajanserver.com · 6-Channel Payment (Static & Dynamic QRIS CRC-16, DP, Multi-Gateway WA, Invoice PDF, Tripay preview)
+
+### F.6. games.vz.gay / play.vz.gay / app.vz.gay (Live)
+- **Peran (ID / EN)**: Pusat 96+ Game & Aplikasi Web | 96+ Games & Web Apps Hub
+- **Pola Domain / Domain Patterns**: `*.game.vz.gay`, `*.app.vz.gay`, `reaksi-cepat.game.vz.gay`, `inkframeflipbook.game.vz.gay`
+- **Catatan Rute (ID)**: Portal games.vz.gay (96+ game 5 bahasa & multiplayer), play.vz.gay, dan app.vz.gay aktif bersama 5+ sub-app
+- **Routing Notes (EN)**: games.vz.gay (96+ games in 5 languages & multiplayer), play.vz.gay, and app.vz.gay live with 5+ active sub-apps
+
+### F.7. codeplace.vz.gay (Live)
+- **Peran (ID / EN)**: Katalog Source Code & Template | Source Code & Template Hub
+- **Pola Domain / Domain Patterns**: `*.code.vz.gay`, `demo.jajanan.online`
+- **Catatan Rute (ID)**: Sudah aktif di codeplace.vz.gay bersama 4 demo: lensastudio, wiyataxlms, omnipostai.code.vz.gay & demo.jajanan.online
+- **Routing Notes (EN)**: Live at codeplace.vz.gay with 4 active demos: lensastudio, wiyataxlms, omnipostai.code.vz.gay & demo.jajanan.online
+
+### F.8. menfess.vz.gay (Live)
+- **Peran (ID / EN)**: Pesan Anonim, Q&A @username & Kartu 1080p | Anonymous Posts, @username Q&A & 1080p Cards
+- **Pola Domain / Domain Patterns**: `menfess.vz.gay`, `menfess.vz.gay/@$USERNAME`, `menfess.vz.gay/m/$BOARD`, `menfess.vz.gay/q/$ID`
+- **Catatan Rute (ID)**: Cloudflare Workers + D1/KV aktif (HTTP 200) dengan 4 mode privasi Q&A, tautan 1:1 (/q/, /m/, /c/, /k/) & chat tematik
+- **Routing Notes (EN)**: Live Cloudflare Workers + D1/KV (HTTP 200) with 4-mode Q&A privacy, 1:1 private links (/q/, /m/, /c/, /k/) & thematic chat
+
+### F.9. ads.vz.gay (Live)
+- **Peran (ID / EN)**: Gerbang & Sandbox Lelang Iklan Ekosistem | Ecosystem Ad Network Gateway & Sandbox
+- **Pola Domain / Domain Patterns**: `ads.vz.gay`
+- **Catatan Rute (ID)**: Landing page & sandbox lelang CPC/CPM + validator ads.txt aktif (HTTP 200, bagi hasil 75% Penerbit : 25% Jaringan)
+- **Routing Notes (EN)**: Live landing gateway & CPC/CPM auction sandbox + ads.txt validator (HTTP 200, 75% Publisher : 25% Network split)
+
+### F.10. ai.vz.gay (Live)
+- **Peran (ID / EN)**: Gerbang VZ AI & Pratinjau chat.ai.vz.gay | VZ AI Gateway & chat.ai.vz.gay Preview
+- **Pola Domain / Domain Patterns**: `ai.vz.gay (Live Static Gateway)`, `chat.ai.vz.gay (In Dev)`, `platform.vz.gay/v1/ai/responses`
+- **Catatan Rute (ID)**: Landing page & sandbox lokal aktif (HTTP 200) di Cloudflare Pages · Portal obrolan penuh sedang dibangun di chat.ai.vz.gay
+- **Routing Notes (EN)**: Static landing page & local sandbox live (HTTP 200) on Cloudflare Pages · Full chat workspace in development at chat.ai.vz.gay
+
+### F.11. support.vz.gay (Live)
+- **Peran (ID / EN)**: Pusat Tiket Bantuan & Konsol Teknisi | Support Ticket Intake & Tech Console
+- **Pola Domain / Domain Patterns**: `support.vz.gay`, `support.vz.gay/api/public/tickets`
+- **Catatan Rute (ID)**: Worker + D1 (vz_support_db) aktif dengan verifikasi Turnstile dari vz.gay/legal/abuse & Cloudflare Access JWT
+- **Routing Notes (EN)**: Live Worker + D1 (vz_support_db) with Turnstile intake from vz.gay/legal/abuse & Cloudflare Access JWT
+
+### F.12. green.vz.gay (Live)
+- **Peran (ID / EN)**: Edukasi Ekologi, Jejak Karbon & Konservasi | Environmental Education, Carbon Tracker & Conservation
+- **Pola Domain / Domain Patterns**: `green.vz.gay`
+- **Catatan Rute (ID)**: Aktif (HTTP 200) di Cloudflare dengan pelacak karbon harian, konservasi flora-fauna, aksi hijau, Auth0 SSO & pelaporan Turnstile
+- **Routing Notes (EN)**: Live (HTTP 200) on Cloudflare featuring daily carbon tracking, flora-fauna conservation, green actions, Auth0 SSO & Turnstile reporting
+
+### F.13. rtc.vz.gay / talk.vz.gay / room.vz.gay / cast.vz.gay (Live)
+- **Peran (ID / EN)**: Hub Komunikasi Real-Time 3-in-1 (Talk 1:1, Room 100+ & Cast Live) | 3-in-1 Realtime Communication Hub (Talk 1:1, Room 100+ & Live Cast)
+- **Pola Domain / Domain Patterns**: `rtc.vz.gay (Hub)`, `talk.vz.gay (1:1 Privat SSO)`, `room.vz.gay (100+ SFU Conference)`, `cast.vz.gay (Podcast RSS 2.0 & Live Audio)`
+- **Catatan Rute (ID)**: Aktif (HTTPS 200) di seluruh 4 domain — Workers + Durable Objects + Cloudflare Realtime (SFU & TURN) + R2/D1 & Auth0 SSO
+- **Routing Notes (EN)**: Live (HTTPS 200) across all 4 domains — Workers + Durable Objects + Cloudflare Realtime (SFU & TURN) + R2/D1 & Auth0 SSO
+
+### F.14. forum.vz.gay (Live)
+- **Peran (ID / EN)**: Forum Resmi Dukungan, Komunitas & Developer | Official Support, Community & Developer Forum
+- **Pola Domain / Domain Patterns**: `forum.vz.gay`
+- **Catatan Rute (ID)**: Aktif (HTTPS 200) — Official VZ Forum Support berbasis Flarum untuk diskusi terbuka & tanya-jawab layanan
+- **Routing Notes (EN)**: Live (HTTPS 200) — Official VZ Forum Support powered by Flarum for open discussions & platform Q&A
+
+### F.15. fit.vz.gay (Live)
+- **Peran (ID / EN)**: Pelacak BMI/IMT, Workout MET/GPX & Hub Olahraga | BMI/IMT Tracker, MET/GPX Workouts & Sports Hub
+- **Pola Domain / Domain Patterns**: `fit.vz.gay`
+- **Catatan Rute (ID)**: Aktif (HTTPS 200) — BMI/IMT Kemenkes Asia-Pasifik & WHO, workout harian MET/GPX, kesiapan udara Open-Meteo & komunitas olahraga
+- **Routing Notes (EN)**: Live (HTTPS 200) — Kemenkes Asia-Pacific & WHO BMI/IMT, MET/GPX daily workouts, Open-Meteo outdoor air readiness & sports timeline
+
+### F.16. health.vz.gay (Live)
+- **Peran (ID / EN)**: Portal RSS Kesehatan Resmi & Komunitas Pemulihan | Official Health RSS Portal & Recovery Community
+- **Pola Domain / Domain Patterns**: `health.vz.gay`
+- **Catatan Rute (ID)**: Aktif (HTTPS 200) — Agregasi RSS resmi Kemenkes RI, WHO, NIH MedlinePlus & CDC + linimasa komunitas pemulihan & check-in harian
+- **Routing Notes (EN)**: Live (HTTPS 200) — Official RSS aggregation from Kemenkes RI, WHO, NIH MedlinePlus & CDC + recovery community timeline & daily check-ins
+
+### F.17. work.vz.gay / biz.vz.gay (Planned)
+- **Peran (ID / EN)**: Ruang Kerja Enterprise & CRM | Enterprise Workspace & CRM
+- **Pola Domain / Domain Patterns**: `work.vz.gay`, `biz.vz.gay`
+- **Catatan Rute (ID)**: Domain biz.vz.gay kini dipasangkan dengan work.vz.gay untuk operasional enterprise
+- **Routing Notes (EN)**: biz.vz.gay is now paired with work.vz.gay for enterprise workspace operations
+
+### F.18. video.vz.gay (Segera Hadir)
+- **Peran (ID / EN)**: Platform Berbagi Video Serverless & Multi-Storage | Serverless Social Video & Multi-Storage Hub
+- **Pola Domain / Domain Patterns**: `video.vz.gay`
+- **Catatan Rute (ID)**: Segera Hadir — R2 Presigned Upload + D1 + Multi-Storage (Nostr/Blossom/Odysee) + WebCodecs/Containers FFmpeg HLS
+- **Routing Notes (EN)**: Coming Soon — R2 Presigned Upload + D1 + Multi-Storage (Nostr/Blossom/Odysee) + WebCodecs/Containers FFmpeg HLS
+
+### F.19. edu.vz.gay / lms.vz.gay (Segera Hadir)
+- **Peran (ID / EN)**: VZ Edu Hub & WiyataxLMS SaaS Terkelola | VZ Edu Hub & Managed WiyataxLMS SaaS
+- **Pola Domain / Domain Patterns**: `edu.vz.gay`, `lms.vz.gay`, `*.edu.vz.gay`, `wiyataxlms.code.vz.gay (Live Demo)`, `wiyataxlms.orgz.top (Mirror)`
+- **Catatan Rute (ID)**: Segera Hadir — Payung edukasi edu.vz.gay & edisi SaaS WiyataxLMS di lms.vz.gay; pratinjau WiyataxLMS sudah aktif di wiyataxlms.code.vz.gay
+- **Routing Notes (EN)**: Coming Soon — edu.vz.gay education hub & managed WiyataxLMS SaaS on lms.vz.gay; live WiyataxLMS preview already running at wiyataxlms.code.vz.gay
+
+### F.20. nurdb.vz.gay (Segera Hadir)
+- **Peran (ID / EN)**: Native Universal Rapid Databases (Belum Tersedia) | Native Universal Rapid Databases (Coming Soon)
+- **Pola Domain / Domain Patterns**: `[vault-id]-nurdb.vz.gay`, `nurdb.vz.gay/v1/[vault-id]`, `cloud.vz.gay/console/nurdb`
+- **Catatan Rute (ID)**: Segera Hadir (Coming Soon) — Cetak biru hostname satu tingkat & konsol
+- **Routing Notes (EN)**: Coming Soon (Not Yet Available) — Planned single-level hostnames & console
+
+### F.21. convert.vz.gay (Segera Hadir)
+- **Peran (ID / EN)**: Konverter File Multi-Ekstensi | Multi-Extension File Converter
+- **Pola Domain / Domain Patterns**: `convert.vz.gay`
+- **Catatan Rute (ID)**: Segera Hadir — Konversi dokumen (DOCX/PDF/MD), data (CSV/XLSX/JSON/YAML), gambar (WebP/AVIF/SVG) & arsip ringan di browser
+- **Routing Notes (EN)**: Coming Soon — Browser-first conversion for documents (DOCX/PDF/MD), data (CSV/XLSX/JSON/YAML), images (WebP/AVIF/SVG) & archives
+
+### F.22. uptime.vz.gay / status.vz.gay (In Dev)
+- **Peran (ID / EN)**: Pemantauan Kesehatan Sistem & Status Layanan | System Health Monitoring & Status Page
+- **Pola Domain / Domain Patterns**: `uptime.vz.gay`, `status.vz.gay (Alias / Parked)`
+- **Catatan Rute (ID)**: 301 status.vz.gay ke uptime.vz.gay · Pemantauan uptime, latensi & riwayat insiden seluruh layanan vz.gay
+- **Routing Notes (EN)**: 301 status.vz.gay to uptime.vz.gay · Endpoint uptime, latency & incident history across vz.gay services
+
+### F.23. dev.vz.gay / platform.vz.gay / community.dev.vz.gay (In Dev)
+- **Peran (ID / EN)**: Dokumentasi API, Gerbang REST & Komunitas Developer | API Documentation, REST Gateway & Developer Community
+- **Pola Domain / Domain Patterns**: `dev.vz.gay`, `platform.vz.gay`, `community.dev.vz.gay`
+- **Catatan Rute (ID)**: dev.vz.gay menjelaskan API platform.vz.gay (OpenAPI/JSON, Auth0, Webhook) & terhubung ke komunitas developer community.dev.vz.gay
+- **Routing Notes (EN)**: dev.vz.gay documents platform.vz.gay APIs (OpenAPI/JSON, Auth0, Webhooks) & connects to developer community at community.dev.vz.gay
+
+### F.24. science.vz.gay / knowledge.vz.gay (Segera Hadir)
+- **Peran (ID / EN)**: Pusat Pengetahuan: Jurnal, Kelas Menulis, Buku, Komik & Manga (VZ Edu) | Knowledge Hub: Journals, Writing Classes, Books, Comics & Manga (VZ Edu)
+- **Pola Domain / Domain Patterns**: `science.vz.gay`, `knowledge.vz.gay (Alias / Parked)`
+- **Catatan Rute (ID)**: 301 knowledge.vz.gay ke science.vz.gay · Bagian dari payung VZ Edu yang terhubung ke journal.vz.gay, books.vz.gay & library.vz.gay
+- **Routing Notes (EN)**: 301 knowledge.vz.gay to science.vz.gay · Part of VZ Edu umbrella connected with journal.vz.gay, books.vz.gay & library.vz.gay
+
+### F.25. news.vz.gay / berita.vz.gay (Segera Hadir)
+- **Peran (ID / EN)**: Portal Berita, Redaksi, Majalah, Buletin, Flyer & Politik | Newsroom, Magazines, Bulletins, Flyers & National–Global Politics
+- **Pola Domain / Domain Patterns**: `news.vz.gay`, `berita.vz.gay (Alias / Parked)`
+- **Catatan Rute (ID)**: 301 berita.vz.gay ke news.vz.gay · Liputan nasional–global, redaksi, majalah, buletin & flyer editorial
+- **Routing Notes (EN)**: 301 berita.vz.gay to news.vz.gay · National–global politics, newsroom, digital magazines, bulletins & editorial flyers
+
+### F.26. foods.vz.gay / tour.vz.gay / kids.vz.gay (Segera Hadir)
+- **Peran (ID / EN)**: Kuliner Lokal–Interlokal, Kepariwisatan & Ruang Aman Anak | Local–Inter-Local Culinary, Tourism & Kid-Safe Space
+- **Pola Domain / Domain Patterns**: `foods.vz.gay`, `tour.vz.gay`, `kids.vz.gay`
+- **Catatan Rute (ID)**: Segera Hadir — Eksplorasi kuliner (foods), pariwisata nasional–internasional (tour) & ruang digital ramah anak (kids · terhubung VZ Edu)
+- **Routing Notes (EN)**: Coming Soon — Culinary discovery (foods), national–international tourism (tour) & family-safe children hub (kids · linked to VZ Edu)
+
+### F.27. cdn.vz.gay
+- **Peran (ID / EN)**: Sistem CDN & Node Pengguna | System CDN & User Nodes
+- **Pola Domain / Domain Patterns**: `cdn.vz.gay`, `$RANDOM-GENERATED_$ZONE-OR-NODES_$USER-cdn.vz.gay`
+- **Catatan Rute (ID)**: Distribusi aset dinamis per zona/node & user
+- **Routing Notes (EN)**: Dynamic asset routing per zone/node & user
+
+### F.28. profile.vz.gay
+- **Peran (ID / EN)**: Profil Publik Pengguna | Public User Profile
+- **Pola Domain / Domain Patterns**: `profile.vz.gay/$USERNAME`
+- **Catatan Rute (ID)**: Halaman publik kustom per akun SSO
+- **Routing Notes (EN)**: Customizable public page per SSO account

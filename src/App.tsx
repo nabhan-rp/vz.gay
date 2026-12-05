@@ -75,10 +75,17 @@ export default function App() {
     setSelectedService(svc);
   };
 
-  // Sync document title and canonical link per route
+  // Sync document title, meta description, OpenGraph/Twitter tags, and canonical link per route
   useEffect(() => {
     const t = UI_COPY[lang];
-    let pageTitle = 'vz.gay — Portal Navigasi & Ekosistem SaaS Terpadu';
+    let pageTitle =
+      lang === 'id'
+        ? 'vz.gay — Portal Navigasi & Ekosistem SaaS Terpadu'
+        : 'vz.gay — Unified Ecosystem Navigation & SaaS Portal';
+    let pageDesc =
+      lang === 'id'
+        ? 'Portal navigasi utama untuk 59+ layanan ekosistem vz.gay: VZ Search, VZ Desk (17 aplikasi), Files, Mail, RTC (Talk, Room, Cast), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, AI, Support, Menfess, Ads, Green, VZ Edu, serta puluhan layanan sedang dibangun & segera hadir dengan akun Auth0 SSO terpadu.'
+        : 'Unified navigation portal for 59+ vz.gay ecosystem services: VZ Search, VZ Desk (17 live apps), Files, Mail, RTC (Talk, Room, Cast), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, AI, Support, Menfess, Ads, Green, VZ Edu, plus in-development and upcoming platforms backed by Auth0 SSO.';
 
     if (route.view === 'services') {
       const catLabel = t.directory.tabs[route.filter];
@@ -86,14 +93,19 @@ export default function App() {
         route.filter === 'all'
           ? `${t.directory.sectionTitle} — vz.gay`
           : `${catLabel} · ${t.directory.sectionTitle} — vz.gay`;
+      pageDesc = t.directory.sectionSubtitle;
     } else if (route.view === 'desk') {
       pageTitle = `${t.vzDesk.sectionTitle} — vz.gay`;
+      pageDesc = t.vzDesk.sectionSubtitle;
     } else if (route.view === 'edu') {
       pageTitle = `${t.vzEdu.sectionTitle} — vz.gay`;
+      pageDesc = t.vzEdu.sectionSubtitle;
     } else if (route.view === 'live_domains') {
       pageTitle = `${t.liveAndDomains.sectionTitle} — vz.gay`;
+      pageDesc = t.liveAndDomains.sectionSubtitle;
     } else if (route.view === 'about') {
       pageTitle = `${t.edgeAndSso.sectionTitle} — vz.gay`;
+      pageDesc = t.edgeAndSso.sectionSubtitle;
     } else if (route.view === 'legal') {
       const legalLabel =
         route.legalTab === 'terms'
@@ -102,14 +114,35 @@ export default function App() {
             ? t.footer.privacyLink
             : t.footer.abuseLink;
       pageTitle = `${legalLabel} — vz.gay`;
+      pageDesc =
+        lang === 'id'
+          ? `${legalLabel} resmi untuk ekosistem layanan vz.gay di bawah naungan PT Galeri Langkah Bahagia Yuwana (galbay).`
+          : `Official ${legalLabel} for the vz.gay ecosystem operated under PT Galeri Langkah Bahagia Yuwana (galbay).`;
     }
 
     document.title = pageTitle;
+    document.documentElement.lang = lang;
 
+    const canonicalUrl = `https://vz.gay${route.pathname === '/' ? '/' : route.pathname}`;
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonical) {
-      canonical.href = `https://vz.gay${route.pathname === '/' ? '/' : route.pathname}`;
+      canonical.href = canonicalUrl;
     }
+
+    const setMetaContent = (selector: string, content: string) => {
+      const el = document.querySelector<HTMLMetaElement>(selector);
+      if (el) {
+        el.setAttribute('content', content);
+      }
+    };
+
+    setMetaContent('meta[name="description"]', pageDesc);
+    setMetaContent('meta[property="og:title"]', pageTitle);
+    setMetaContent('meta[property="og:description"]', pageDesc);
+    setMetaContent('meta[property="og:url"]', canonicalUrl);
+    setMetaContent('meta[name="twitter:title"]', pageTitle);
+    setMetaContent('meta[name="twitter:description"]', pageDesc);
+    setMetaContent('meta[name="twitter:url"]', canonicalUrl);
   }, [route.view, route.filter, route.legalTab, route.pathname, lang]);
 
   const handleFilterChange = (nextFilter: DirectoryFilter) => {
