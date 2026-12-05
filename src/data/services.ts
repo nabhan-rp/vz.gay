@@ -70,7 +70,11 @@ export type ServiceIconName =
   | 'leaf'
   | 'phone-call'
   | 'arrow-left-right'
-  | 'terminal';
+  | 'terminal'
+  | 'utensils'
+  | 'map'
+  | 'atom'
+  | 'baby';
 
 export interface LiveChildApp {
   name: string;
@@ -939,8 +943,8 @@ export const VZ_SERVICES: VzService[] = [
       },
     ],
     architectureNotes: {
-      id: 'STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara penuh di edu.vz.gay dan lms.vz.gay). VZ Edu dirancang sebagai payung utama ekosistem edukasi vz.gay yang mengintegrasikan WiyataxLMS (lms.vz.gay untuk SaaS terkelola, dengan pratinjau aktif di wiyataxlms.code.vz.gay / wiyataxlms.orgz.top), konsol sekolah/kampus (*.edu.vz.gay), kurikulum terbuka, sertifikat terverifikasi, serta koneksi ke Mari Menulis, VZ Green, VZ Books, VZ Library, VZ Journal, dan VZ Desk.',
-      en: 'STATUS: COMING SOON (not yet publicly launched on edu.vz.gay or lms.vz.gay). VZ Edu is planned as the unified vz.gay education hub uniting WiyataxLMS (lms.vz.gay managed SaaS, with its live preview already running at wiyataxlms.code.vz.gay / wiyataxlms.orgz.top), institutional workspaces (*.edu.vz.gay), open courses, verifiable credentials, and connected education platforms including Mari Menulis, VZ Green, VZ Books, VZ Library, VZ Journal, and VZ Desk.',
+      id: 'STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara penuh di edu.vz.gay dan lms.vz.gay). VZ Edu dirancang sebagai payung utama ekosistem edukasi vz.gay yang mengintegrasikan WiyataxLMS (lms.vz.gay untuk SaaS terkelola, dengan pratinjau aktif di wiyataxlms.code.vz.gay / wiyataxlms.orgz.top), konsol sekolah/kampus (*.edu.vz.gay), kurikulum terbuka, sertifikat terverifikasi, serta koneksi ke VZ Science & Knowledge (science.vz.gay), VZ Kids (kids.vz.gay), Mari Menulis, VZ Green, VZ Books, VZ Library, VZ Journal, dan VZ Desk.',
+      en: 'STATUS: COMING SOON (not yet publicly launched on edu.vz.gay or lms.vz.gay). VZ Edu is planned as the unified vz.gay education hub uniting WiyataxLMS (lms.vz.gay managed SaaS, with its live preview already running at wiyataxlms.code.vz.gay / wiyataxlms.orgz.top), institutional workspaces (*.edu.vz.gay), open courses, verifiable credentials, and connected education platforms including VZ Science & Knowledge (science.vz.gay), VZ Kids (kids.vz.gay), Mari Menulis, VZ Green, VZ Books, VZ Library, VZ Journal, and VZ Desk.',
     },
     highlights: [
       {
@@ -967,8 +971,8 @@ export const VZ_SERVICES: VzService[] = [
       {
         label: { id: 'Koneksi Ekosistem & SSO', en: 'Ecosystem & SSO Integration' },
         value: {
-          id: 'Autentikasi tunggal accounts.vz.gay · Terhubung dengan VZ Desk, Mari Menulis, VZ Green, VZ Books, VZ Library & VZ Journal',
-          en: 'Unified accounts.vz.gay SSO · Connected with VZ Desk, Mari Menulis, VZ Green, VZ Books, VZ Library & VZ Journal',
+          id: 'Autentikasi tunggal accounts.vz.gay · Terhubung dengan VZ Science & Knowledge, VZ Kids, VZ Desk, Mari Menulis, VZ Green, VZ Books, VZ Library & VZ Journal',
+          en: 'Unified accounts.vz.gay SSO · Connected with VZ Science & Knowledge, VZ Kids, VZ Desk, Mari Menulis, VZ Green, VZ Books, VZ Library & VZ Journal',
         },
       },
     ],
@@ -2162,6 +2166,229 @@ export const VZ_SERVICES: VzService[] = [
     },
   },
   {
+    id: 'science-knowledge',
+    primaryDomain: 'science.vz.gay',
+    altDomains: ['knowledge.vz.gay'],
+    category: 'education',
+    secondaryCategories: ['media_content'],
+    status: 'coming_soon',
+    iconName: 'atom',
+    name: {
+      id: 'VZ Science & Knowledge',
+      en: 'VZ Science & Knowledge',
+    },
+    shortType: {
+      id: 'Pusat Pengetahuan, Jurnal, Kelas Kepenulisan, Buku, Komik & Manga (Bagian VZ Edu)',
+      en: 'Knowledge Hub: Journals, Writing Classes, Books, Comics & Manga (Part of VZ Edu)',
+    },
+    description: {
+      id: '[SEGERA HADIR — BELUM TERSEDIA] Pusat pengetahuan dan literasi lintas format di science.vz.gay (alias/parked domain knowledge.vz.gay) yang menghimpun portal jurnal ilmiah, kelas kepenulisan, buku digital, komik, manga, hingga ensiklopedia terbuka sebagai bagian terintegrasi dari payung VZ Edu.',
+      en: '[COMING SOON — NOT YET AVAILABLE] Multi-format knowledge and literacy hub at science.vz.gay (alias/parked domain knowledge.vz.gay) uniting academic journals, writing classes, digital books, comics, manga, and open knowledge catalogs as an integrated pillar of the VZ Edu umbrella.',
+    },
+    clientDomainPatterns: ['science.vz.gay', 'knowledge.vz.gay'],
+    redirectRules: [{ from: 'knowledge.vz.gay', to: 'science.vz.gay', code: 301 }],
+    architectureNotes: {
+      id: 'STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Berfungsi sebagai pusat kurasi sains dan pengetahuan di bawah payung VZ Edu (edu.vz.gay) dengan domain parkir/alias knowledge.vz.gay (301 ke science.vz.gay), terhubung erat dengan VZ Journal (journal.vz.gay), VZ Books (books.vz.gay), VZ Library (library.vz.gay), dan Mari Menulis.',
+      en: 'STATUS: COMING SOON (not yet publicly launched). Serves as the science and multi-format knowledge hub inside the VZ Edu umbrella (edu.vz.gay) with parked alias knowledge.vz.gay (301 to science.vz.gay), closely connected to VZ Journal (journal.vz.gay), VZ Books (books.vz.gay), VZ Library (library.vz.gay), and Mari Menulis.',
+    },
+    highlights: [
+      {
+        label: { id: 'Status & Domain Alias', en: 'Status & Alias Domain' },
+        value: {
+          id: 'Segera Hadir (Coming Soon) · Domain utama science.vz.gay dengan alias/parked domain knowledge.vz.gay (301)',
+          en: 'Coming Soon · Primary domain science.vz.gay with parked alias knowledge.vz.gay (301)',
+        },
+      },
+      {
+        label: { id: 'Cakupan Pusat Pengetahuan', en: 'Knowledge Hub Scope' },
+        value: {
+          id: 'Portal Jurnal Ilmiah · Kelas Kepenulisan · Buku Digital · Komik & Manga · Bacaan & Referensi Terbuka',
+          en: 'Peer-Reviewed Journal Portal · Writing Classes · Digital Books · Comics & Manga · Open Reference Collections',
+        },
+      },
+      {
+        label: { id: 'Integrasi VZ Edu & Literasi', en: 'VZ Edu & Literacy Integration' },
+        value: {
+          id: 'Bagian dari payung VZ Edu (/edu) · Terhubung dengan journal.vz.gay, books.vz.gay, library.vz.gay & marimenulis.web.id',
+          en: 'Part of the VZ Edu umbrella (/edu) · Connected with journal.vz.gay, books.vz.gay, library.vz.gay & marimenulis.web.id',
+        },
+      },
+    ],
+  },
+  {
+    id: 'kids',
+    primaryDomain: 'kids.vz.gay',
+    category: 'education',
+    secondaryCategories: ['media_content'],
+    status: 'coming_soon',
+    iconName: 'baby',
+    name: {
+      id: 'VZ Kids',
+      en: 'VZ Kids',
+    },
+    shortType: {
+      id: 'Ruang Digital Aman & Edukatif untuk Anak-Anak (Segera Hadir)',
+      en: 'Safe & Educational Digital Space for Kids (Coming Soon)',
+    },
+    description: {
+      id: '[SEGERA HADIR — BELUM TERSEDIA] Ruang digital aman, ramah keluarga, dan bebas gangguan khusus anak-anak di kids.vz.gay yang menghadirkan bacaan cerita, permainan edukatif, eksplorasi kreativitas, serta kurasi konten ramah usia dengan standar moderasi dan privasi ketat.',
+      en: '[COMING SOON — NOT YET AVAILABLE] Safe, family-friendly digital space built specifically for children at kids.vz.gay, offering curated storybooks, educational mini-activities, creative play, and age-appropriate discovery protected by strict moderation and child privacy safeguards.',
+    },
+    clientDomainPatterns: ['kids.vz.gay'],
+    architectureNotes: {
+      id: 'STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Dirancang dengan prinsip safety-by-default: tanpa pelacakan iklan invasif, kurasi konten ramah usia, pengawasan orang tua, serta koneksi konten belajar ke payung VZ Edu.',
+      en: 'STATUS: COMING SOON (not yet publicly launched). Planned around safety-by-default principles: zero invasive ad tracking, age-curated editorial review, parental guidance controls, and educational content links into the VZ Edu umbrella.',
+    },
+    highlights: [
+      {
+        label: { id: 'Status Ketersediaan', en: 'Availability Status' },
+        value: {
+          id: 'Segera Hadir (Coming Soon) — Ruang aman ramah keluarga di kids.vz.gay',
+          en: 'Coming Soon — Family-safe children workspace at kids.vz.gay',
+        },
+      },
+      {
+        label: { id: 'Pengalaman Ramah Anak', en: 'Kid-Safe Experience' },
+        value: {
+          id: 'Cerita & literasi anak · Aktivitas kreatif & sains dasar · Gim edukatif terkurasi · Tanpa konten dewasa/iklan invasif',
+          en: 'Children stories & literacy · Creative & early-science activities · Curated educational play · Zero adult content or invasive ads',
+        },
+      },
+      {
+        label: { id: 'Keamanan & Privasi Keluarga', en: 'Safety & Family Privacy' },
+        value: {
+          id: 'Moderasi ketat & isolasi penuh dari kanal dewasa · Terhubung dengan payung pembelajaran VZ Edu',
+          en: 'Strict moderation & full isolation from mature spaces · Connected with the VZ Edu learning umbrella',
+        },
+      },
+    ],
+  },
+  {
+    id: 'foods',
+    primaryDomain: 'foods.vz.gay',
+    category: 'media_content',
+    secondaryCategories: ['web_business'],
+    status: 'coming_soon',
+    iconName: 'utensils',
+    name: {
+      id: 'VZ Foods',
+      en: 'VZ Foods',
+    },
+    shortType: {
+      id: 'Eksplorasi Kuliner Lokal & Interlokal (Segera Hadir)',
+      en: 'Local & Inter-Local Culinary Discovery (Coming Soon)',
+    },
+    description: {
+      id: '[SEGERA HADIR — BELUM TERSEDIA] Portal eksplorasi kuliner lokal dan interlokal di foods.vz.gay untuk menemukan hidangan khas daerah, jajanan tradisional, rekomendasi santapan lintas wilayah hingga internasional, resep, serta cerita gastronomi nusantara dan dunia.',
+      en: '[COMING SOON — NOT YET AVAILABLE] Local and inter-local culinary exploration portal at foods.vz.gay showcasing regional specialties, traditional street food, cross-region and international dining guides, recipes, and gastronomy stories.',
+    },
+    clientDomainPatterns: ['foods.vz.gay'],
+    architectureNotes: {
+      id: 'STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Dirancang sebagai direktori rasa dan panduan kuliner lokal hingga lintas wilayah/internasional yang dapat bersinergi dengan VZ Tour (tour.vz.gay) dan peta UMKM lokal.',
+      en: 'STATUS: COMING SOON (not yet publicly launched). Planned as a culinary directory and food discovery guide spanning local specialties to inter-local and international dishes, complementing VZ Tour (tour.vz.gay) and local hospitality directories.',
+    },
+    highlights: [
+      {
+        label: { id: 'Status Ketersediaan', en: 'Availability Status' },
+        value: {
+          id: 'Segera Hadir (Coming Soon) — Eksplorasi kuliner lokal & interlokal di foods.vz.gay',
+          en: 'Coming Soon — Local & inter-local culinary guide at foods.vz.gay',
+        },
+      },
+      {
+        label: { id: 'Fokus Konten Kuliner', en: 'Culinary Discovery Focus' },
+        value: {
+          id: 'Kuliner khas daerah & lokal · Jelajah rasa interlokal & internasional · Direktori hidangan, resep & cerita gastronomi',
+          en: 'Regional & local specialties · Inter-local & international food trails · Dish directories, recipes & gastronomy stories',
+        },
+      },
+    ],
+  },
+  {
+    id: 'tour',
+    primaryDomain: 'tour.vz.gay',
+    category: 'media_content',
+    secondaryCategories: ['web_business'],
+    status: 'coming_soon',
+    iconName: 'map',
+    name: {
+      id: 'VZ Tour',
+      en: 'VZ Tour',
+    },
+    shortType: {
+      id: 'Eksplorasi Tempat Wisata & Kepariwisatan Nasional–Internasional (Segera Hadir)',
+      en: 'National & International Tourism Discovery (Coming Soon)',
+    },
+    description: {
+      id: '[SEGERA HADIR — BELUM TERSEDIA] Portal eksplorasi tempat wisata dan wawasan kepariwisatan nasional hingga internasional di tour.vz.gay, mencakup panduan destinasi alam, budaya, kota, rencana perjalanan (itinerary), serta informasi pariwisata lintas negara.',
+      en: '[COMING SOON — NOT YET AVAILABLE] National and international tourism portal at tour.vz.gay featuring destination guides across nature, heritage, and urban landmarks, travel itineraries, and hospitality insights worldwide.',
+    },
+    clientDomainPatterns: ['tour.vz.gay'],
+    architectureNotes: {
+      id: 'STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Dirancang sebagai pusat referensi destinasi wisata nasional dan mancanegara yang terhubung dengan eksplorasi kuliner VZ Foods (foods.vz.gay) serta edukasi budaya VZ Culture (culture.vz.gay).',
+      en: 'STATUS: COMING SOON (not yet publicly launched). Planned as a domestic and international tourism reference hub connected with VZ Foods (foods.vz.gay) culinary trails and VZ Culture (culture.vz.gay) heritage guides.',
+    },
+    highlights: [
+      {
+        label: { id: 'Status Ketersediaan', en: 'Availability Status' },
+        value: {
+          id: 'Segera Hadir (Coming Soon) — Panduan wisata nasional–internasional di tour.vz.gay',
+          en: 'Coming Soon — National & international tourism guide at tour.vz.gay',
+        },
+      },
+      {
+        label: { id: 'Cakupan Kepariwisatan', en: 'Tourism & Travel Scope' },
+        value: {
+          id: 'Destinasi wisata nasional & internasional · Panduan rute & itinerary · Wisata alam, budaya, sejarah & tips perjalanan',
+          en: 'National & international destinations · Travel itineraries & route tips · Nature, cultural heritage & hospitality insights',
+        },
+      },
+    ],
+  },
+  {
+    id: 'news',
+    primaryDomain: 'news.vz.gay',
+    altDomains: ['berita.vz.gay'],
+    category: 'media_content',
+    secondaryCategories: ['system_community'],
+    status: 'coming_soon',
+    iconName: 'newspaper',
+    name: {
+      id: 'VZ News',
+      en: 'VZ News',
+    },
+    shortType: {
+      id: 'Portal Berita, Redaksi, Majalah, Buletin, Flyer & Politik Nasional–Global (Segera Hadir)',
+      en: 'Newsroom, Magazines, Bulletins, Flyers & National–Global Politics (Coming Soon)',
+    },
+    description: {
+      id: '[SEGERA HADIR — BELUM TERSEDIA] Portal berita dan ruang redaksi terpadu di news.vz.gay (alias/parked domain berita.vz.gay) yang menghimpun liputan aktual, majalah digital, buletin berkala, flyer informasi, analisis politik nasional hingga global, serta terbitan editorial lintas topik.',
+      en: '[COMING SOON — NOT YET AVAILABLE] Unified newsroom and editorial publishing portal at news.vz.gay (alias/parked domain berita.vz.gay) covering breaking news, digital magazines, periodic bulletins, informational flyers, national and global politics, and multi-topic journalism.',
+    },
+    clientDomainPatterns: ['news.vz.gay', 'berita.vz.gay'],
+    redirectRules: [{ from: 'berita.vz.gay', to: 'news.vz.gay', code: 301 }],
+    architectureNotes: {
+      id: 'STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Domain utama news.vz.gay dengan domain parkir/alias berita.vz.gay (pengalihan 301). Dirancang terintegrasi dengan alur tata letak publikasi VZ Press (press.vz.gay) untuk edisi majalah, buletin, dan flyer.',
+      en: 'STATUS: COMING SOON (not yet publicly launched). Primary domain news.vz.gay with parked alias berita.vz.gay (301 redirect). Planned to pair with VZ Press (press.vz.gay) publishing layouts for digital magazines, bulletins, and flyers.',
+    },
+    highlights: [
+      {
+        label: { id: 'Status & Domain Alias', en: 'Status & Alias Domain' },
+        value: {
+          id: 'Segera Hadir (Coming Soon) · Domain utama news.vz.gay dengan alias/parked domain berita.vz.gay (301)',
+          en: 'Coming Soon · Primary domain news.vz.gay with parked alias berita.vz.gay (301)',
+        },
+      },
+      {
+        label: { id: 'Format Redaksi & Terbitan', en: 'Editorial & Publishing Formats' },
+        value: {
+          id: 'Portal berita & meja redaksi · Majalah digital · Buletin berkala · Flyer publikasi · Analisis politik nasional–global',
+          en: 'Newsroom & breaking coverage · Digital magazines · Periodic bulletins · Publication flyers · National & global politics',
+        },
+      },
+    ],
+  },
+  {
     id: 'green',
     primaryDomain: 'green.vz.gay',
     category: 'education',
@@ -2386,37 +2613,45 @@ export const VZ_SERVICES: VzService[] = [
     primaryDomain: 'health.vz.gay',
     category: 'system_community',
     secondaryCategories: ['education'],
-    status: 'development',
+    status: 'live',
     iconName: 'heart-pulse',
     name: {
       id: 'VZ Health',
       en: 'VZ Health',
     },
     shortType: {
-      id: 'Portal Berita RSS Kesehatan & Linimasa Dukungan Pemulihan',
-      en: 'Health RSS Aggregator & Recovery Community Timeline',
+      id: 'Portal RSS Kesehatan Resmi & Komunitas Pemulihan',
+      en: 'Official Health RSS Portal & Recovery Community',
     },
     description: {
-      id: 'Pusat informasi kesehatan yang menghimpun umpan RSS berita dan artikel dari kanal resmi kementerian kesehatan/pemerintah serta portal medis terpercaya, dipadukan dengan linimasa komunitas dukungan pemulihan publik berformat timeline seperti di republikjomokerto.game.vz.gay.',
-      en: 'Public health hub aggregating RSS news and medical articles from official government health ministries and trusted medical portals, paired with an open recovery & wellness community timeline modeled after republikjomokerto.game.vz.gay.',
+      id: 'Portal informasi kesehatan aktif di health.vz.gay yang mengagregasi berita RSS kesehatan resmi dari Kemenkes RI, WHO, NIH MedlinePlus, dan CDC, dipadukan dengan linimasa komunitas dukungan pemulihan publik serta check-in harian.',
+      en: 'Live public health portal at health.vz.gay aggregating official health RSS feeds from Kemenkes RI, WHO, NIH MedlinePlus, and CDC, paired with an open recovery support community timeline and daily wellness check-ins.',
     },
+    clientDomainPatterns: ['health.vz.gay'],
     architectureNotes: {
-      id: 'Menggabungkan agregasi feed RSS kesehatan terkurasi dengan ruang komunitas pemulihan publik berbasis timeline kronologis (kiriman teks, foto, catatan progres, dan dukungan sesama anggota).',
-      en: 'Combines curated health RSS feed aggregation with a chronological public recovery support timeline (text updates, progress logs, media posts, and peer encouragement).',
+      id: 'Sudah aktif (Live · HTTP 200) di health.vz.gay. Menggabungkan agregasi feed RSS kesehatan resmi (Kemenkes RI, WHO, NIH MedlinePlus, CDC) dengan linimasa komunitas dukungan pemulihan publik serta fitur check-in harian.',
+      en: 'Live in production (HTTP 200) at health.vz.gay. Combines official health RSS feed aggregation (Kemenkes RI, WHO, NIH MedlinePlus, CDC) with a chronological public recovery community timeline and daily check-in logs.',
     },
     highlights: [
       {
-        label: { id: 'Agregasi Feed RSS Kesehatan', en: 'Health RSS Feed Aggregation' },
+        label: { id: 'Status Produksi', en: 'Production Status' },
         value: {
-          id: 'Kanal berita resmi kementerian kesehatan, otoritas medis pemerintah & blog kesehatan terverifikasi',
-          en: 'Official government health ministry bulletins & verified medical portal RSS feeds',
+          id: 'Aktif (Live · HTTPS 200) di health.vz.gay · Konten penuh siap digunakan',
+          en: 'Live (HTTPS 200) at health.vz.gay · Full production content ready to use',
         },
       },
       {
-        label: { id: 'Linimasa Komunitas Pemulihan', en: 'Recovery Community Timeline' },
+        label: { id: 'Agregasi Feed RSS Kesehatan Resmi', en: 'Official Health RSS Aggregation' },
         value: {
-          id: 'Format timeline publik interaktif seperti di republikjomokerto.game.vz.gay untuk dukungan pemulihan apa pun',
-          en: 'Interactive public timeline format modeled after republikjomokerto.game.vz.gay for open recovery support',
+          id: 'Umpan berita resmi terkurasi dari Kemenkes RI, WHO, NIH MedlinePlus & CDC',
+          en: 'Curated official health feeds from Kemenkes RI, WHO, NIH MedlinePlus & CDC',
+        },
+      },
+      {
+        label: { id: 'Komunitas Pemulihan & Check-In Harian', en: 'Recovery Community & Daily Check-Ins' },
+        value: {
+          id: 'Linimasa komunitas dukungan pemulihan publik dilengkapi check-in harian untuk saling menyemangati',
+          en: 'Public recovery support community timeline paired with daily check-ins for peer encouragement',
         },
       },
     ],
@@ -2426,37 +2661,45 @@ export const VZ_SERVICES: VzService[] = [
     primaryDomain: 'fit.vz.gay',
     category: 'productivity',
     secondaryCategories: ['system_community'],
-    status: 'development',
+    status: 'live',
     iconName: 'activity',
     name: {
       id: 'VZ Fit',
       en: 'VZ Fit',
     },
     shortType: {
-      id: 'Pelacak BMI/IMT, Workout Harian & Hub Olahraga Terpadu',
-      en: 'BMI/IMT Tracker, Daily Workouts & Unified Fitness Hub',
+      id: 'Pelacak BMI/IMT, Workout Harian & Hub Olahraga',
+      en: 'BMI/IMT Tracker, Daily Workouts & Sports Hub',
     },
     description: {
-      id: 'Platform kebugaran dan olahraga untuk memantau BMI/IMT serta jadwal workout harian. Menyediakan satu dasbor terpadu di mana pengguna dapat login dan menghubungkan berbagai aplikasi pelacak kesehatan, lari, maupun perangkat olahraga eksternal ke satu tempat, dilengkapi timeline komunitas olahraga seperti di republikjomokerto.game.vz.gay.',
-      en: 'Sports and fitness platform for monitoring BMI/IMT and daily workout routines. Offers a unified dashboard where users sign in once to link external health trackers, running apps, and wearable ecosystems, plus a sports community timeline modeled after republikjomokerto.game.vz.gay.',
+      id: 'Platform kebugaran dan olahraga aktif di fit.vz.gay untuk memantau BMI/IMT standar Kemenkes Asia-Pasifik & WHO, mencatat workout harian dengan kalkulator kalori MET & GPX, mengecek kesiapan udara luar ruang Open-Meteo, serta berbagi progres di linimasa komunitas olahraga.',
+      en: 'Live sports and fitness hub at fit.vz.gay for tracking Kemenkes Asia-Pacific & WHO BMI/IMT metrics, logging daily workouts with MET & GPX calorie calculations, checking Open-Meteo outdoor air readiness, and sharing milestones on the sports community timeline.',
     },
+    clientDomainPatterns: ['fit.vz.gay'],
     architectureNotes: {
-      id: 'Satu akun VZ untuk sinkronisasi konektor OAuth lintas layanan kebugaran dan pelacak lari eksternal ke satu dasbor metrik terpusat, ditambah feed linimasa komunitas olahraga.',
-      en: 'Single VZ sign-in with OAuth connectors linking external health, fitness, and running platforms into one unified dashboard alongside a public sports community timeline.',
+      id: 'Sudah aktif (Live · HTTP 200) di fit.vz.gay. Menyediakan kalkulator & riwayat BMI/IMT (standar Kemenkes Asia-Pasifik & WHO), catatan workout harian (MET & GPX), indikator kesiapan udara luar ruang Open-Meteo, konektor aktivitas, dan linimasa komunitas olahraga.',
+      en: 'Live in production (HTTP 200) at fit.vz.gay. Delivers Kemenkes Asia-Pacific & WHO BMI/IMT tracking, daily workout logging with MET & GPX calorie calculators, Open-Meteo outdoor air quality readiness, activity connectors, and a sports community timeline.',
     },
     highlights: [
       {
-        label: { id: 'Pelacakan Tubuh & Latihan', en: 'Body & Workout Tracking' },
+        label: { id: 'Status Produksi', en: 'Production Status' },
         value: {
-          id: 'Kalkulator & riwayat BMI/IMT · Target workout harian · Catatan lari, kalori & durasi latihan',
-          en: 'BMI/IMT calculator & trends · Daily workout logs · Distance, pace & session duration tracking',
+          id: 'Aktif (Live · HTTPS 200) di fit.vz.gay · Konten penuh siap digunakan',
+          en: 'Live (HTTPS 200) at fit.vz.gay · Full production content ready to use',
         },
       },
       {
-        label: { id: 'Konektor Lintas Layanan & Timeline', en: 'Cross-App Connectors & Timeline' },
+        label: { id: 'Pelacak BMI/IMT & Workout MET/GPX', en: 'BMI/IMT & MET/GPX Workout Logs' },
         value: {
-          id: '1 aplikasi terpadu untuk menghubungkan pelacak kesehatan/olahraga eksternal + timeline komunitas ala republikjomokerto.game.vz.gay',
-          en: '1 unified hub connecting external health & activity trackers + community timeline modeled after republikjomokerto.game.vz.gay',
+          id: 'Standar Kemenkes Asia-Pasifik & WHO · Catatan latihan harian, kalkulator kalori MET & dukungan jalur GPX',
+          en: 'Kemenkes Asia-Pacific & WHO standards · Daily workout logs, MET calorie calculator & GPX route support',
+        },
+      },
+      {
+        label: { id: 'Kesiapan Udara Open-Meteo & Komunitas', en: 'Open-Meteo Air Readiness & Community' },
+        value: {
+          id: 'Pemantauan kualitas udara luar ruang Open-Meteo + linimasa komunitas olahraga interaktif',
+          en: 'Open-Meteo outdoor air readiness checks + interactive sports community timeline',
         },
       },
     ],
@@ -2725,20 +2968,41 @@ export const VZ_SERVICES: VzService[] = [
     id: 'forum',
     primaryDomain: 'forum.vz.gay',
     category: 'system_community',
-    status: 'development',
+    status: 'live',
     iconName: 'messages-square',
     name: {
       id: 'VZ Forum',
       en: 'VZ Forum',
     },
     shortType: {
-      id: 'Forum Terbuka Publik & Developer',
-      en: 'Open Public & Developer Forum',
+      id: 'Forum Resmi Dukungan, Komunitas Publik & Developer',
+      en: 'Official Support, Public & Developer Forum',
     },
     description: {
-      id: 'Forum diskusi terbuka untuk berbagi pengetahuan, tanya-jawab layanan vz.gay, serta kolaborasi komunitas publik dan developer.',
-      en: 'Open community forum for public sharing, platform Q&A, and collaboration among users and developers.',
+      id: 'Forum diskusi resmi aktif (Official VZ Forum Support) di forum.vz.gay berbasis Flarum untuk berbagi pengetahuan, tanya-jawab dukungan layanan vz.gay, serta kolaborasi terbuka komunitas publik dan developer.',
+      en: 'Live official discussion forum (Official VZ Forum Support) at forum.vz.gay powered by Flarum for knowledge sharing, vz.gay platform support Q&A, and open collaboration among community members and developers.',
     },
+    clientDomainPatterns: ['forum.vz.gay'],
+    architectureNotes: {
+      id: 'Sudah aktif (Live · HTTP 200) di forum.vz.gay menggunakan mesin forum modern Flarum dengan dukungan tema terang/gelap otomatis, utas diskusi terstruktur, dan kanal tanya-jawab ekosistem vz.gay.',
+      en: 'Live in production (HTTP 200) at forum.vz.gay powered by Flarum with automatic light/dark theme support, structured discussion threads, and dedicated vz.gay ecosystem support channels.',
+    },
+    highlights: [
+      {
+        label: { id: 'Status Produksi', en: 'Production Status' },
+        value: {
+          id: 'Aktif (Live · HTTPS 200) di forum.vz.gay — Official VZ Forum Support',
+          en: 'Live (HTTPS 200) at forum.vz.gay — Official VZ Forum Support',
+        },
+      },
+      {
+        label: { id: 'Mesin Forum & Ruang Diskusi', en: 'Forum Engine & Discussion Channels' },
+        value: {
+          id: 'Berbasis Flarum ringan & responsif · Utas dukungan layanan, pengumuman, berbagi tips & kolaborasi komunitas',
+          en: 'Lightweight responsive Flarum platform · Service support Q&A, announcements, community guides & developer collaboration',
+        },
+      },
+    ],
   },
   {
     id: '21zone',
@@ -2897,6 +3161,30 @@ export const CLIENT_DOMAIN_MATRIX = [
     routingNoteEn: 'Live (HTTPS 200) across all 4 domains — Workers + Durable Objects + Cloudflare Realtime (SFU & TURN) + R2/D1 & Auth0 SSO',
   },
   {
+    service: 'forum.vz.gay (Live)',
+    roleId: 'Forum Resmi Dukungan, Komunitas & Developer',
+    roleEn: 'Official Support, Community & Developer Forum',
+    patterns: ['forum.vz.gay'],
+    routingNoteId: 'Aktif (HTTPS 200) — Official VZ Forum Support berbasis Flarum untuk diskusi terbuka & tanya-jawab layanan',
+    routingNoteEn: 'Live (HTTPS 200) — Official VZ Forum Support powered by Flarum for open discussions & platform Q&A',
+  },
+  {
+    service: 'fit.vz.gay (Live)',
+    roleId: 'Pelacak BMI/IMT, Workout MET/GPX & Hub Olahraga',
+    roleEn: 'BMI/IMT Tracker, MET/GPX Workouts & Sports Hub',
+    patterns: ['fit.vz.gay'],
+    routingNoteId: 'Aktif (HTTPS 200) — BMI/IMT Kemenkes Asia-Pasifik & WHO, workout harian MET/GPX, kesiapan udara Open-Meteo & komunitas olahraga',
+    routingNoteEn: 'Live (HTTPS 200) — Kemenkes Asia-Pacific & WHO BMI/IMT, MET/GPX daily workouts, Open-Meteo outdoor air readiness & sports timeline',
+  },
+  {
+    service: 'health.vz.gay (Live)',
+    roleId: 'Portal RSS Kesehatan Resmi & Komunitas Pemulihan',
+    roleEn: 'Official Health RSS Portal & Recovery Community',
+    patterns: ['health.vz.gay'],
+    routingNoteId: 'Aktif (HTTPS 200) — Agregasi RSS resmi Kemenkes RI, WHO, NIH MedlinePlus & CDC + linimasa komunitas pemulihan & check-in harian',
+    routingNoteEn: 'Live (HTTPS 200) — Official RSS aggregation from Kemenkes RI, WHO, NIH MedlinePlus & CDC + recovery community timeline & daily check-ins',
+  },
+  {
     service: 'work.vz.gay / biz.vz.gay (Planned)',
     roleId: 'Ruang Kerja Enterprise & CRM',
     roleEn: 'Enterprise Workspace & CRM',
@@ -2965,6 +3253,36 @@ export const CLIENT_DOMAIN_MATRIX = [
       'dev.vz.gay menjelaskan API platform.vz.gay (OpenAPI/JSON, Auth0, Webhook) & terhubung ke komunitas developer community.dev.vz.gay',
     routingNoteEn:
       'dev.vz.gay documents platform.vz.gay APIs (OpenAPI/JSON, Auth0, Webhooks) & connects to developer community at community.dev.vz.gay',
+  },
+  {
+    service: 'science.vz.gay / knowledge.vz.gay (Segera Hadir)',
+    roleId: 'Pusat Pengetahuan: Jurnal, Kelas Menulis, Buku, Komik & Manga (VZ Edu)',
+    roleEn: 'Knowledge Hub: Journals, Writing Classes, Books, Comics & Manga (VZ Edu)',
+    patterns: ['science.vz.gay', 'knowledge.vz.gay (Alias / Parked)'],
+    routingNoteId:
+      '301 knowledge.vz.gay ke science.vz.gay · Bagian dari payung VZ Edu yang terhubung ke journal.vz.gay, books.vz.gay & library.vz.gay',
+    routingNoteEn:
+      '301 knowledge.vz.gay to science.vz.gay · Part of VZ Edu umbrella connected with journal.vz.gay, books.vz.gay & library.vz.gay',
+  },
+  {
+    service: 'news.vz.gay / berita.vz.gay (Segera Hadir)',
+    roleId: 'Portal Berita, Redaksi, Majalah, Buletin, Flyer & Politik',
+    roleEn: 'Newsroom, Magazines, Bulletins, Flyers & National–Global Politics',
+    patterns: ['news.vz.gay', 'berita.vz.gay (Alias / Parked)'],
+    routingNoteId:
+      '301 berita.vz.gay ke news.vz.gay · Liputan nasional–global, redaksi, majalah, buletin & flyer editorial',
+    routingNoteEn:
+      '301 berita.vz.gay to news.vz.gay · National–global politics, newsroom, digital magazines, bulletins & editorial flyers',
+  },
+  {
+    service: 'foods.vz.gay / tour.vz.gay / kids.vz.gay (Segera Hadir)',
+    roleId: 'Kuliner Lokal–Interlokal, Kepariwisatan & Ruang Aman Anak',
+    roleEn: 'Local–Inter-Local Culinary, Tourism & Kid-Safe Space',
+    patterns: ['foods.vz.gay', 'tour.vz.gay', 'kids.vz.gay'],
+    routingNoteId:
+      'Segera Hadir — Eksplorasi kuliner (foods), pariwisata nasional–internasional (tour) & ruang digital ramah anak (kids · terhubung VZ Edu)',
+    routingNoteEn:
+      'Coming Soon — Culinary discovery (foods), national–international tourism (tour) & family-safe children hub (kids · linked to VZ Edu)',
   },
   {
     service: 'cdn.vz.gay',

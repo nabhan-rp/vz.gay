@@ -1,6 +1,8 @@
 import {
   Activity,
   ArrowLeftRight,
+  Atom,
+  Baby,
   BarChart3,
   BookMarked,
   BookOpen,
@@ -35,6 +37,7 @@ import {
   Library,
   Link2,
   Mail,
+  Map,
   Megaphone,
   MessageSquare,
   MessagesSquare,
@@ -58,6 +61,7 @@ import {
   TrendingUp,
   UserCircle2,
   Users,
+  Utensils,
   Video,
   Webhook,
   Wrench,
@@ -195,5 +199,13 @@ export function ServiceIcon({ name, className = 'w-5 h-5' }: ServiceIconProps) {
       return <ArrowLeftRight className={className} />;
     case 'terminal':
       return <Terminal className={className} />;
+    case 'utensils':
+      return <Utensils className={className} />;
+    case 'map':
+      return <Map className={className} />;
+    case 'atom':
+      return <Atom className={className} />;
+    case 'baby':
+      return <Baby className={className} />;
   }
 }

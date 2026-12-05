@@ -421,6 +421,9 @@ export function VzEduSection({
                           </h4>
                           <p className="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
                             {svc.primaryDomain}
+                            {svc.altDomains && svc.altDomains.length > 0
+                              ? ` · ${svc.altDomains.join(' · ')}`
+                              : ''}
                           </p>
                           <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                             {svc.description[lang]}

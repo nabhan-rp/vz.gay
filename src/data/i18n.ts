@@ -127,7 +127,7 @@ export const UI_COPY = {
       },
       connectedTitle: 'Layanan Edukasi Terhubung di Ekosistem vz.gay',
       connectedSubtitle:
-        'Platform literasi, lingkungan, buku, perpustakaan, jurnal ilmiah, dan budaya yang melengkapi payung VZ Edu.',
+        'Platform sains & pengetahuan, literasi, ruang aman anak, lingkungan, kesehatan, buku, perpustakaan, jurnal ilmiah, dan budaya yang melengkapi payung VZ Edu.',
       openPreview: 'Buka Pratinjau Aktif',
       openService: 'Buka Layanan',
       inspectModule: 'Rincian',
@@ -136,7 +136,7 @@ export const UI_COPY = {
     liveAndDomains: {
       sectionTitle: 'Aplikasi Aktif & Peta Domain Klien',
       sectionSubtitle:
-        'Platform inti seperti VZ Desk (+ view.vz.gay & pub.vz.gay), VZ RTC (rtc.vz.gay · Talk, Room & Cast), VZ Games, VZ Play, VZ App Hub, VZ Builder, Go-Blog, Blog Resmi VZ, VZ Business, VZ Codeplace, WonderPlace, VZ AI, VZ Support, VZ Menfess, VZ Ads, dan VZ Green kini sudah aktif bersama peta domain kustom pengguna.',
+        'Platform inti seperti VZ Desk (+ view.vz.gay & pub.vz.gay), VZ RTC (rtc.vz.gay · Talk, Room & Cast), VZ Forum, VZ Fit, VZ Health, VZ Games, VZ Play, VZ App Hub, VZ Builder, Go-Blog, Blog Resmi VZ, VZ Business, VZ Codeplace, WonderPlace, VZ AI, VZ Support, VZ Menfess, VZ Ads, dan VZ Green kini sudah aktif bersama peta domain kustom pengguna.',
       liveSpotlightTitle: 'Sub-Aplikasi & Publikasi Aktif',
       imageAlt: 'Ruang kerja digital ekosistem vz.gay',
       imageCaption: 'Ekosistem multi-aplikasi vz.gay · Seluruh layanan utama aktif',
@@ -357,7 +357,7 @@ export const UI_COPY = {
       },
       connectedTitle: 'Connected Education Platforms Across vz.gay',
       connectedSubtitle:
-        'Literacy, environmental education, digital books, library, peer-reviewed journals, and cultural portals connected to the VZ Edu vertical.',
+        'Science & knowledge, literacy, kid-safe spaces, environmental education, public health, digital books, library, peer-reviewed journals, and cultural portals connected to the VZ Edu vertical.',
       openPreview: 'Open Live Preview',
       openService: 'Open Service',
       inspectModule: 'Inspect',
@@ -366,7 +366,7 @@ export const UI_COPY = {
     liveAndDomains: {
       sectionTitle: 'Live Apps & Client Domain Matrix',
       sectionSubtitle:
-        'Core platforms including VZ Desk (+ view.vz.gay & pub.vz.gay), VZ RTC (rtc.vz.gay · Talk, Room & Cast), VZ Games, VZ Play, VZ App Hub, VZ Builder, Go-Blog, Official VZ Blog, VZ Business, VZ Codeplace, WonderPlace, VZ AI, VZ Support, VZ Menfess, VZ Ads, and VZ Green are now live alongside multi-domain client routing.',
+        'Core platforms including VZ Desk (+ view.vz.gay & pub.vz.gay), VZ RTC (rtc.vz.gay · Talk, Room & Cast), VZ Forum, VZ Fit, VZ Health, VZ Games, VZ Play, VZ App Hub, VZ Builder, Go-Blog, Official VZ Blog, VZ Business, VZ Codeplace, WonderPlace, VZ AI, VZ Support, VZ Menfess, VZ Ads, and VZ Green are now live alongside multi-domain client routing.',
       liveSpotlightTitle: 'Live Sub-Apps & Publishing Endpoints',
       imageAlt: 'Digital workspace for vz.gay ecosystem',
       imageCaption: 'vz.gay Multi-App Ecosystem · Core Suites Live',
