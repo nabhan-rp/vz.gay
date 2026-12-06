@@ -84,8 +84,8 @@ export default function App() {
         : 'vz.gay — Unified Ecosystem Navigation & SaaS Portal';
     let pageDesc =
       lang === 'id'
-        ? 'Portal navigasi utama untuk 59+ layanan ekosistem vz.gay: VZ Search, VZ Desk (17 aplikasi), Files, Mail, RTC (Talk, Room, Cast), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, AI, Support, Menfess, Ads, Green, VZ Edu, serta puluhan layanan sedang dibangun & segera hadir dengan akun Auth0 SSO terpadu.'
-        : 'Unified navigation portal for 59+ vz.gay ecosystem services: VZ Search, VZ Desk (17 live apps), Files, Mail, RTC (Talk, Room, Cast), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, AI, Support, Menfess, Ads, Green, VZ Edu, plus in-development and upcoming platforms backed by Auth0 SSO.';
+        ? 'Portal navigasi utama untuk 60 layanan ekosistem vz.gay: VZ Search, VZ Desk (17 aplikasi), Files, Convert (245 ekstensi), Mail, RTC (Talk, Room, Cast), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, AI, Support, Menfess, Ads, Green, VZ Edu, News, Sports, serta layanan pengembangan & segera hadir dengan Auth0 SSO terpadu.'
+        : 'Unified navigation portal for 60 vz.gay ecosystem services: VZ Search, VZ Desk (17 live apps), Files, Convert (245 extensions), Mail, RTC (Talk, Room, Cast), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, AI, Support, Menfess, Ads, Green, VZ Edu, News, Sports, plus in-development and upcoming platforms backed by Auth0 SSO.';
 
     if (route.view === 'services') {
       const catLabel = t.directory.tabs[route.filter];

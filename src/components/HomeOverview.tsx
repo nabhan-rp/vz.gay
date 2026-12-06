@@ -47,7 +47,7 @@ const HOME_COPY = {
         path: '/services',
         meta: '/services',
         title: 'Direktori Layanan Ekosistem',
-        desc: 'Telusuri 40+ layanan aktif dan terencana lintas 7 kategori termasuk 21zone, VZ Forum, Fit, Health & layanan baru.',
+        desc: 'Telusuri 60 layanan aktif dan terencana lintas 7 kategori termasuk VZ Convert, Forum, Fit, Health & layanan baru.',
       },
       {
         path: '/desk',
@@ -101,7 +101,7 @@ const HOME_COPY = {
         path: '/services',
         meta: '/services',
         title: 'Ecosystem Service Directory',
-        desc: 'Browse 40+ live and planned services organized across 7 focused categories.',
+        desc: 'Browse 60 live and planned services organized across 7 focused categories.',
       },
       {
         path: '/desk',

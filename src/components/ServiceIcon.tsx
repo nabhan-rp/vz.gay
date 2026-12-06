@@ -59,6 +59,7 @@ import {
   Table2,
   Terminal,
   TrendingUp,
+  Trophy,
   UserCircle2,
   Users,
   Utensils,
@@ -207,5 +208,7 @@ export function ServiceIcon({ name, className = 'w-5 h-5' }: ServiceIconProps) {
       return <Atom className={className} />;
     case 'baby':
       return <Baby className={className} />;
+    case 'trophy':
+      return <Trophy className={className} />;
   }
 }

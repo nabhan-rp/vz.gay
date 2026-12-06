@@ -21,6 +21,7 @@ const LIVE_SHORTCUTS = [
   { label: 'view.vz.gay', href: 'https://view.vz.gay' },
   { label: 'pub.vz.gay', href: 'https://pub.vz.gay' },
   { label: 'files.vz.gay', href: 'https://files.vz.gay' },
+  { label: 'convert.vz.gay', href: 'https://convert.vz.gay' },
   { label: 'mail.vz.gay', href: 'https://mail.vz.gay' },
   { label: 'rtc.vz.gay', href: 'https://rtc.vz.gay' },
   { label: 'talk.vz.gay', href: 'https://talk.vz.gay' },

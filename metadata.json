@@ -1,6 +1,6 @@
 {
   "name": "vz.gay",
-  "description": "Portal navigasi utama untuk 59+ layanan ekosistem vz.gay: VZ Search, VZ Desk (17 aplikasi), Files, Mail, RTC (Talk, Room, Cast), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, AI, Support, Menfess, Ads, Green, VZ Edu, serta puluhan layanan sedang dibangun & segera hadir dengan akun Auth0 SSO terpadu.",
+  "description": "Portal navigasi utama untuk 60 layanan ekosistem vz.gay: VZ Search, VZ Desk (17 aplikasi), Files, Convert (245 ekstensi), Mail, RTC (Talk, Room, Cast), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, AI, Support, Menfess, Ads, Green, VZ Edu, News, Sports, serta layanan pengembangan & segera hadir dengan Auth0 SSO terpadu.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

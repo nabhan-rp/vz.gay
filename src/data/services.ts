@@ -74,7 +74,8 @@ export type ServiceIconName =
   | 'utensils'
   | 'map'
   | 'atom'
-  | 'baby';
+  | 'baby'
+  | 'trophy';
 
 export interface LiveChildApp {
   name: string;
@@ -778,52 +779,56 @@ export const VZ_SERVICES: VzService[] = [
     primaryDomain: 'convert.vz.gay',
     category: 'productivity',
     secondaryCategories: ['developer_cloud'],
-    status: 'coming_soon',
+    status: 'live',
     iconName: 'arrow-left-right',
     name: {
       id: 'VZ Convert',
       en: 'VZ Convert',
     },
     shortType: {
-      id: 'Konverter File Multi-Ekstensi (Segera Hadir)',
-      en: 'Multi-Extension File Converter (Coming Soon)',
+      id: 'Konverter File 245 Ekstensi (12 Kategori · OCR · Paket .vz*)',
+      en: '245-Extension File Converter (12 Categories · OCR · .vz* Packages)',
     },
     description: {
-      id: '[SEGERA HADIR — BELUM TERSEDIA] Layanan konversi berkas multi-ekstensi cepat di convert.vz.gay untuk mengubah format dokumen (DOCX, PDF, MD, HTML, TXT), data & tabel (CSV, XLSX, JSON, YAML), gambar (WebP, AVIF, PNG, JPG, SVG), hingga media & arsip tanpa instalasi aplikasi tambahan.',
-      en: '[COMING SOON — NOT YET AVAILABLE] Fast multi-extension file conversion utility at convert.vz.gay for transforming documents (DOCX, PDF, MD, HTML, TXT), spreadsheets & structured data (CSV, XLSX, JSON, YAML), images (WebP, AVIF, PNG, JPG, SVG), and media or archive formats directly in the browser.',
+      id: 'Layanan konversi berkas multi-ekstensi aktif di convert.vz.gay yang mendukung 245 ekstensi lintas 12 kategori (Dokumen, Gambar & RAW, Video, Audio, Spreadsheet, Slide PPTX, E-book, Arsip, Vektor, CAD, Fon & paket .vz*) lengkap dengan dukungan OCR, retensi server 3 jam, dan API antrean konversi.',
+      en: 'Live multi-extension file conversion platform at convert.vz.gay supporting 245 file extensions across 12 categories (Documents, Images & RAW, Video, Audio, Spreadsheets, PPTX Slides, E-books, Archives, Vectors, CAD, Fonts & native .vz* packages) with OCR extraction, 3-hour server retention, and job API endpoints.',
     },
-    clientDomainPatterns: ['convert.vz.gay'],
+    clientDomainPatterns: [
+      'convert.vz.gay',
+      'convert.vz.gay/api/v1',
+      'convert.vz.gay/api/v1/convert/jobs',
+    ],
     architectureNotes: {
-      id: 'STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Dirancang mengutamakan pemrosesan ringan sisi-klien (WebAssembly/browser) dan konversi sementara tanpa penyimpanan berkas permanen di server, melengkapi alur kerja VZ Files dan ekspor format kantor VZ Desk.',
-      en: 'STATUS: COMING SOON (not yet publicly launched). Planned around lightweight client-side (WebAssembly/browser) and ephemeral edge conversion with zero permanent server file retention, complementing VZ Files transfers and VZ Desk office exports.',
+      id: 'Sudah aktif (Live · HTTP 200) di convert.vz.gay. Menangani konversi 245 ekstensi di 12 kategori termasuk ekstraksi teks OCR dan paket bawaan ekosistem .vz* (.vzdoc, .vzsheet, .vzslide, .vzcraft, .vzdesign, .vzdraw, .vzflow, .vzmath, .vzpress, .vzbuilder, .vzbk) dengan retensi berkas sementara 3 jam di server serta endpoint API convert.vz.gay/api/v1.',
+      en: 'Live in production (HTTP 200) at convert.vz.gay. Handles 245 file extensions across 12 categories including OCR extraction and native .vz* ecosystem packages (.vzdoc, .vzsheet, .vzslide, .vzcraft, .vzdesign, .vzdraw, .vzflow, .vzmath, .vzpress, .vzbuilder, .vzbk) with 3-hour ephemeral server retention and REST endpoints at convert.vz.gay/api/v1.',
     },
     highlights: [
       {
-        label: { id: 'Status Ketersediaan', en: 'Availability Status' },
+        label: { id: 'Status Produksi', en: 'Production Status' },
         value: {
-          id: 'Segera Hadir (Coming Soon) — Cetak biru konverter file multi-ekstensi untuk ekosistem vz.gay',
-          en: 'Coming Soon — Planned multi-extension file conversion utility for the vz.gay ecosystem',
+          id: 'Aktif (Live · HTTPS 200) di convert.vz.gay — Siap digunakan langsung & lewat API v1',
+          en: 'Live (HTTPS 200) at convert.vz.gay — Ready for direct web use & v1 job API',
         },
       },
       {
-        label: { id: 'Dokumen & Data Terstruktur', en: 'Documents & Structured Data' },
+        label: { id: '245 Ekstensi · 12 Kategori Format', en: '245 Extensions · 12 Format Categories' },
         value: {
-          id: 'DOC/DOCX · PDF · Markdown (.md) · HTML · TXT · CSV · XLS/XLSX · JSON · YAML',
-          en: 'DOC/DOCX · PDF · Markdown (.md) · HTML · TXT · CSV · XLS/XLSX · JSON · YAML',
+          id: 'Dokumen · Gambar & RAW · Video · Audio · Spreadsheet · Slide PPTX · E-book · Arsip · Vektor · CAD · Fon · Paket .vz*',
+          en: 'Documents · Images & RAW · Video · Audio · Spreadsheets · PPTX Slides · E-books · Archives · Vectors · CAD · Fonts · .vz* Packages',
         },
       },
       {
-        label: { id: 'Gambar, Media & Arsip', en: 'Images, Media & Archives' },
+        label: { id: 'Dukungan OCR & Paket Ekosistem .vz*', en: 'OCR & Native .vz* Package Support' },
         value: {
-          id: 'WebP · AVIF · PNG · JPG · SVG · Audio/Video ringan & ekstraksi/kompresi arsip (ZIP)',
-          en: 'WebP · AVIF · PNG · JPG · SVG · Lightweight audio/video & archive packaging (ZIP)',
+          id: 'Ekstraksi teks OCR + konversi lintas format ekosistem VZ Desk & Builder (.vzdoc, .vzsheet, .vzslide, .vzcraft, .vzdesign, .vzbuilder, dll.)',
+          en: 'OCR text recognition + bidirectional support for VZ Desk & Builder packages (.vzdoc, .vzsheet, .vzslide, .vzcraft, .vzdesign, .vzbuilder, etc.)',
         },
       },
       {
-        label: { id: 'Privasi & Integrasi Ekosistem', en: 'Privacy & Ecosystem Fit' },
+        label: { id: 'Retensi 3 Jam & API Konversi', en: '3-Hour Retention & Conversion API' },
         value: {
-          id: 'Konversi lokal di browser / sementara tanpa retensi permanen · Selaras dengan VZ Files & VZ Desk',
-          en: 'Browser-first / ephemeral processing with zero permanent storage · Paired with VZ Files & VZ Desk',
+          id: 'Berkas sementara otomatis dibersihkan setelah retensi 3 jam · Endpoint REST convert.vz.gay/api/v1/convert/jobs',
+          en: 'Temporary files expire automatically after 3-hour server retention · REST endpoint convert.vz.gay/api/v1/convert/jobs',
         },
       },
     ],
@@ -2389,6 +2394,56 @@ export const VZ_SERVICES: VzService[] = [
     ],
   },
   {
+    id: 'sports',
+    primaryDomain: 'sports.vz.gay',
+    altDomains: ['sport.vz.gay'],
+    category: 'media_content',
+    secondaryCategories: ['system_community'],
+    status: 'coming_soon',
+    iconName: 'trophy',
+    name: {
+      id: 'VZ Sports',
+      en: 'VZ Sports',
+    },
+    shortType: {
+      id: 'Portal Berita Olahraga Nasional & Dunia Lintas Cabor (Segera Hadir)',
+      en: 'National & Global Multi-Sport News Portal (Coming Soon)',
+    },
+    description: {
+      id: '[SEGERA HADIR — BELUM TERSEDIA] Portal berita olahraga nasional dan internasional di sports.vz.gay (alias/parked domain sport.vz.gay) yang meliput berbagai cabang olahraga (cabor)—sepak bola, bulu tangkis, basket, balap motor/mobil, atletik, tenis, hingga esports—berbeda dan terpisah dari VZ Fit (fit.vz.gay) yang berfokus pada kebugaran serta latihan individu.',
+      en: '[COMING SOON — NOT YET AVAILABLE] National and international sports journalism portal at sports.vz.gay (alias/parked domain sport.vz.gay) covering diverse athletic disciplines—football, badminton, basketball, motorsport, athletics, tennis, and esports—distinct from VZ Fit (fit.vz.gay), which focuses on personal fitness and workout tracking.',
+    },
+    clientDomainPatterns: ['sports.vz.gay', 'sport.vz.gay'],
+    redirectRules: [{ from: 'sport.vz.gay', to: 'sports.vz.gay', code: 301 }],
+    architectureNotes: {
+      id: 'STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Domain utama sports.vz.gay dengan domain parkir/alias sport.vz.gay (pengalihan 301). Dirancang khusus sebagai media liputan pertandingan, klasemen, jadwal turnamen, dan berita berbagai cabang olahraga nasional–dunia (terhubung dengan redaksi news.vz.gay dan terpisah peran dari pelacak kebugaran pribadi fit.vz.gay).',
+      en: 'STATUS: COMING SOON (not yet publicly launched). Primary domain sports.vz.gay with parked alias sport.vz.gay (301 redirect). Dedicated strictly to match coverage, standings, tournament schedules, and multi-sport journalism worldwide (aligned with news.vz.gay and distinct in purpose from personal workout tracker fit.vz.gay).',
+    },
+    highlights: [
+      {
+        label: { id: 'Status & Domain Alias', en: 'Status & Alias Domain' },
+        value: {
+          id: 'Segera Hadir (Coming Soon) · Domain utama sports.vz.gay dengan alias/parked domain sport.vz.gay (301)',
+          en: 'Coming Soon · Primary domain sports.vz.gay with parked alias sport.vz.gay (301)',
+        },
+      },
+      {
+        label: { id: 'Liputan Nasional–Dunia Lintas Cabor', en: 'National–Global Multi-Sport Coverage' },
+        value: {
+          id: 'Sepak bola · Bulu tangkis · Basket · Motorsport · Atletik · Tenis · Esports & ajang multi-cabor internasional',
+          en: 'Football · Badminton · Basketball · Motorsport · Athletics · Tennis · Esports & international multi-sport events',
+        },
+      },
+      {
+        label: { id: 'Pemisahan Peran dari VZ Fit', en: 'Distinct Scope vs. VZ Fit' },
+        value: {
+          id: 'VZ Sports (sports.vz.gay) = berita & liputan cabor · VZ Fit (fit.vz.gay, Live) = pelacak BMI, workout MET/GPX & kebugaran individu',
+          en: 'VZ Sports (sports.vz.gay) = sports news & tournaments · VZ Fit (fit.vz.gay, Live) = personal BMI, MET/GPX workouts & fitness',
+        },
+      },
+    ],
+  },
+  {
     id: 'green',
     primaryDomain: 'green.vz.gay',
     category: 'education',
@@ -3185,6 +3240,16 @@ export const CLIENT_DOMAIN_MATRIX = [
     routingNoteEn: 'Live (HTTPS 200) — Official RSS aggregation from Kemenkes RI, WHO, NIH MedlinePlus & CDC + recovery community timeline & daily check-ins',
   },
   {
+    service: 'convert.vz.gay (Live)',
+    roleId: 'Konverter File 245 Ekstensi (12 Kategori · OCR · Paket .vz*)',
+    roleEn: '245-Extension File Converter (12 Categories · OCR · .vz*)',
+    patterns: ['convert.vz.gay', 'convert.vz.gay/api/v1', 'convert.vz.gay/api/v1/convert/jobs'],
+    routingNoteId:
+      'Aktif (HTTPS 200) — Konversi 245 ekstensi (Dokumen, Gambar/RAW, Video, Audio, Spreadsheet, PPTX, E-book, Arsip, Vektor, CAD, Fon & .vz*) dengan OCR & retensi 3 jam',
+    routingNoteEn:
+      'Live (HTTPS 200) — 245 extensions across 12 categories (Documents, Images/RAW, Video, Audio, Spreadsheets, PPTX, E-books, Archives, Vectors, CAD, Fonts & .vz*) with OCR & 3h retention',
+  },
+  {
     service: 'work.vz.gay / biz.vz.gay (Planned)',
     roleId: 'Ruang Kerja Enterprise & CRM',
     roleEn: 'Enterprise Workspace & CRM',
@@ -3225,16 +3290,6 @@ export const CLIENT_DOMAIN_MATRIX = [
     routingNoteEn: 'Coming Soon (Not Yet Available) — Planned single-level hostnames & console',
   },
   {
-    service: 'convert.vz.gay (Segera Hadir)',
-    roleId: 'Konverter File Multi-Ekstensi',
-    roleEn: 'Multi-Extension File Converter',
-    patterns: ['convert.vz.gay'],
-    routingNoteId:
-      'Segera Hadir — Konversi dokumen (DOCX/PDF/MD), data (CSV/XLSX/JSON/YAML), gambar (WebP/AVIF/SVG) & arsip ringan di browser',
-    routingNoteEn:
-      'Coming Soon — Browser-first conversion for documents (DOCX/PDF/MD), data (CSV/XLSX/JSON/YAML), images (WebP/AVIF/SVG) & archives',
-  },
-  {
     service: 'uptime.vz.gay / status.vz.gay (In Dev)',
     roleId: 'Pemantauan Kesehatan Sistem & Status Layanan',
     roleEn: 'System Health Monitoring & Status Page',
@@ -3273,6 +3328,16 @@ export const CLIENT_DOMAIN_MATRIX = [
       '301 berita.vz.gay ke news.vz.gay · Liputan nasional–global, redaksi, majalah, buletin & flyer editorial',
     routingNoteEn:
       '301 berita.vz.gay to news.vz.gay · National–global politics, newsroom, digital magazines, bulletins & editorial flyers',
+  },
+  {
+    service: 'sports.vz.gay / sport.vz.gay (Segera Hadir)',
+    roleId: 'Berita Olahraga Nasional–Dunia Lintas Cabor',
+    roleEn: 'National & Global Multi-Sport News Portal',
+    patterns: ['sports.vz.gay', 'sport.vz.gay (Alias / Parked)'],
+    routingNoteId:
+      '301 sport.vz.gay ke sports.vz.gay · Berita olahraga nasional–internasional berbagai cabor (berbeda dari VZ Fit untuk kebugaran individu)',
+    routingNoteEn:
+      '301 sport.vz.gay to sports.vz.gay · National & global multi-sport coverage (distinct from VZ Fit personal fitness tracking)',
   },
   {
     service: 'foods.vz.gay / tour.vz.gay / kids.vz.gay (Segera Hadir)',
