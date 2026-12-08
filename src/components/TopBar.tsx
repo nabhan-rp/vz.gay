@@ -79,6 +79,7 @@ export function TopBar({
     { view: 'services', path: '/services', label: navCopy.services },
     { view: 'desk', path: '/desk', label: navCopy.vzDesk },
     { view: 'edu', path: '/edu', label: navCopy.vzEdu },
+    { view: 'unify', path: '/unify', label: navCopy.pricing },
     { view: 'live_domains', path: '/live-domains', label: navCopy.liveApps },
     { view: 'about', path: '/about', label: navCopy.infrastructure },
   ];
@@ -86,6 +87,7 @@ export function TopBar({
   const categoryRoutes: { filter: DirectoryFilter; path: string; label: string }[] = [
     { filter: 'all', path: '/services', label: t.directory.tabs.all },
     { filter: 'live', path: '/services/live', label: t.directory.tabs.live },
+    { filter: 'upcoming', path: '/services/upcoming', label: t.directory.tabs.upcoming },
     {
       filter: 'productivity',
       path: '/services/productivity',
@@ -123,11 +125,13 @@ export function TopBar({
           ? navCopy.vzDesk
           : route.view === 'edu'
             ? navCopy.vzEdu
-            : route.view === 'live_domains'
-              ? navCopy.liveApps
-              : route.view === 'legal'
-                ? navCopy.legal
-                : navCopy.infrastructure;
+            : route.view === 'unify'
+              ? navCopy.pricing
+              : route.view === 'live_domains'
+                ? navCopy.liveApps
+                : route.view === 'legal'
+                  ? navCopy.legal
+                  : navCopy.infrastructure;
 
   return (
     <>

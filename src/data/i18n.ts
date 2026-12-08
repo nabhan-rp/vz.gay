@@ -6,6 +6,7 @@ export const UI_COPY = {
       services: 'Layanan',
       vzDesk: 'VZ Desk',
       vzEdu: 'VZ Edu',
+      pricing: 'Pricing',
       liveApps: 'Aplikasi Aktif',
       infrastructure: 'Akun & Mitra',
       legal: 'Legal & Abuse',
@@ -37,6 +38,7 @@ export const UI_COPY = {
       tabs: {
         all: 'Semua',
         live: 'Sudah Tersedia',
+        upcoming: 'Coming Soon & Under Development',
         productivity: 'Utilitas & Kerja',
         web_business: 'Web & Bisnis',
         developer_cloud: 'Developer & Cloud',
@@ -133,10 +135,54 @@ export const UI_COPY = {
       inspectModule: 'Rincian',
       noMatch: 'Tidak ada modul VZ Edu atau layanan edukasi yang cocok dengan kata kunci pencarian saat ini.',
     },
+    vzUnify: {
+      kicker: 'unify.vz.gay (Coming Soon) · pay.vz.gay (In Dev) · Harga Rencana & Program Affiliate',
+      pageTitle: 'VZ Unify (unify.vz.gay) — Pricing 12 Tier, Program Affiliate & Waiting List',
+      sectionTitle: 'VZ Unify — Langganan All-in-One Seluruh Layanan VZ (Harga Rencana)',
+      sectionSubtitle:
+        'Satu akun (VZ Auth / ISNU) dan satu paket langganan di unify.vz.gay untuk membuka kuota dan fitur pro di 60+ web app ekosistem vz.gay (ala Google One / Meta One). Catatan: karena unify.vz.gay berstatus Coming Soon dan gerbang pembayaran pay.vz.gay masih dalam pengembangan (In Development), seluruh harga di bawah ini adalah Harga Rencana dan belum dapat di-checkout langsung—namun Anda sudah dapat mencoba simulator Affiliate serta mendaftar Waiting List resmi yang otomatis tercatat ke support.vz.gay.',
+      inspectBlueprint: 'Rincian Arsitektur VZ Unify',
+      openMyAccount: 'Kelola Akun SSO (myaccount.vz.gay)',
+      joinWaitlistCta: 'Daftar Waiting List & Affiliate',
+      plannedNoticeTitle: 'Catatan Status: Harga Rencana (pay.vz.gay Sedang Dikembangkan)',
+      plannedNoticeBody:
+        'Pembayaran otomatis QRIS/Virtual Account melalui pay.vz.gay sedang dalam tahap pengembangan. Seluruh tabel harga Personal (6 Tier Sunda), Sekolah & Kampus (VZ Edu), serta Organisasi & Bisnis di bawah ini merupakan struktur Harga Rencana. Silakan gunakan formulir Waiting List di bagian bawah halaman ini untuk mengamankan antrean akses awal & kode Affiliate Anda (tiket otomatis masuk ke support.vz.gay).',
+      summaryStrip: [
+        { label: 'Status unify.vz.gay & pay.vz.gay', value: 'Coming Soon & In Dev · Harga Rencana (Belum Buka Order)' },
+        { label: 'Diskon Siklus Tahunan & QRIS', value: 'Bayar 10 Bulan = Aktif 12 Bulan (Gratis 2 Bulan via QRIS)' },
+        { label: 'Program Affiliate & Waiting List', value: 'Buy 1 Get 1 (1 Minggu) + Kredit 5% / 2,5% / 10% · Tiket support.vz.gay' },
+      ],
+      pillarsHeading: 'Layanan Ekosistem yang Disatukan dalam VZ Unify',
+      pillarsSubtitle:
+        'Satu keanggotaan di unify.vz.gay otomatis tersinkronisasi melalui token Auth0 SSO / ISNU ke seluruh vertikal layanan di bawah ini tanpa tagihan terpisah per subdomain:',
+      pillars: [
+        {
+          title: 'Produktivitas, Konversi 768 MB & Multi-Mirror Shares',
+          domains: 'desk.vz.gay · convert.vz.gay · files.vz.gay · shares.vz.gay · links.vz.gay',
+          desc: 'Kuota bersama untuk 17 aplikasi VZ Desk, batas unggah hingga 768 MB + warm container & REST API di VZ Convert, pemendek tautan imy.li tanpa batas, serta distribusi file multi-mirror + cron checker di VZ Shares.',
+        },
+        {
+          title: 'Studio Kreatif (Browser & Server-Side Render) + Publikasi',
+          domains: 'studio.vz.gay · media.vz.gay · photo.vz.gay · video.vz.gay',
+          desc: 'Penyuntingan foto, desain, dan video di VZ Studio (mulai engine WebAssembly/FFmpeg.wasm hingga Server-Side Rendering & efek AI tanpa membebani HP/laptop), portal aset VZ Media, serta publikasi langsung ke VZ Photo & VZ Video.',
+        },
+        {
+          title: 'Pendidikan WiyataxLMS, Jurnal Ilmiah OJS 3.6 & Perpustakaan 5-DB',
+          domains: 'edu.vz.gay · lms.vz.gay · journal.vz.gay · library · books · comic · manga · science',
+          desc: 'Portal institusi WiyataxLMS (dengan opsi domain netral *.orgz.top / .sch.id / .ac.id), penerbitan jurnal ilmiah OJS 3.6 ber-DOI & AI Research Studio di VZ Journal, serta akses 5 portal VZ Library.',
+        },
+        {
+          title: 'AI, Konferensi VZ RTC, Toko VZ Business & Cloud Developer',
+          domains: 'ai.vz.gay · room.vz.gay · business.vz.gay · code.vz.gay · nurdb.vz.gay',
+          desc: 'Kuota VZ AI & asisten kampanye OmniPost AI, ruang rapat VZ RTC tanpa batas waktu, etalase toko *.jajanan.online + QRIS VZ Pay, serta kuota produksi UNUL Cloud IDE, NurDB, VZ Uptime & diskon VPS jajanserver.com.',
+        },
+      ],
+      noMatch: 'Tidak ada paket harga, aturan affiliate, atau pilar VZ Unify yang cocok dengan kata kunci pencarian saat ini.',
+    },
     liveAndDomains: {
       sectionTitle: 'Aplikasi Aktif & Peta Domain Klien',
       sectionSubtitle:
-        'Platform inti seperti VZ Desk (+ view.vz.gay & pub.vz.gay), VZ Convert, VZ RTC (rtc.vz.gay · Talk, Room & Cast), VZ Forum, VZ Fit, VZ Health, VZ Games, VZ Play, VZ App Hub, VZ Builder, Go-Blog, Blog Resmi VZ, VZ Business, VZ Codeplace, WonderPlace, VZ AI, VZ Support, VZ Menfess, VZ Ads, dan VZ Green kini sudah aktif bersama peta domain kustom pengguna.',
+        'Platform inti seperti VZ Desk (+ view.vz.gay & pub.vz.gay), VZ Convert, VZ Journal (+ jurnal.vz.gay & ojs.journal.vz.gay), VZ Library (+ books, comic, manga & science.vz.gay), VZ RTC (rtc.vz.gay · Talk, Room & Cast), VZ Forum, VZ Fit, VZ Health, VZ Games, VZ Play, VZ App Hub, VZ Builder, Go-Blog, Blog Resmi VZ, VZ Business, VZ Codeplace, WonderPlace, VZ AI, VZ Support, VZ Menfess, VZ Ads, dan VZ Green kini sudah aktif bersama peta domain kustom pengguna.',
       liveSpotlightTitle: 'Sub-Aplikasi & Publikasi Aktif',
       imageAlt: 'Ruang kerja digital ekosistem vz.gay',
       imageCaption: 'Ekosistem multi-aplikasi vz.gay · Seluruh layanan utama aktif',
@@ -236,6 +282,7 @@ export const UI_COPY = {
       services: 'Services',
       vzDesk: 'VZ Desk',
       vzEdu: 'VZ Edu',
+      pricing: 'Pricing',
       liveApps: 'Live Apps',
       infrastructure: 'Account & Partners',
       legal: 'Legal & Abuse',
@@ -267,6 +314,7 @@ export const UI_COPY = {
       tabs: {
         all: 'All',
         live: 'Available Now',
+        upcoming: 'Coming Soon & Under Development',
         productivity: 'Utilities & Mail',
         web_business: 'Web & Business',
         developer_cloud: 'Developer & Cloud',
@@ -363,10 +411,54 @@ export const UI_COPY = {
       inspectModule: 'Inspect',
       noMatch: 'No VZ Edu modules or connected education services match your current search filter.',
     },
+    vzUnify: {
+      kicker: 'unify.vz.gay (Coming Soon) · pay.vz.gay (In Dev) · Planned Pricing & Affiliate Program',
+      pageTitle: 'VZ Unify (unify.vz.gay) — 12-Tier Pricing, Affiliate Program & Waiting List',
+      sectionTitle: 'VZ Unify — All-in-One Subscription for Every VZ Service (Planned Pricing)',
+      sectionSubtitle:
+        'One unified identity (VZ Auth / ISNU) and one membership at unify.vz.gay to unlock pooled quotas and pro capabilities across 60+ vz.gay web applications (Google One / Meta One model). Note: because unify.vz.gay is Coming Soon and pay.vz.gay is still under active development, all prices shown below are Planned Pricing and cannot be ordered directly yet—however, you can test the interactive Affiliate rule simulator and join the official Waiting List backed directly by support.vz.gay.',
+      inspectBlueprint: 'Inspect VZ Unify Architecture',
+      openMyAccount: 'Manage SSO Account (myaccount.vz.gay)',
+      joinWaitlistCta: 'Join Waiting List & Affiliate',
+      plannedNoticeTitle: 'Status Notice: Planned Pricing (pay.vz.gay Under Development)',
+      plannedNoticeBody:
+        'Automated QRIS/Virtual Account billing via pay.vz.gay is currently under development. All Personal (6 Sundanese Tiers), School & Campus (VZ Edu), and Organization & Business pricing tables below represent Planned Pricing. Use the Waiting List form at the bottom of this page to reserve early access & your Affiliate referral code (tickets are logged directly to support.vz.gay).',
+      summaryStrip: [
+        { label: 'unify.vz.gay & pay.vz.gay Status', value: 'Coming Soon & In Dev · Planned Pricing (Pre-Order Waitlist)' },
+        { label: 'Annual Billing Discount & QRIS', value: 'Pay 10 Months = Get 12 Months (2 Months Free via QRIS)' },
+        { label: 'Affiliate Program & Waiting List', value: 'Buy 1 Get 1 (1 Week) + 5% / 2.5% / 10% Credit · support.vz.gay Tickets' },
+      ],
+      pillarsHeading: 'Ecosystem Verticals United Under VZ Unify',
+      pillarsSubtitle:
+        'A single membership at unify.vz.gay automatically syncs via Auth0 SSO / ISNU token claims across every ecosystem vertical below without separate per-app bills:',
+      pillars: [
+        {
+          title: 'Productivity, 768 MB Conversion & Multi-Mirror Shares',
+          domains: 'desk.vz.gay · convert.vz.gay · files.vz.gay · shares.vz.gay · links.vz.gay',
+          desc: 'Shared workspace storage across 17 VZ Desk apps, up to 768 MB upload limits + warm containers & REST API in VZ Convert, unlimited imy.li shortlinks, and multi-mirror distribution + cron health checks in VZ Shares.',
+        },
+        {
+          title: 'Creative Studio (Browser & Server-Side Render) + Publishing',
+          domains: 'studio.vz.gay · media.vz.gay · photo.vz.gay · video.vz.gay',
+          desc: 'Photo, design, and video editing in VZ Studio (scaling from in-browser WebAssembly/FFmpeg.wasm to Server-Side Rendering & AI effects), central VZ Media asset hub, and 1-click publishing to VZ Photo & VZ Video.',
+        },
+        {
+          title: 'WiyataxLMS Education, OJS 3.6 Academic Journals & 5-DB Library',
+          domains: 'edu.vz.gay · lms.vz.gay · journal.vz.gay · library · books · comic · manga · science',
+          desc: 'Institutional WiyataxLMS portals (supporting neutral *.orgz.top / .sch.id / .ac.id domains), Open DOI OJS 3.6 academic publishing & AI Research Studio on VZ Journal, and all 5 VZ Library portals.',
+        },
+        {
+          title: 'AI, VZ RTC Conferencing, VZ Business Storefronts & Cloud Dev',
+          domains: 'ai.vz.gay · room.vz.gay · business.vz.gay · code.vz.gay · nurdb.vz.gay',
+          desc: 'VZ AI & OmniPost AI multi-account campaign quotas, unlimited VZ RTC meeting duration, *.jajanan.online storefronts + QRIS VZ Pay, and production quotas for UNUL Cloud IDE, NurDB, VZ Uptime & jajanserver.com VPS discounts.',
+        },
+      ],
+      noMatch: 'No VZ Unify pricing tiers, affiliate rules, or ecosystem pillars match your current search filter.',
+    },
     liveAndDomains: {
       sectionTitle: 'Live Apps & Client Domain Matrix',
       sectionSubtitle:
-        'Core platforms including VZ Desk (+ view.vz.gay & pub.vz.gay), VZ Convert, VZ RTC (rtc.vz.gay · Talk, Room & Cast), VZ Forum, VZ Fit, VZ Health, VZ Games, VZ Play, VZ App Hub, VZ Builder, Go-Blog, Official VZ Blog, VZ Business, VZ Codeplace, WonderPlace, VZ AI, VZ Support, VZ Menfess, VZ Ads, and VZ Green are now live alongside multi-domain client routing.',
+        'Core platforms including VZ Desk (+ view.vz.gay & pub.vz.gay), VZ Convert, VZ Journal (+ jurnal.vz.gay & ojs.journal.vz.gay), VZ Library (+ books, comic, manga & science.vz.gay), VZ RTC (rtc.vz.gay · Talk, Room & Cast), VZ Forum, VZ Fit, VZ Health, VZ Games, VZ Play, VZ App Hub, VZ Builder, Go-Blog, Official VZ Blog, VZ Business, VZ Codeplace, WonderPlace, VZ AI, VZ Support, VZ Menfess, VZ Ads, and VZ Green are now live alongside multi-domain client routing.',
       liveSpotlightTitle: 'Live Sub-Apps & Publishing Endpoints',
       imageAlt: 'Digital workspace for vz.gay ecosystem',
       imageCaption: 'vz.gay Multi-App Ecosystem · Core Suites Live',

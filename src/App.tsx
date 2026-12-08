@@ -27,6 +27,11 @@ const LazyVzEduSection = lazy(async () => {
   return { default: mod.VzEduSection };
 });
 
+const LazyVzUnifySection = lazy(async () => {
+  const mod = await import('./components/VzUnifySection');
+  return { default: mod.VzUnifySection };
+});
+
 const LazyLiveAndDomainsSection = lazy(async () => {
   const mod = await import('./components/LiveAndDomainsSection');
   return { default: mod.LiveAndDomainsSection };
@@ -84,8 +89,8 @@ export default function App() {
         : 'vz.gay — Unified Ecosystem Navigation & SaaS Portal';
     let pageDesc =
       lang === 'id'
-        ? 'Portal navigasi utama untuk 60 layanan ekosistem vz.gay: VZ Search, VZ Desk (17 aplikasi), Files, Convert (245 ekstensi), Mail, RTC (Talk, Room, Cast), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, AI, Support, Menfess, Ads, Green, VZ Edu, News, Sports, serta layanan pengembangan & segera hadir dengan Auth0 SSO terpadu.'
-        : 'Unified navigation portal for 60 vz.gay ecosystem services: VZ Search, VZ Desk (17 live apps), Files, Convert (245 extensions), Mail, RTC (Talk, Room, Cast), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, AI, Support, Menfess, Ads, Green, VZ Edu, News, Sports, plus in-development and upcoming platforms backed by Auth0 SSO.';
+        ? 'Portal navigasi utama untuk 63 layanan ekosistem vz.gay: VZ Search, VZ Desk (17 aplikasi), Files, Convert (245 ekstensi), Shares, Mail, RTC (Talk, Room, Cast), Library, Books, Comic, Manga, Science, Journal (OJS 3.6 & AI Studio), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, AI, Support, Menfess, Ads, Green, VZ Edu, VZ Unify (Pricing), VZ Studio, News, Sports, serta Auth0 SSO terpadu.'
+        : 'Unified navigation portal for 63 vz.gay ecosystem services: VZ Search, VZ Desk (17 live apps), Files, Convert (245 extensions), Shares, Mail, RTC (Talk, Room, Cast), Library, Books, Comic, Manga, Science, Journal (OJS 3.6 & AI Studio), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, AI, Support, Menfess, Ads, Green, VZ Edu, VZ Unify (Pricing), VZ Studio, News, Sports, backed by Auth0 SSO.';
 
     if (route.view === 'services') {
       const catLabel = t.directory.tabs[route.filter];
@@ -100,6 +105,9 @@ export default function App() {
     } else if (route.view === 'edu') {
       pageTitle = `${t.vzEdu.sectionTitle} — vz.gay`;
       pageDesc = t.vzEdu.sectionSubtitle;
+    } else if (route.view === 'unify') {
+      pageTitle = `${t.vzUnify.pageTitle} — vz.gay`;
+      pageDesc = t.vzUnify.sectionSubtitle;
     } else if (route.view === 'live_domains') {
       pageTitle = `${t.liveAndDomains.sectionTitle} — vz.gay`;
       pageDesc = t.liveAndDomains.sectionSubtitle;
@@ -202,6 +210,14 @@ export default function App() {
 
             {route.view === 'edu' && (
               <LazyVzEduSection
+                lang={lang}
+                searchQuery={searchQuery}
+                onSelectService={handleSelectService}
+              />
+            )}
+
+            {route.view === 'unify' && (
+              <LazyVzUnifySection
                 lang={lang}
                 searchQuery={searchQuery}
                 onSelectService={handleSelectService}

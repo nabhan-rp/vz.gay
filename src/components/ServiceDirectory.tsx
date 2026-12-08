@@ -4,7 +4,7 @@ import { UI_COPY, type Language } from '../data/i18n';
 import type { ServiceCategory, VzService } from '../data/services';
 import { ServiceIcon } from './ServiceIcon';
 
-export type DirectoryFilter = 'all' | 'live' | ServiceCategory;
+export type DirectoryFilter = 'all' | 'live' | 'upcoming' | ServiceCategory;
 
 interface ServiceDirectoryProps {
   lang: Language;
@@ -53,6 +53,7 @@ export function ServiceDirectory({
   const filterTabs: { id: DirectoryFilter; label: string }[] = [
     { id: 'all', label: t.tabs.all },
     { id: 'live', label: t.tabs.live },
+    { id: 'upcoming', label: t.tabs.upcoming },
     { id: 'productivity', label: t.tabs.productivity },
     { id: 'web_business', label: t.tabs.web_business },
     { id: 'developer_cloud', label: t.tabs.developer_cloud },
@@ -73,7 +74,9 @@ export function ServiceDirectory({
         ? true
         : filter === 'live'
           ? svc.status === 'live' || (svc.liveChildren && svc.liveChildren.length > 0)
-          : svc.category === filter || Boolean(svc.secondaryCategories?.includes(filter));
+          : filter === 'upcoming'
+            ? svc.status === 'coming_soon' || svc.status === 'development'
+            : svc.category === filter || Boolean(svc.secondaryCategories?.includes(filter));
 
     if (!matchesCategory) return false;
     if (!normalizedQuery) return true;
@@ -104,8 +107,8 @@ export function ServiceDirectory({
 
   return (
     <section id="services" className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-14">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 sm:pb-8 border-b border-slate-200 dark:border-[#232732]">
-        <div className="max-w-2xl">
+      <div className="flex flex-col gap-5 pb-6 sm:pb-8 border-b border-slate-200 dark:border-[#232732]">
+        <div className="w-full max-w-3xl">
           <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white text-balance">
             {t.sectionTitle}
           </h2>

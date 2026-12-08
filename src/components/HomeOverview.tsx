@@ -1,16 +1,17 @@
-import { useState, type MouseEvent } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
   Briefcase,
   ChevronLeft,
   ChevronRight,
+  Crown,
   Globe,
   GraduationCap,
   Info,
   LayoutGrid,
   ShieldCheck,
 } from 'lucide-react';
+import { useState, type MouseEvent } from 'react';
 import { UI_COPY, type Language } from '../data/i18n';
 import {
   VZ_DESK_APPS,
@@ -47,7 +48,7 @@ const HOME_COPY = {
         path: '/services',
         meta: '/services',
         title: 'Direktori Layanan Ekosistem',
-        desc: 'Telusuri 60 layanan aktif dan terencana lintas 7 kategori termasuk VZ Convert, Forum, Fit, Health & layanan baru.',
+        desc: 'Telusuri 63 layanan aktif dan terencana lintas 7 kategori termasuk VZ Journal, VZ Library (5-DB), Convert, Shares, Unify & Studio.',
       },
       {
         path: '/desk',
@@ -59,7 +60,13 @@ const HOME_COPY = {
         path: '/edu',
         meta: '/edu · Segera Hadir',
         title: 'VZ Edu & WiyataxLMS',
-        desc: 'Payung edukasi edu.vz.gay (Segera Hadir) yang menaungi WiyataxLMS (lms.vz.gay SaaS + demo aktif) & aplikasi edukasi.',
+        desc: 'Payung edukasi edu.vz.gay yang terhubung dengan VZ Library, Books, Comic, Manga, Science, VZ Journal & WiyataxLMS.',
+      },
+      {
+        path: '/unify',
+        meta: '/unify · Pricing',
+        title: 'VZ Unify — Langganan All-in-One',
+        desc: 'Cetak biru langganan terpadu unify.vz.gay (ala Google One / Meta One) untuk seluruh layanan ekosistem VZ.',
       },
       {
         path: '/live-domains',
@@ -101,7 +108,7 @@ const HOME_COPY = {
         path: '/services',
         meta: '/services',
         title: 'Ecosystem Service Directory',
-        desc: 'Browse 60 live and planned services organized across 7 focused categories.',
+        desc: 'Browse 63 live and planned services across 7 categories including VZ Journal, VZ Library (5-DB), Convert, Shares, Unify & Studio.',
       },
       {
         path: '/desk',
@@ -113,13 +120,19 @@ const HOME_COPY = {
         path: '/edu',
         meta: '/edu · Coming Soon',
         title: 'VZ Edu & WiyataxLMS',
-        desc: 'Upcoming edu.vz.gay education hub housing WiyataxLMS (lms.vz.gay SaaS + live demo) and connected learning tools.',
+        desc: 'Upcoming edu.vz.gay education hub connected with live VZ Library, Books, Comic, Manga, Science, VZ Journal & WiyataxLMS.',
+      },
+      {
+        path: '/unify',
+        meta: '/unify · Pricing',
+        title: 'VZ Unify — All-in-One Pricing',
+        desc: 'Planned unify.vz.gay all-in-one subscription blueprint (Google One / Meta One style) across all VZ services.',
       },
       {
         path: '/live-domains',
         meta: '/live-domains',
         title: 'Live Sub-Apps & Domain Matrix',
-        desc: 'Launch active tools under VZ Desk, Play & Codeplace and inspect client domain routing.',
+        desc: 'Launch active tools under VZ Desk, Library, Journal, Play & Codeplace and inspect client domain routing.',
       },
       {
         path: '/about',
@@ -201,6 +214,7 @@ export function HomeOverview({
 
   const categoryRoutes: { filter: DirectoryFilter; label: string; path: string }[] = [
     { filter: 'live', label: dirCopy.tabs.live, path: filterToPath('live') },
+    { filter: 'upcoming', label: dirCopy.tabs.upcoming, path: filterToPath('upcoming') },
     { filter: 'productivity', label: dirCopy.tabs.productivity, path: filterToPath('productivity') },
     { filter: 'web_business', label: dirCopy.tabs.web_business, path: filterToPath('web_business') },
     { filter: 'developer_cloud', label: dirCopy.tabs.developer_cloud, path: filterToPath('developer_cloud') },
@@ -209,7 +223,7 @@ export function HomeOverview({
     { filter: 'system_community', label: dirCopy.tabs.system_community, path: filterToPath('system_community') },
   ];
 
-  const routeIcons = [LayoutGrid, Briefcase, GraduationCap, Globe, ShieldCheck];
+  const routeIcons = [LayoutGrid, Briefcase, GraduationCap, Crown, Globe, ShieldCheck];
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12 sm:space-y-14">
@@ -318,7 +332,7 @@ export function HomeOverview({
         </section>
       )}
 
-      {/* 1. Route Gateway Cards (/services, /desk, /live-domains, /about) */}
+      {/* 1. Route Gateway Cards (/services, /desk, /edu, /unify, /live-domains, /about) */}
       <section>
         <div className="max-w-2xl">
           <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white text-balance">
@@ -332,12 +346,7 @@ export function HomeOverview({
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
           {t.cards.map((card, idx) => {
             const IconComponent = routeIcons[idx] || LayoutGrid;
-            const spanClass =
-              idx < 3
-                ? 'lg:col-span-2'
-                : idx === 4
-                  ? 'sm:col-span-2 lg:col-span-3'
-                  : 'lg:col-span-3';
+            const spanClass = 'lg:col-span-2';
             return (
               <a
                 key={card.path}

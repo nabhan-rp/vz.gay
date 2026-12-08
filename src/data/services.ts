@@ -75,7 +75,10 @@ export type ServiceIconName =
   | 'map'
   | 'atom'
   | 'baby'
-  | 'trophy';
+  | 'trophy'
+  | 'share-2'
+  | 'crown'
+  | 'wand-2';
 
 export interface LiveChildApp {
   name: string;
@@ -834,6 +837,65 @@ export const VZ_SERVICES: VzService[] = [
     ],
   },
   {
+    id: 'shares',
+    primaryDomain: 'shares.vz.gay',
+    altDomains: ['share.vz.gay'],
+    category: 'productivity',
+    secondaryCategories: ['developer_cloud'],
+    status: 'development',
+    iconName: 'share-2',
+    name: {
+      id: 'VZ Shares',
+      en: 'VZ Shares',
+    },
+    shortType: {
+      id: 'Multi-Mirror File Sharing ke Puluhan–Ratusan Endpoint Publik & Cron Link Checker',
+      en: 'Multi-Mirror File Sharing to Dozens–Hundreds of Public Endpoints & Cron Link Checker',
+    },
+    description: {
+      id: 'Layanan berbagi dan distribusi berkas multi-mirror di shares.vz.gay (alias 301 share.vz.gay) yang menyebarkan file ke puluhan hingga ratusan endpoint hosting publik secara paralel agar berkas tetap tersedia di internet, dilengkapi penjadwalan pemeriksaan otomatis (cron link-checker) untuk mendeteksi dan menandai tautan yang mati.',
+      en: 'Multi-mirror file distribution and sharing service at shares.vz.gay (301 alias share.vz.gay) that mirrors uploads across dozens to hundreds of public hosting endpoints to keep files persistently reachable online, paired with automated cron link-health checks that detect and flag dead links.',
+    },
+    clientDomainPatterns: [
+      'shares.vz.gay',
+      'share.vz.gay',
+    ],
+    redirectRules: [{ from: 'share.vz.gay', to: 'shares.vz.gay', code: 301 }],
+    architectureNotes: {
+      id: 'Sedang dalam pengembangan (In Development) dengan domain utama shares.vz.gay dan alias pengalihan 301 share.vz.gay. Berbeda dari VZ Files (files.vz.gay) yang fokus pada transfer sementara satu pintu (VikingFiles + Recycle Bin 14 hari), VZ Shares dirancang sebagai agregator multi-host yang menyebarkan berkas ke puluhan–ratusan mirror publik sekaligus serta menjalankan cron job berkala untuk memverifikasi status HTTP tiap mirror agar unduhan pengguna selalu memiliki cadangan aktif.',
+      en: 'In active development with canonical domain shares.vz.gay and 301 redirect alias share.vz.gay. Unlike VZ Files (files.vz.gay, which provides single-provider ephemeral transfer with a 14-day Recycle Bin), VZ Shares acts as a resilient multi-host mirror distributor pushing files to dozens or hundreds of public endpoints and running scheduled cron health probes to verify mirror availability.',
+    },
+    highlights: [
+      {
+        label: { id: 'Status & Domain Alias (301)', en: 'Status & Alias Domain (301)' },
+        value: {
+          id: 'Dalam Pengembangan (In Development) · Domain utama shares.vz.gay dengan alias 301 share.vz.gay',
+          en: 'In Development · Canonical domain shares.vz.gay with 301 redirect from share.vz.gay',
+        },
+      },
+      {
+        label: {
+          id: 'Distribusi Multi-Mirror Puluhan–Ratusan Endpoint Publik',
+          en: 'Multi-Mirror Distribution Across Dozens–Hundreds of Public Hosts',
+        },
+        value: {
+          id: 'Menyebarkan berkas ke banyak endpoint hosting publik secara redundan untuk menjaga ketersediaan jangka panjang di internet',
+          en: 'Redundantly mirrors files across dozens to hundreds of public file hosts to preserve long-term availability online',
+        },
+      },
+      {
+        label: {
+          id: 'Pengecekan Cron Otomatis (Dead-Link Checker & Auto-Failover)',
+          en: 'Automated Cron Health Checks (Dead-Link Detection & Failover)',
+        },
+        value: {
+          id: 'Job cron terjadwal memeriksa status hidup/mati tiap tautan mirror dan memprioritaskan endpoint yang masih sehat (HTTP 200)',
+          en: 'Scheduled cron workers periodically probe every mirror link, flag dead endpoints, and route downloads to healthy HTTP 200 mirrors',
+        },
+      },
+    ],
+  },
+  {
     id: 'demo-jajanan',
     primaryDomain: 'demo.jajanan.online',
     category: 'developer_cloud',
@@ -1438,16 +1500,16 @@ export const VZ_SERVICES: VzService[] = [
       en: 'VZ Pay',
     },
     shortType: {
-      id: 'Gerbang Pembayaran & Integrasi Tripay',
-      en: 'Payment Gateway & Tripay Integration',
+      id: 'Gerbang Pembayaran QRIS/Tripay & Billing VZ Unify (Dalam Pengembangan)',
+      en: 'QRIS/Tripay Payment Gateway & VZ Unify Billing (In Development)',
     },
     description: {
-      id: 'Layanan pembayaran digital, faktur otomatis, dan manajemen transaksi terpadu untuk layanan vz.gay serta toko klien (*.jajanan.online) dengan rencana dukungan gerbang pembayaran Tripay dan ekspor mutasi CSV/XLSX.',
-      en: 'Unified digital payment, automated invoicing, and transaction management service for vz.gay tools and merchant storefronts (*.jajanan.online) with planned Tripay payment gateway integration and CSV/XLSX ledger exports.',
+      id: '[DALAM PENGEMBANGAN] Layanan pembayaran digital, faktur otomatis QRIS/Virtual Account (tanpa kartu kredit), dan manajemen transaksi terpadu untuk langganan VZ Unify (unify.vz.gay) serta etalase toko klien (*.jajanan.online) melalui integrasi Tripay dan ekspor mutasi CSV/XLSX.',
+      en: '[IN DEVELOPMENT] Unified digital payment, automated QRIS/Virtual Account invoicing (no credit card required), and transaction management service for VZ Unify (unify.vz.gay) subscriptions and merchant storefronts (*.jajanan.online) powered by Tripay integration and CSV/XLSX ledger exports.',
     },
     architectureNotes: {
-      id: 'Saat ini sedang dalam pengembangan (pratinjau katalog channel VZ Pay via Tripay sudah terpasang di panel pembayaran VZ Builder & VZ Business).',
-      en: 'Currently in development (the VZ Pay via Tripay automated channel catalog preview is already integrated into the VZ Builder & VZ Business payment panel).',
+      id: 'Saat ini sedang dalam pengembangan (In Development). Karena pay.vz.gay masih dalam tahap pembangunan, seluruh daftar harga pada cetak biru VZ Unify (/unify) masih berstatus Harga Rencana (belum dapat di-checkout langsung, namun pengguna sudah dapat mendaftar Waiting List via tiket terintegrasi support.vz.gay).',
+      en: 'Currently in development. Because pay.vz.gay is still under active development, all subscription tiers on the VZ Unify (/unify) page are published as Planned Pricing (not yet open for direct checkout, with early-access Waiting List registration live via support.vz.gay tickets).',
     },
   },
   {
@@ -2044,55 +2106,99 @@ export const VZ_SERVICES: VzService[] = [
       en: 'VZ Photo',
     },
     shortType: {
-      id: 'Papan Inspirasi Visual & Hosting Gambar Publik',
-      en: 'Visual Moodboards & Public Image Hosting',
+      id: 'Papan Inspirasi Visual, Hosting Gambar Publik & Kanal Publikasi VZ Studio',
+      en: 'Visual Moodboards, Public Image Hosting & VZ Studio Publishing Target',
     },
     description: {
-      id: 'Platform ganda 2-in-1 untuk menyusun papan kurasi inspirasi visual sekaligus layanan hosting tautan gambar publik yang cepat dan ringan (mendukung WebP, AVIF, PNG, JPG).',
-      en: '2-in-1 visual discovery moodboard and fast public image hosting service supporting optimized WebP, AVIF, PNG, and JPG delivery.',
+      id: 'Platform ganda 2-in-1 untuk menyusun papan kurasi inspirasi visual sekaligus layanan hosting tautan gambar publik yang cepat dan ringan (mendukung WebP, AVIF, PNG, JPG), serta menjadi tujuan publikasi gambar langsung dari VZ Studio (studio.vz.gay) dan portal VZ Media (media.vz.gay).',
+      en: '2-in-1 visual discovery moodboard and fast public image hosting service supporting optimized WebP, AVIF, PNG, and JPG delivery, serving as the direct photo publishing destination for VZ Studio (studio.vz.gay) and the VZ Media portal (media.vz.gay).',
     },
     architectureNotes: {
-      id: 'Aset visual publik dioptimalkan dengan kompresi WebP/AVIF untuk pemuatan gambar berkecepatan tinggi dan penyematan lintas dokumen.',
-      en: 'Public visual uploads are optimized with WebP/AVIF compression for high-speed delivery and direct document embedding.',
+      id: 'Aset visual publik dioptimalkan dengan kompresi WebP/AVIF untuk pemuatan gambar berkecepatan tinggi, penyematan lintas dokumen, serta integrasi publikasi dengan studio.vz.gay dan media.vz.gay.',
+      en: 'Public visual uploads are optimized with WebP/AVIF compression for high-speed delivery, direct document embedding, and seamless publishing integration with studio.vz.gay and media.vz.gay.',
     },
   },
   {
     id: 'comic',
     primaryDomain: 'comic.vz.gay',
     category: 'media_content',
-    status: 'development',
+    secondaryCategories: ['education'],
+    status: 'live',
     iconName: 'layers',
     name: {
       id: 'VZ Comic',
       en: 'VZ Comic',
     },
     shortType: {
-      id: 'Pustaka Komik Digital (WebP/AVIF, CBZ, PDF)',
-      en: 'Digital Comics Hub (WebP/AVIF, CBZ, PDF)',
+      id: 'Pustaka Komik Digital Aktif (WebP/AVIF, CBZ, PDF · D1 DB_COMIC)',
+      en: 'Live Digital Comics Hub (WebP/AVIF, CBZ, PDF · D1 DB_COMIC)',
     },
     description: {
-      id: 'Ruang baca dan katalog komik digital independen maupun seri grafis lintas genre dengan pembaca web ringan serta dukungan arsip komik (.cbz, .pdf).',
-      en: 'Reading platform and catalog for independent digital comics and graphic series with a lightweight web reader and comic archive (.cbz, .pdf) support.',
+      id: 'Platform ruang baca dan katalog komik digital independen maupun seri grafis lintas genre yang sudah aktif (Live · HTTP 200) di comic.vz.gay dengan pembaca web ringan, panel ilustrasi resolusi tinggi, serta dukungan arsip komik (.cbz, .pdf, WebP) di atas arsitektur modular VZ Library.',
+      en: 'Live digital comics reading platform and graphic series catalog (HTTP 200) at comic.vz.gay featuring a lightweight web panel reader, high-resolution artwork delivery, and comic archive (.cbz, .pdf, WebP) support powered by the modular VZ Library architecture.',
     },
+    clientDomainPatterns: ['comic.vz.gay'],
+    architectureNotes: {
+      id: 'Sudah aktif di produksi (Live · HTTPS 200) di comic.vz.gay sebagai bagian dari monorepo 5-Database Modular Cloudflare D1 (nabhan-rp/vzlibrary) dengan database khusus DB_COMIC (vz_comic_db), caching KV (LIBRARY_CACHE_KV), dan integrasi langsung ke hub induk library.vz.gay serta VZ Desk / VZ Builder.',
+      en: 'Live in production (HTTPS 200) at comic.vz.gay as part of the 5-Database Modular Cloudflare D1 architecture (nabhan-rp/vzlibrary) backed by its dedicated DB_COMIC (vz_comic_db) instance, KV edge caching (LIBRARY_CACHE_KV), and direct integration with library.vz.gay and VZ Desk / VZ Builder.',
+    },
+    highlights: [
+      {
+        label: { id: 'Status Produksi & Database D1 Khusus', en: 'Production Status & Dedicated D1 DB' },
+        value: {
+          id: 'Aktif (Live · HTTPS 200) di comic.vz.gay · Database Cloudflare D1 khusus DB_COMIC (vz_comic_db)',
+          en: 'Live (HTTPS 200) at comic.vz.gay · Dedicated Cloudflare D1 database DB_COMIC (vz_comic_db)',
+        },
+      },
+      {
+        label: { id: 'Pembaca Panel & Format Komik', en: 'Panel Reader & Comic Formats' },
+        value: {
+          id: 'Seri komik grafis, panel ilustrasi WebP/AVIF, arsip CBZ/PDF & sinkronisasi rak baca lintas library.vz.gay',
+          en: 'Graphic comic series, WebP/AVIF illustration panels, CBZ/PDF archives & cross-hub reading shelf sync with library.vz.gay',
+        },
+      },
+    ],
   },
   {
     id: 'manga',
     primaryDomain: 'manga.vz.gay',
     category: 'media_content',
-    status: 'development',
+    secondaryCategories: ['education'],
+    status: 'live',
     iconName: 'book-marked',
     name: {
       id: 'VZ Manga',
       en: 'VZ Manga',
     },
     shortType: {
-      id: 'Pustaka Manga Digital',
-      en: 'Digital Manga Library',
+      id: 'Pustaka Manga Digital Aktif (Tankobon, RTL & Vertikal · D1 DB_MANGA)',
+      en: 'Live Digital Manga Library (Tankobon, RTL & Vertical Scroll · D1 DB_MANGA)',
     },
     description: {
-      id: 'Direktori dan pembaca manga digital dengan mode gulir vertikal maupun navigasi halaman kanan-ke-kiri yang responsif di perangkat mobile dan desktop.',
-      en: 'Digital manga catalog and reader supporting smooth vertical scroll and right-to-left page navigation across mobile and desktop.',
+      id: 'Direktori dan pembaca manga digital yang sudah aktif (Live · HTTP 200) di manga.vz.gay untuk membaca volume tankobon, bab dengan navigasi kanan-ke-kiri (RTL) khas Jepang maupun gulir vertikal, serta pelat ilustrasi monokrom tajam di perangkat mobile dan desktop.',
+      en: 'Live digital manga catalog and reader (HTTP 200) at manga.vz.gay supporting tankobon volumes, authentic right-to-left (RTL) chapter navigation and vertical scroll modes, and crisp monochrome plates across mobile and desktop.',
     },
+    clientDomainPatterns: ['manga.vz.gay'],
+    architectureNotes: {
+      id: 'Sudah aktif di produksi (Live · HTTPS 200) di manga.vz.gay di atas arsitektur 5-Database Modular Cloudflare D1 (nabhan-rp/vzlibrary) dengan database terpisah DB_MANGA (vz_manga_db) untuk volume tankobon, bab RTL, dan progres baca tersinkronisasi dengan library.vz.gay.',
+      en: 'Live in production (HTTPS 200) at manga.vz.gay on the 5-Database Modular Cloudflare D1 cluster (nabhan-rp/vzlibrary) backed by dedicated database DB_MANGA (vz_manga_db) for tankobon volumes, RTL chapters, and reading progress synced with library.vz.gay.',
+    },
+    highlights: [
+      {
+        label: { id: 'Status Produksi & Database D1 Khusus', en: 'Production Status & Dedicated D1 DB' },
+        value: {
+          id: 'Aktif (Live · HTTPS 200) di manga.vz.gay · Database Cloudflare D1 khusus DB_MANGA (vz_manga_db)',
+          en: 'Live (HTTPS 200) at manga.vz.gay · Dedicated Cloudflare D1 database DB_MANGA (vz_manga_db)',
+        },
+      },
+      {
+        label: { id: 'Mode Baca RTL & Tankobon', en: 'RTL Reading Mode & Tankobon Volumes' },
+        value: {
+          id: 'Navigasi halaman kanan-ke-kiri (RTL) & gulir vertikal · Katalog volume tankobon & pelat monokrom tajam',
+          en: 'Right-to-left (RTL) page navigation & vertical scroll · Tankobon volume catalog & high-contrast monochrome plates',
+        },
+      },
+    ],
   },
   {
     id: 'culture',
@@ -2117,58 +2223,242 @@ export const VZ_SERVICES: VzService[] = [
     id: 'books',
     primaryDomain: 'books.vz.gay',
     category: 'education',
-    status: 'development',
+    secondaryCategories: ['media_content'],
+    status: 'live',
     iconName: 'book-open',
     name: {
       id: 'VZ Books',
       en: 'VZ Books',
     },
     shortType: {
-      id: 'Katalog & Buku Digital (EPUB, PDF)',
-      en: 'Digital Books Catalog (EPUB, PDF)',
+      id: 'Katalog & Pembaca Buku Digital Aktif (EPUB, PDF, MD · D1 DB_BOOKS)',
+      en: 'Live Digital Books Catalog & Reader (EPUB, PDF, MD · D1 DB_BOOKS)',
     },
     description: {
-      id: 'Platform katalog, resensi, dan ruang baca buku digital terstruktur (mendukung format standar EPUB dan PDF) untuk literasi umum maupun akademik.',
-      en: 'Structured catalog, reviews, and digital reading hub (supporting standard EPUB and PDF formats) for general and academic literature.',
+      id: 'Platform katalog, resensi, dan ruang baca buku digital terstruktur yang sudah aktif (Live · HTTP 200) di books.vz.gay (mendukung format EPUB, PDF, dan bab Markdown) lengkap dengan pelacakan progres baca serta integrasi ke ekosistem VZ Library dan VZ Edu.',
+      en: 'Live structured digital book catalog, review platform, and web reader (HTTP 200) at books.vz.gay supporting EPUB, PDF, and Markdown chapters with reading progress persistence and integration across VZ Library and VZ Edu.',
     },
+    clientDomainPatterns: ['books.vz.gay'],
+    architectureNotes: {
+      id: 'Sudah aktif di produksi (Live · HTTPS 200) di books.vz.gay pada klaster 5-Database Modular Cloudflare D1 (nabhan-rp/vzlibrary) menggunakan database khusus DB_BOOKS (vz_books_db) untuk katalog buku, bab EPUB/PDF/MD, dan sinkronisasi progres baca pengguna.',
+      en: 'Live in production (HTTPS 200) at books.vz.gay within the 5-Database Modular Cloudflare D1 cluster (nabhan-rp/vzlibrary), powered by dedicated database DB_BOOKS (vz_books_db) for book catalogs, EPUB/PDF/MD chapters, and reader progress synchronization.',
+    },
+    highlights: [
+      {
+        label: { id: 'Status Produksi & Database D1 Khusus', en: 'Production Status & Dedicated D1 DB' },
+        value: {
+          id: 'Aktif (Live · HTTPS 200) di books.vz.gay · Database Cloudflare D1 khusus DB_BOOKS (vz_books_db)',
+          en: 'Live (HTTPS 200) at books.vz.gay · Dedicated Cloudflare D1 database DB_BOOKS (vz_books_db)',
+        },
+      },
+      {
+        label: { id: 'Ruang Baca EPUB / PDF / MD & Rak Simpan', en: 'EPUB / PDF / MD Reader & Bookshelf' },
+        value: {
+          id: 'Pembaca buku digital multi-bab · Penanda progres baca · Terhubung langsung ke indeks pusat library.vz.gay & VZ Desk',
+          en: 'Multi-chapter digital book reader · Reading progress bookmarks · Directly linked to library.vz.gay master index & VZ Desk',
+        },
+      },
+    ],
   },
   {
     id: 'library',
     primaryDomain: 'library.vz.gay',
+    altDomains: ['books.vz.gay', 'comic.vz.gay', 'manga.vz.gay', 'science.vz.gay', 'knowledge.vz.gay'],
     category: 'education',
-    status: 'development',
+    secondaryCategories: ['media_content', 'productivity'],
+    status: 'live',
     iconName: 'library',
     name: {
       id: 'VZ Library',
       en: 'VZ Library',
     },
     shortType: {
-      id: 'Perpustakaan Digital Lintas Format',
-      en: 'Multi-Format Digital Library',
+      id: 'Perpustakaan Digital Lintas Format & Master Hub 5-Database D1',
+      en: 'Multi-Format Digital Library & 5-Database D1 Master Hub',
     },
     description: {
-      id: 'Perpustakaan digital serba guna yang tidak hanya menghimpun buku (EPUB/PDF), melainkan juga arsip riset, dataset (CSV/XLSX), naskah dokumen (DOCX/MD), materi ajar, dan koleksi multimedia.',
-      en: 'Comprehensive digital library housing not only books (EPUB/PDF), but also research archives, datasets (CSV/XLSX), manuscripts (DOCX/MD), courseware, and multimedia collections.',
+      id: 'Perpustakaan digital serba guna dan Master Registry aktif (Live · HTTP 200) di library.vz.gay yang mengindeks lintas format koleksi buku (books.vz.gay), komik (comic.vz.gay), manga (manga.vz.gay), monograf & sains (science.vz.gay / knowledge.vz.gay), dataset (CSV/XLSX), serta kiriman naskah langsung dari VZ Desk dan VZ Builder.',
+      en: 'Live multi-format digital library and master registry hub (HTTP 200) at library.vz.gay indexing cross-format collections across digital books (books.vz.gay), comics (comic.vz.gay), manga (manga.vz.gay), science monographs & datasets (science.vz.gay / knowledge.vz.gay), and direct manuscript submissions from VZ Desk and VZ Builder.',
     },
+    clientDomainPatterns: [
+      'library.vz.gay',
+      'books.vz.gay',
+      'comic.vz.gay',
+      'manga.vz.gay',
+      'science.vz.gay',
+      'knowledge.vz.gay',
+    ],
+    redirectRules: [{ from: 'knowledge.vz.gay', to: 'science.vz.gay', code: 301 }],
+    liveChildren: [
+      {
+        name: 'VZ Books',
+        domain: 'books.vz.gay',
+        kind: 'app',
+        description: {
+          id: 'Katalog buku digital, bab EPUB/PDF/MD & pelacak progres baca di atas database D1 khusus DB_BOOKS',
+          en: 'Digital books catalog, EPUB/PDF/MD chapters & reading progress tracker on dedicated D1 DB_BOOKS',
+        },
+      },
+      {
+        name: 'VZ Comic',
+        domain: 'comic.vz.gay',
+        kind: 'app',
+        description: {
+          id: 'Katalog seri komik grafis, panel ilustrasi WebP/AVIF & pembaca arsip CBZ/PDF di atas database D1 khusus DB_COMIC',
+          en: 'Graphic comic series catalog, WebP/AVIF panels & CBZ/PDF archive reader on dedicated D1 DB_COMIC',
+        },
+      },
+      {
+        name: 'VZ Manga',
+        domain: 'manga.vz.gay',
+        kind: 'app',
+        description: {
+          id: 'Pustaka volume tankobon, navigasi bab kanan-ke-kiri (RTL) & pelat monokrom di atas database D1 khusus DB_MANGA',
+          en: 'Tankobon volume library, right-to-left (RTL) chapter reader & monochrome plates on dedicated D1 DB_MANGA',
+        },
+      },
+      {
+        name: 'VZ Science & Knowledge',
+        domain: 'science.vz.gay',
+        altDomain: 'knowledge.vz.gay',
+        kind: 'app',
+        description: {
+          id: 'Pusat pengetahuan sains, monograf DOI, dataset CSV/XLSX & Kelas Kepenulisan (alias knowledge.vz.gay) di atas D1 DB_SCIENCE',
+          en: 'Science & knowledge hub, DOI monographs, CSV/XLSX datasets & Writing Classes (alias knowledge.vz.gay) on D1 DB_SCIENCE',
+        },
+      },
+    ],
+    architectureNotes: {
+      id: 'Sudah aktif di produksi (Live · HTTPS 200 pada seluruh 6 domain: library.vz.gay, books.vz.gay, comic.vz.gay, manga.vz.gay, science.vz.gay, dan knowledge.vz.gay) menggunakan arsitektur 1 Monorepo · 1 Unified Cloudflare Worker (nabhan-rp/vzlibrary) dengan 5 Database Cloudflare D1 Modular (1 Layanan = 1 DB: LIBRARY_DB, DB_BOOKS, DB_COMIC, DB_MANGA, DB_SCIENCE), Edge Cache KV (LIBRARY_CACHE_KV), Auth0 SSO (accounts.vz.gay), serta Worker-to-Worker Service Bindings ke VZDESK_SERVICE (vzdesk), VZBUILDER_SERVICE (vzbuilder), dan VZLINKS_SERVICE (vzmail / imy.li).',
+      en: 'Live in production (HTTPS 200 across all 6 domains: library.vz.gay, books.vz.gay, comic.vz.gay, manga.vz.gay, science.vz.gay, and knowledge.vz.gay) powered by a 1-Monorepo · 1-Worker architecture (nabhan-rp/vzlibrary) with 5 Modular Cloudflare D1 Databases (1 Service = 1 DB: LIBRARY_DB, DB_BOOKS, DB_COMIC, DB_MANGA, DB_SCIENCE), KV edge caching (LIBRARY_CACHE_KV), Auth0 SSO (accounts.vz.gay), and Worker-to-Worker Service Bindings to VZDESK_SERVICE, VZBUILDER_SERVICE, and VZLINKS_SERVICE (imy.li).',
+    },
+    highlights: [
+      {
+        label: {
+          id: 'Arsitektur 5-Database Modular Cloudflare D1 (1 Layanan = 1 DB)',
+          en: '5-Database Modular Cloudflare D1 Architecture (1 Service = 1 DB)',
+        },
+        value: {
+          id: 'LIBRARY_DB (library.vz.gay) · DB_BOOKS (books.vz.gay) · DB_COMIC (comic.vz.gay) · DB_MANGA (manga.vz.gay) · DB_SCIENCE (science.vz.gay / knowledge.vz.gay)',
+          en: 'LIBRARY_DB (library.vz.gay) · DB_BOOKS (books.vz.gay) · DB_COMIC (comic.vz.gay) · DB_MANGA (manga.vz.gay) · DB_SCIENCE (science.vz.gay / knowledge.vz.gay)',
+        },
+      },
+      {
+        label: {
+          id: 'Indeks Lintas Format, Rak Simpan & Audit Kiriman Ekosistem',
+          en: 'Cross-Format Master Index, Reading Shelf & Ecosystem Submission Audit',
+        },
+        value: {
+          id: 'Pencarian terpadu buku, komik, manga, monograf & dataset · Rak baca SSO · Penerimaan publikasi langsung dari VZ Desk & VZ Builder',
+          en: 'Unified discovery across books, comics, manga, monographs & datasets · SSO reading shelf · Direct publishing intake from VZ Desk & VZ Builder',
+        },
+      },
+      {
+        label: {
+          id: 'Service Bindings Lintas Worker & Tautan Pendek imy.li',
+          en: 'Cross-Worker Service Bindings & imy.li Shortlinks',
+        },
+        value: {
+          id: 'Terhubung langsung di jaringan edge Cloudflare dengan VZDESK_SERVICE, VZBUILDER_SERVICE, VZLINKS_SERVICE (links.vz.gay · imy.li) & journal.vz.gay',
+          en: 'Connected natively at the Cloudflare edge via VZDESK_SERVICE, VZBUILDER_SERVICE, VZLINKS_SERVICE (links.vz.gay · imy.li) & journal.vz.gay',
+        },
+      },
+    ],
   },
   {
     id: 'journal',
     primaryDomain: 'journal.vz.gay',
+    altDomains: ['jurnal.vz.gay', 'ojs.journal.vz.gay', 'ojs.jurnal.vz.gay'],
     category: 'education',
-    status: 'development',
+    secondaryCategories: ['developer_cloud', 'productivity'],
+    status: 'live',
     iconName: 'file-text',
     name: {
       id: 'VZ Journal',
       en: 'VZ Journal',
     },
     shortType: {
-      id: 'Sistem Penerbitan Jurnal Ilmiah Terbuka (PDF, DOCX, BibTeX)',
-      en: 'Academic Peer-Reviewed Journal Publishing (PDF, DOCX, BibTeX)',
+      id: 'Penerbitan Jurnal Ilmiah Hybrid Serverless, Open DOI & AI Research Studio (OJS 3.6)',
+      en: 'Hybrid Serverless Academic Publishing, Open DOI Discovery & AI Research Studio (OJS 3.6)',
     },
     description: {
-      id: 'Sistem manajemen dan penerbitan jurnal ilmiah akses terbuka untuk pengiriman naskah (DOC/DOCX, LaTeX, PDF), proses telaah sejawat (peer-review), pengindeksan metadata DOI/BibTeX, dan publikasi riset.',
-      en: 'Open-access academic journal management and publishing platform for manuscript submissions (DOC/DOCX, LaTeX, PDF), peer-review workflows, DOI/BibTeX metadata indexing, and research publication.',
+      id: 'Platform penerbitan jurnal ilmiah hybrid serverless, penemuan Open DOI, dan AI Research Studio yang sudah aktif (Live · HTTP 200) di journal.vz.gay dan alias Indonesia jurnal.vz.gay, dipadukan dengan mesin editorial Open Journal Systems (OJS 3.6.0.0 + FrankenPHP Scale-to-Zero) di ojs.journal.vz.gay (alias 301 ojs.jurnal.vz.gay).',
+      en: 'Live hybrid serverless academic journal publishing, Open DOI discovery, and AI Research Studio platform (HTTP 200) at journal.vz.gay and Indonesian alias jurnal.vz.gay, paired with a scale-to-zero Open Journal Systems (OJS 3.6.0.0 + FrankenPHP) editorial engine at ojs.journal.vz.gay (301 alias ojs.jurnal.vz.gay).',
     },
+    clientDomainPatterns: [
+      'journal.vz.gay',
+      'jurnal.vz.gay',
+      'ojs.journal.vz.gay',
+      'ojs.jurnal.vz.gay',
+    ],
+    redirectRules: [{ from: 'ojs.jurnal.vz.gay', to: 'ojs.journal.vz.gay', code: 301 }],
+    liveChildren: [
+      {
+        name: 'VZ Journal Portal & AI Research Studio',
+        domain: 'journal.vz.gay',
+        altDomain: 'jurnal.vz.gay',
+        kind: 'app',
+        description: {
+          id: 'Portal utama 100% Serverless (vinext + D1 + Workers AI): Federated Open DOI Explorer, AI Literature Matrix (/matrix), IMRaD Pre-Check (/precheck), CFP Hub (/cfp) & Rak Bibliografi (/shelf)',
+          en: '100% Serverless Edge Portal (vinext + D1 + Workers AI): Federated Open DOI Explorer, AI Literature Matrix (/matrix), IMRaD Pre-Check (/precheck), CFP Hub (/cfp) & Bibliography Shelf (/shelf)',
+        },
+      },
+      {
+        name: 'VZ Journal Alias Indonesia',
+        domain: 'jurnal.vz.gay',
+        kind: 'app',
+        description: {
+          id: 'Domain alias resmi Bahasa Indonesia untuk Portal Penemuan Jurnal & AI Research Studio',
+          en: 'Official Indonesian alias domain serving the main VZ Journal Discovery Portal & AI Research Studio',
+        },
+      },
+      {
+        name: 'VZ Journal OJS 3.6 Editorial Engine',
+        domain: 'ojs.journal.vz.gay',
+        altDomain: 'ojs.jurnal.vz.gay',
+        kind: 'app',
+        description: {
+          id: 'Mesin editorial Open Journal Systems (OJS 3.6.0.0 + FrankenPHP PHP 8.3 Scale-to-Zero) dengan tema vzjournal, SSO vzAuth, tag Google Scholar & OAI-PMH 2.0',
+          en: 'Scale-to-zero Open Journal Systems (OJS 3.6.0.0 + FrankenPHP PHP 8.3) editorial engine featuring vzjournal theme, vzAuth SSO, Google Scholar meta tags & OAI-PMH 2.0',
+        },
+      },
+    ],
+    architectureNotes: {
+      id: 'Sudah aktif di produksi (Live · HTTPS 200) dari monorepo nabhan-rp/vzjournal yang menggabungkan 2 lapisan dalam 1 Unified Worker: (1) Portal Penemuan Utama (journal.vz.gay & jurnal.vz.gay) di atas vinext (Vite + Next.js App Router di Cloudflare Workers V8) + Cloudflare D1 (JOURNAL_PORTAL_DB) + Workers AI (llama-3.1-8b-instruct-fast & llama-3.3-70b-instruct-fp8-fast) yang tetap online mandiri dengan 0ms cold start; (2) Mesin Editorial OJS 3.6.0.0 (ojs.journal.vz.gay & 301 ojs.jurnal.vz.gay) di atas Cloudflare Containers (FrankenPHP + PHP 8.3 Alpine Scale-to-Zero, sleep otomatis 120 detik) yang dipercepat oleh Dual Cloudflare Hyperdrive ke MySQL, stream wrapper R2 kustom vzr2:// (public/* edge HTTP Range & private/* blind peer review), KV, Queues, Smart Cron (*/5 * * * *), tema kustom vzjournal, serta plugin SSO OIDC vzAuth (accounts.vz.gay).',
+      en: 'Live in production (HTTPS 200) from monorepo nabhan-rp/vzjournal uniting two layers inside one unified Cloudflare Worker: (1) Main Discovery Portal (journal.vz.gay & jurnal.vz.gay) built on vinext (Vite + Next.js App Router on Workers V8) + Cloudflare D1 (JOURNAL_PORTAL_DB) + Workers AI (llama-3.1-8b-instruct-fast & llama-3.3-70b-instruct-fp8-fast) with 0ms cold start; (2) OJS 3.6.0.0 Editorial Compute (ojs.journal.vz.gay & 301 redirect ojs.jurnal.vz.gay) running on scale-to-zero Cloudflare Containers (FrankenPHP + PHP 8.3 Alpine, sleeping after 120s idle) backed by Dual Cloudflare Hyperdrive to MySQL, custom vzr2:// R2 stream wrapper (public/* edge Range delivery & private/* blind peer-review isolation), KV, Queues, Smart Cron (*/5 * * * *), custom vzjournal theme, and vzAuth OIDC SSO (accounts.vz.gay).',
+    },
+    highlights: [
+      {
+        label: {
+          id: 'Topologi 4 Subdomain Aktif (Portal Serverless + Mesin OJS 3.6)',
+          en: 'Live 4-Subdomain Topology (Serverless Portal + OJS 3.6 Engine)',
+        },
+        value: {
+          id: 'journal.vz.gay (Portal Kanonik) · jurnal.vz.gay (Alias ID) · ojs.journal.vz.gay (Mesin OJS 3.6.0.0) · ojs.jurnal.vz.gay (301 Kanonik)',
+          en: 'journal.vz.gay (Canonical Portal) · jurnal.vz.gay (ID Alias) · ojs.journal.vz.gay (OJS 3.6.0.0 Engine) · ojs.jurnal.vz.gay (301 Redirect)',
+        },
+      },
+      {
+        label: {
+          id: 'AI Research Studio (/matrix, /precheck, /cfp, /shelf) & Open DOI',
+          en: 'AI Research Studio (/matrix, /precheck, /cfp, /shelf) & Open DOI',
+        },
+        value: {
+          id: 'Federated Open DOI Explorer (OJS + Crossref + OpenAlex) · AI Literature Matrix 2–6 paper · Audit IMRaD Pre-Submission · Ekspor BibTeX/RIS/APA 7th/IEEE + tautan imy.li',
+          en: 'Federated Open DOI Explorer (OJS + Crossref + OpenAlex) · 2–6 paper AI Literature Matrix · IMRaD Pre-Submission Checker · BibTeX/RIS/APA 7th/IEEE export + imy.li shortlinks',
+        },
+      },
+      {
+        label: {
+          id: 'Hybrid Serverless: Cloudflare Containers FrankenPHP + Hyperdrive + R2 vzr2://',
+          en: 'Hybrid Serverless: FrankenPHP Containers + Hyperdrive + vzr2:// R2 Wrapper',
+        },
+        value: {
+          id: 'Scale-to-zero container (tidur 120 dtk, pembaca & Google Scholar dilayani dari Edge Cache) · Dual Hyperdrive MySQL · Stream wrapper R2 vzr2:// · SSO OIDC vzAuth',
+          en: 'Scale-to-zero container (120s auto-sleep, readers & Google Scholar served from Edge Cache) · Dual Hyperdrive MySQL · Custom vzr2:// R2 stream wrapper · vzAuth OIDC SSO',
+        },
+      },
+    ],
   },
   {
     id: 'science-knowledge',
@@ -2176,46 +2466,46 @@ export const VZ_SERVICES: VzService[] = [
     altDomains: ['knowledge.vz.gay'],
     category: 'education',
     secondaryCategories: ['media_content'],
-    status: 'coming_soon',
+    status: 'live',
     iconName: 'atom',
     name: {
       id: 'VZ Science & Knowledge',
       en: 'VZ Science & Knowledge',
     },
     shortType: {
-      id: 'Pusat Pengetahuan, Jurnal, Kelas Kepenulisan, Buku, Komik & Manga (Bagian VZ Edu)',
-      en: 'Knowledge Hub: Journals, Writing Classes, Books, Comics & Manga (Part of VZ Edu)',
+      id: 'Pusat Pengetahuan Sains, Monograf DOI, Dataset & Kelas Kepenulisan (Aktif · VZ Edu)',
+      en: 'Live Science & Knowledge Hub: DOI Monographs, Datasets & Writing Classes (VZ Edu)',
     },
     description: {
-      id: '[SEGERA HADIR — BELUM TERSEDIA] Pusat pengetahuan dan literasi lintas format di science.vz.gay (alias/parked domain knowledge.vz.gay) yang menghimpun portal jurnal ilmiah, kelas kepenulisan, buku digital, komik, manga, hingga ensiklopedia terbuka sebagai bagian terintegrasi dari payung VZ Edu.',
-      en: '[COMING SOON — NOT YET AVAILABLE] Multi-format knowledge and literacy hub at science.vz.gay (alias/parked domain knowledge.vz.gay) uniting academic journals, writing classes, digital books, comics, manga, and open knowledge catalogs as an integrated pillar of the VZ Edu umbrella.',
+      id: 'Pusat pengetahuan dan literasi lintas format yang sudah aktif (Live · HTTP 200) di science.vz.gay beserta domain alias knowledge.vz.gay untuk menelusuri monograf ilmiah, referensi ber-DOI, dataset riset (CSV/XLSX), Kelas Kepenulisan, serta katalog terhubung ke VZ Journal, VZ Books, VZ Comic, VZ Manga, dan VZ Library di bawah payung VZ Edu.',
+      en: 'Live multi-format science and knowledge hub (HTTP 200) at science.vz.gay and alias domain knowledge.vz.gay featuring scientific monographs, DOI-indexed references, research datasets (CSV/XLSX), Writing Classes, and cross-format links to VZ Journal, VZ Books, VZ Comic, VZ Manga, and VZ Library within the VZ Edu umbrella.',
     },
     clientDomainPatterns: ['science.vz.gay', 'knowledge.vz.gay'],
     redirectRules: [{ from: 'knowledge.vz.gay', to: 'science.vz.gay', code: 301 }],
     architectureNotes: {
-      id: 'STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Berfungsi sebagai pusat kurasi sains dan pengetahuan di bawah payung VZ Edu (edu.vz.gay) dengan domain parkir/alias knowledge.vz.gay (301 ke science.vz.gay), terhubung erat dengan VZ Journal (journal.vz.gay), VZ Books (books.vz.gay), VZ Library (library.vz.gay), dan Mari Menulis.',
-      en: 'STATUS: COMING SOON (not yet publicly launched). Serves as the science and multi-format knowledge hub inside the VZ Edu umbrella (edu.vz.gay) with parked alias knowledge.vz.gay (301 to science.vz.gay), closely connected to VZ Journal (journal.vz.gay), VZ Books (books.vz.gay), VZ Library (library.vz.gay), and Mari Menulis.',
+      id: 'Sudah aktif di produksi (Live · HTTPS 200) di science.vz.gay dan knowledge.vz.gay sebagai pilar kelima dalam klaster 5-Database Modular Cloudflare D1 (nabhan-rp/vzlibrary) dengan database khusus DB_SCIENCE (vz_science_db). Terhubung langsung dengan VZ Library (library.vz.gay), VZ Journal (journal.vz.gay), VZ Books (books.vz.gay), VZ Desk (desk.vz.gay), dan payung VZ Edu (/edu).',
+      en: 'Live in production (HTTPS 200) at science.vz.gay and knowledge.vz.gay as the fifth pillar of the 5-Database Modular Cloudflare D1 cluster (nabhan-rp/vzlibrary) backed by dedicated database DB_SCIENCE (vz_science_db). Directly integrated with VZ Library (library.vz.gay), VZ Journal (journal.vz.gay), VZ Books (books.vz.gay), VZ Desk (desk.vz.gay), and the VZ Edu umbrella (/edu).',
     },
     highlights: [
       {
-        label: { id: 'Status & Domain Alias', en: 'Status & Alias Domain' },
+        label: { id: 'Status Produksi & Database D1 Khusus', en: 'Production Status & Dedicated D1 DB' },
         value: {
-          id: 'Segera Hadir (Coming Soon) · Domain utama science.vz.gay dengan alias/parked domain knowledge.vz.gay (301)',
-          en: 'Coming Soon · Primary domain science.vz.gay with parked alias knowledge.vz.gay (301)',
+          id: 'Aktif (Live · HTTPS 200) di science.vz.gay & knowledge.vz.gay · Database Cloudflare D1 khusus DB_SCIENCE (vz_science_db)',
+          en: 'Live (HTTPS 200) at science.vz.gay & knowledge.vz.gay · Dedicated Cloudflare D1 database DB_SCIENCE (vz_science_db)',
         },
       },
       {
-        label: { id: 'Cakupan Pusat Pengetahuan', en: 'Knowledge Hub Scope' },
+        label: { id: 'Cakupan Pusat Pengetahuan & Riset', en: 'Science & Knowledge Hub Scope' },
         value: {
-          id: 'Portal Jurnal Ilmiah · Kelas Kepenulisan · Buku Digital · Komik & Manga · Bacaan & Referensi Terbuka',
-          en: 'Peer-Reviewed Journal Portal · Writing Classes · Digital Books · Comics & Manga · Open Reference Collections',
+          id: 'Monograf Ilmiah & DOI · Dataset CSV/XLSX · Kelas Kepenulisan · Katalog Terpadu Buku, Komik, Manga & Jurnal',
+          en: 'Scientific Monographs & DOIs · CSV/XLSX Datasets · Writing Classes · Unified Catalog across Books, Comics, Manga & Journals',
         },
       },
       {
-        label: { id: 'Integrasi VZ Edu & Literasi', en: 'VZ Edu & Literacy Integration' },
+        label: { id: 'Integrasi VZ Edu & Ekosistem Literasi', en: 'VZ Edu & Literacy Ecosystem Integration' },
         value: {
-          id: 'Bagian dari payung VZ Edu (/edu) · Terhubung dengan journal.vz.gay, books.vz.gay, library.vz.gay & marimenulis.web.id',
-          en: 'Part of the VZ Edu umbrella (/edu) · Connected with journal.vz.gay, books.vz.gay, library.vz.gay & marimenulis.web.id',
+          id: 'Bagian aktif dari payung VZ Edu (/edu) · Terhubung dengan library.vz.gay, journal.vz.gay, books.vz.gay & marimenulis.web.id',
+          en: 'Live pillar of the VZ Edu umbrella (/edu) · Connected with library.vz.gay, journal.vz.gay, books.vz.gay & marimenulis.web.id',
         },
       },
     ],
@@ -2578,6 +2868,7 @@ export const VZ_SERVICES: VzService[] = [
     id: 'media',
     primaryDomain: 'media.vz.gay',
     category: 'system_community',
+    secondaryCategories: ['media_content'],
     status: 'development',
     iconName: 'image',
     name: {
@@ -2585,13 +2876,145 @@ export const VZ_SERVICES: VzService[] = [
       en: 'VZ Media',
     },
     shortType: {
-      id: 'Layanan Sistem Media Terpusat',
-      en: 'Centralized Media System',
+      id: 'Portal & Layanan Sistem Media Terpusat (Terhubung VZ Studio, Photo & Video)',
+      en: 'Centralized Media System & Portal (Connected to VZ Studio, Photo & Video)',
     },
     description: {
-      id: 'Layanan sistem penyimpanan, optimasi format (WebP/AVIF), dan penyajian aset media bersama bagi seluruh aplikasi vz.gay.',
-      en: 'Core media hosting, format optimization (WebP/AVIF), and delivery service shared across vz.gay applications.',
+      id: 'Portal dan layanan sistem penyimpanan, optimasi format (WebP/AVIF/HLS), serta penyajian aset media bersama bagi seluruh aplikasi vz.gay—menjadi portal induk yang menghubungkan ruang penyuntingan kreatif VZ Studio (studio.vz.gay) dengan kanal publikasi VZ Photo (photo.vz.gay) dan VZ Video (video.vz.gay).',
+      en: 'Core media portal, asset storage, format optimization (WebP/AVIF/HLS), and delivery system shared across vz.gay applications—serving as the central hub connecting the VZ Studio creative editing workspace (studio.vz.gay) with public publishing channels VZ Photo (photo.vz.gay) and VZ Video (video.vz.gay).',
     },
+    clientDomainPatterns: ['media.vz.gay', 'studio.vz.gay', 'photo.vz.gay', 'video.vz.gay'],
+    architectureNotes: {
+      id: 'Berperan sebagai portal aset media terpusat (media.vz.gay) yang menjembatani alur kreasi hingga publikasi: aset dikelola di media.vz.gay, disunting secara online di VZ Studio (studio.vz.gay), lalu dipublikasikan ke galeri foto/moodboard publik VZ Photo (photo.vz.gay) maupun platform streaming video VZ Video (video.vz.gay).',
+      en: 'Operates as the centralized media portal (media.vz.gay) bridging creation and publication: assets are managed in media.vz.gay, edited online in VZ Studio (studio.vz.gay), and published to public image moodboards on VZ Photo (photo.vz.gay) or streaming feeds on VZ Video (video.vz.gay).',
+    },
+  },
+  {
+    id: 'studio',
+    primaryDomain: 'studio.vz.gay',
+    category: 'media_content',
+    secondaryCategories: ['productivity', 'system_community'],
+    status: 'coming_soon',
+    iconName: 'wand-2',
+    name: {
+      id: 'VZ Studio',
+      en: 'VZ Studio',
+    },
+    shortType: {
+      id: 'Studio Editing Foto, Desain & Video Online (Terhubung media, photo & video.vz.gay)',
+      en: 'Online Photo, Design & Video Editing Studio (Linked to media, photo & video.vz.gay)',
+    },
+    description: {
+      id: '[SEGERA HADIR — BELUM TERSEDIA] Studio penyuntingan media foto, desain grafis, dan video berbasis web all-in-one di studio.vz.gay (seperti perpaduan Photoshop Online, Canva, dan CapCut Web) yang terhubung langsung dengan media.vz.gay sebagai portal aset induk serta photo.vz.gay dan video.vz.gay sebagai tempat publikasinya.',
+      en: '[COMING SOON — NOT YET AVAILABLE] All-in-one browser-based photo manipulation, graphic design, and multi-track video editing studio at studio.vz.gay (combining workflows similar to Photoshop Online, Canva, and CapCut Web), directly integrated with media.vz.gay as its media portal and photo.vz.gay & video.vz.gay as its publishing destinations.',
+    },
+    clientDomainPatterns: [
+      'studio.vz.gay',
+      'media.vz.gay (Portal Media Induk)',
+      'photo.vz.gay (Publikasi Foto & Moodboard)',
+      'video.vz.gay (Publikasi Video & HLS)',
+    ],
+    architectureNotes: {
+      id: 'STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Dirancang sebagai ruang kerja kreatif berbasis WebGL/WebGPU, Canvas 2D, dan WebCodecs di browser (studio.vz.gay) yang membentuk ekosistem media 4-pilar bersama media.vz.gay (portal & repositori aset media terpusat), photo.vz.gay (tempat publikasi foto, ilustrasi & papan moodboard WebP/AVIF), serta video.vz.gay (tempat publikasi dan streaming video pendek maupun berdurasi penuh).',
+      en: 'STATUS: COMING SOON (not yet publicly launched). Architected as an in-browser WebGL/WebGPU, Canvas 2D, and WebCodecs creative suite (studio.vz.gay) forming a 4-pillar media pipeline alongside media.vz.gay (central media portal & asset hub), photo.vz.gay (public image & moodboard publishing), and video.vz.gay (public video streaming & HLS publishing).',
+    },
+    highlights: [
+      {
+        label: {
+          id: '3 Mode Studio Kreatif (Photoshop Online · Canva · CapCut Web)',
+          en: '3 Creative Studio Modes (Photoshop Online · Canva · CapCut Web)',
+        },
+        value: {
+          id: 'Manipulasi layer & retouching foto raster (ala Photoshop) · Template desain sosial & poster (ala Canva) · Timeline multi-track video, subtitle & efek (ala CapCut)',
+          en: 'Layer-based raster photo retouching (Photoshop-style) · Social & layout templates (Canva-style) · Multi-track video timeline, captions & transitions (CapCut-style)',
+        },
+      },
+      {
+        label: {
+          id: 'Integrasi Portal Induk media.vz.gay',
+          en: 'Integration with media.vz.gay Central Portal',
+        },
+        value: {
+          id: 'Terhubung langsung ke media.vz.gay sebagai portal manajemen aset, pustaka font/elemen, penyimpanan cloud & optimasi format WebP/AVIF/HLS',
+          en: 'Directly connected to media.vz.gay as the central asset portal, stock/font library, cloud project storage & WebP/AVIF/HLS optimizer',
+        },
+      },
+      {
+        label: {
+          id: 'Publikasi 1-Klik ke photo.vz.gay & video.vz.gay',
+          en: '1-Click Publishing to photo.vz.gay & video.vz.gay',
+        },
+        value: {
+          id: 'Ekspor karya foto/desain langsung tayang di photo.vz.gay · Render proyek video langsung dipublikasikan ke kanal video.vz.gay',
+          en: 'Publish finished photos/graphics directly to photo.vz.gay · Export rendered video timelines straight to video.vz.gay channels',
+        },
+      },
+    ],
+  },
+  {
+    id: 'unify',
+    primaryDomain: 'unify.vz.gay',
+    internalRoute: '/unify',
+    category: 'system_community',
+    secondaryCategories: ['web_business', 'productivity'],
+    status: 'coming_soon',
+    iconName: 'crown',
+    name: {
+      id: 'VZ Unify',
+      en: 'VZ Unify',
+    },
+    shortType: {
+      id: 'Langganan All-in-One 12 Tier (6 Sunda · 3 Edu · 3 Organisasi) + Affiliate & Waiting List (Tab Pricing /unify)',
+      en: 'All-in-One 12-Tier Subscription Hub (6 Sunda · 3 Edu · 3 Org) + Affiliate & Waiting List (Pricing Tab /unify)',
+    },
+    description: {
+      id: '[SEGERA HADIR — HARGA RENCANA] Pusat manajemen langganan all-in-one di unify.vz.gay (tab atas "Pricing" /unify, ala Google One & Meta One) yang menyatukan 60+ web app ekosistem vz.gay ke dalam 3 kategori paket (Personal 6 Tier Bahasa Sunda: VZ Haratis Rp 0 s.d. VZ Badag Pisan Rp 149.000/bln; Sekolah & Kampus VZ Edu 3 Tier: Rp 249.000 s.d. Rp 1.499.000/bln; Organisasi & Bisnis 3 Tier: VZ Organisasi Rp 199.000, VZ Tim Bisnis Rp 79.000/kursi, VZ Korporat mulai Rp 1.999.000/bln), lengkap dengan Program Affiliate "Buy 1 Get 1 for 1 Week in 1 Month" serta formulir Waiting List resmi yang terhubung langsung ke support.vz.gay.',
+      en: '[COMING SOON — PLANNED PRICING] Unified all-in-one subscription hub at unify.vz.gay (top "Pricing" tab /unify, modeled after Google One & Meta One) bundling 60+ vz.gay web apps across 3 plan categories (Personal 6 Sundanese Tiers: VZ Haratis IDR 0 to VZ Badag Pisan IDR 149K/mo; Schools & Campuses VZ Edu 3 Tiers: IDR 249K to IDR 1.499M/mo; Organizations & Business 3 Tiers: VZ NGO IDR 199K, VZ Business Team IDR 79K/seat, VZ Corporate from IDR 1.999M/mo), paired with the "Buy 1 Get 1 for 1 Week in 1 Month" Affiliate Program and an official Waiting List form connected directly to support.vz.gay.',
+    },
+    clientDomainPatterns: [
+      'unify.vz.gay',
+      'vz.gay/unify',
+      'pay.vz.gay (In Dev · QRIS Billing)',
+      'support.vz.gay (Waiting List API)',
+      'myaccount.vz.gay',
+      'accounts.vz.gay',
+    ],
+    architectureNotes: {
+      id: 'STATUS: SEGERA HADIR (COMING SOON) & pay.vz.gay DALAM PENGEMBANGAN — seluruh harga pada halaman /unify merupakan Harga Rencana (belum dapat di-order/checkout langsung). Mendukung siklus Bulanan maupun Tahunan (Hemat 2 Bulan / bayar 10 bulan untuk 12 bulan via QRIS pay.vz.gay tanpa kartu kredit), opsi domain netral institusi (*.orgz.top, wiyataxlms.orgz.top, *.isnu.me, .sch.id/.ac.id), Program Affiliate (gratis +7 hari paket yang sama untuk referral pertama mingguan pada paket Personal/Organisasi maks. 2 user/bulan non-stacking, atau konversi otomatis ke Kredit Affiliate: Personal 5%, Edu 2,5% langsung sejak orang pertama, Organisasi 10% yang dapat ditukar menjadi Credit Cloud, tabungan langganan, atau koin diskon jajanserver.com ala GoPay Coins), serta pendaftaran Waiting List yang mengirimkan tiket otomatis ke POST https://support.vz.gay/api/public/tickets.',
+      en: 'STATUS: COMING SOON & pay.vz.gay IN DEVELOPMENT — all prices on /unify represent Planned Pricing (not yet open for direct checkout). Features Monthly and Annual billing (Save 2 Months / pay 10 months for 12 via QRIS on pay.vz.gay without credit cards), neutral institutional domain options (*.orgz.top, wiyataxlms.orgz.top, *.isnu.me, .sch.id/.ac.id), the VZ Unify Affiliate Program (+7 days free same-plan subscription for the 1st weekly referral on Personal/Organization plans up to max 2 users/month non-stacking, or automatic conversion into Affiliate Credit: Personal 5%, Edu 2.5% from referral #1, Organization 10% redeemable for Cloud Credit, subscription balance, or GoPay-Coins-style discounts on jajanserver.com), plus live Waiting List submission integrated with POST https://support.vz.gay/api/public/tickets.',
+    },
+    highlights: [
+      {
+        label: {
+          id: '6 Tier Personal Bahasa Sunda (Rp 0 – Rp 149.000/bln · Tahunan Hemat 2 Bulan)',
+          en: '6 Sundanese Personal Tiers (IDR 0 – IDR 149K/mo · Annual Saves 2 Months)',
+        },
+        value: {
+          id: 'VZ Haratis (Rp 0) · VZ Leutik Teuing (Rp 9rb) · VZ Leutik (Rp 25rb) · VZ Sedeng (Rp 49rb · Rekomendasi) · VZ Badag (Rp 99rb) · VZ Badag Pisan (Rp 149rb)',
+          en: 'VZ Haratis (IDR 0) · VZ Leutik Teuing (IDR 9K) · VZ Leutik (IDR 25K) · VZ Sedeng (IDR 49K · Recommended) · VZ Badag (IDR 99K) · VZ Badag Pisan (IDR 149K)',
+        },
+      },
+      {
+        label: {
+          id: '3 Tier Sekolah & Kampus (VZ Edu) + 3 Tier Organisasi & Bisnis',
+          en: '3 School & Campus Tiers (VZ Edu) + 3 Organization & Business Tiers',
+        },
+        value: {
+          id: 'VZ Edu Rintisan (Rp 249rb) · Sekolah (Rp 599rb) · Kampus + OJS 3.6 (Rp 1,499 jt) | VZ Organisasi/NGO (Rp 199rb) · Tim Bisnis (Rp 79rb/anggota) · Korporat (Mulai Rp 1,999 jt)',
+          en: 'VZ Edu Starter (IDR 249K) · School (IDR 599K) · Campus + OJS 3.6 (IDR 1.499M) | VZ NGO (IDR 199K) · Business Team (IDR 79K/member) · Corporate (From IDR 1.999M)',
+        },
+      },
+      {
+        label: {
+          id: 'Program Affiliate "Buy 1 Get 1 (1 Minggu)" & Waiting List support.vz.gay',
+          en: '"Buy 1 Get 1 (1 Week)" Affiliate Program & support.vz.gay Waiting List',
+        },
+        value: {
+          id: 'Gratis +7 hari plan sama (Personal/Org, maks 2 user/bln non-stacking) · Kredit Affiliate 5% Personal / 2,5% Edu / 10% Org (tukar Credit Cloud, tabungan langganan & koin diskon jajanserver.com) · Waiting List resmi via tiket support.vz.gay',
+          en: 'Free +7 days same plan (Personal/Org, max 2 users/mo non-stacking) · Affiliate Credit 5% Personal / 2.5% Edu / 10% Org (redeem for Cloud Credit, sub savings & jajanserver.com coins) · Official Waiting List via support.vz.gay tickets',
+        },
+      },
+    ],
   },
   {
     id: 'profile',
@@ -3310,14 +3733,70 @@ export const CLIENT_DOMAIN_MATRIX = [
       'dev.vz.gay documents platform.vz.gay APIs (OpenAPI/JSON, Auth0, Webhooks) & connects to developer community at community.dev.vz.gay',
   },
   {
-    service: 'science.vz.gay / knowledge.vz.gay (Segera Hadir)',
-    roleId: 'Pusat Pengetahuan: Jurnal, Kelas Menulis, Buku, Komik & Manga (VZ Edu)',
-    roleEn: 'Knowledge Hub: Journals, Writing Classes, Books, Comics & Manga (VZ Edu)',
-    patterns: ['science.vz.gay', 'knowledge.vz.gay (Alias / Parked)'],
+    service: 'journal.vz.gay / jurnal.vz.gay / ojs.journal.vz.gay (Live)',
+    roleId: 'Penerbitan Jurnal Hybrid Serverless, Open DOI & Mesin OJS 3.6',
+    roleEn: 'Hybrid Serverless Journal Portal, Open DOI & OJS 3.6 Engine',
+    patterns: [
+      'journal.vz.gay (Portal & AI Studio)',
+      'jurnal.vz.gay (Alias ID)',
+      'ojs.journal.vz.gay (OJS 3.6 + FrankenPHP)',
+      'ojs.jurnal.vz.gay (301 ke ojs.journal.vz.gay)',
+    ],
     routingNoteId:
-      '301 knowledge.vz.gay ke science.vz.gay · Bagian dari payung VZ Edu yang terhubung ke journal.vz.gay, books.vz.gay & library.vz.gay',
+      'Aktif (HTTPS 200) — Portal vinext + D1 + Workers AI (/matrix, /precheck, /cfp, /shelf) & Cloudflare Containers FrankenPHP OJS 3.6 + Hyperdrive MySQL + R2 vzr2://',
     routingNoteEn:
-      '301 knowledge.vz.gay to science.vz.gay · Part of VZ Edu umbrella connected with journal.vz.gay, books.vz.gay & library.vz.gay',
+      'Live (HTTPS 200) — vinext + D1 + Workers AI portal (/matrix, /precheck, /cfp, /shelf) & scale-to-zero FrankenPHP OJS 3.6 container + Hyperdrive MySQL + vzr2:// R2',
+  },
+  {
+    service: 'library.vz.gay / books / comic / manga / science (Live)',
+    roleId: 'Perpustakaan Digital Lintas Format & Klaster 5-Database D1',
+    roleEn: 'Multi-Format Digital Library & 5-Database D1 Cluster',
+    patterns: [
+      'library.vz.gay (LIBRARY_DB)',
+      'books.vz.gay (DB_BOOKS)',
+      'comic.vz.gay (DB_COMIC)',
+      'manga.vz.gay (DB_MANGA)',
+      'science.vz.gay / knowledge.vz.gay (DB_SCIENCE)',
+    ],
+    routingNoteId:
+      'Aktif (HTTPS 200 di seluruh 6 domain) — 1 Worker 5-DB Cloudflare D1 modular (nabhan-rp/vzlibrary) terhubung ke VZ Desk, VZ Builder, imy.li & payung VZ Edu',
+    routingNoteEn:
+      'Live (HTTPS 200 across all 6 domains) — 1-Worker 5-DB modular Cloudflare D1 cluster (nabhan-rp/vzlibrary) bound to VZ Desk, VZ Builder, imy.li & VZ Edu',
+  },
+  {
+    service: 'shares.vz.gay / share.vz.gay (In Dev)',
+    roleId: 'Multi-Mirror File Sharing & Pemeriksa Tautan Cron Otomatis',
+    roleEn: 'Multi-Mirror Public File Sharing & Cron Link-Health Checker',
+    patterns: ['shares.vz.gay', 'share.vz.gay (301 Alias)'],
+    routingNoteId:
+      '301 share.vz.gay ke shares.vz.gay · Distribusi file ke puluhan–ratusan endpoint publik + cron job pendeteksi tautan mati',
+    routingNoteEn:
+      '301 share.vz.gay to shares.vz.gay · Mirrors files across dozens–hundreds of public endpoints + scheduled cron dead-link checks',
+  },
+  {
+    service: 'unify.vz.gay (Segera Hadir · Tab Pricing /unify)',
+    roleId: 'Langganan All-in-One 12 Tier (Personal Sunda · Edu · Organisasi) + Affiliate & Waiting List',
+    roleEn: 'All-in-One 12-Tier Subscription Hub (Personal Sunda · Edu · Organization) + Affiliate & Waiting List',
+    patterns: ['unify.vz.gay', 'vz.gay/unify', 'pay.vz.gay (In Dev)', 'support.vz.gay (Waitlist Tiket)'],
+    routingNoteId:
+      'Harga Rencana (pay.vz.gay In Dev) · 6 Tier Personal Sunda (Rp 0–149rb), 3 Tier Edu (Rp 249rb–1,499jt), 3 Tier Organisasi + Affiliate Buy 1 Get 1 (1 Minggu) & Waiting List via support.vz.gay',
+    routingNoteEn:
+      'Planned Pricing (pay.vz.gay In Dev) · 6 Sunda Personal tiers (IDR 0–149K), 3 Edu tiers (IDR 249K–1.499M), 3 Org tiers + Buy 1 Get 1 (1 Week) Affiliate & support.vz.gay Waiting List',
+  },
+  {
+    service: 'studio.vz.gay / media / photo / video (Segera Hadir)',
+    roleId: 'Studio Editing Foto, Desain & Video Online',
+    roleEn: 'Online Photo, Graphic Design & Video Editing Studio',
+    patterns: [
+      'studio.vz.gay (Editor Online)',
+      'media.vz.gay (Portal Media Induk)',
+      'photo.vz.gay (Publikasi Foto)',
+      'video.vz.gay (Publikasi Video)',
+    ],
+    routingNoteId:
+      'Segera Hadir — Studio editing foto & video (ala Photoshop Online, Canva, CapCut) dengan portal media.vz.gay & publikasi ke photo/video.vz.gay',
+    routingNoteEn:
+      'Coming Soon — Browser photo & video studio (Photoshop Online, Canva, CapCut style) paired with media.vz.gay portal & photo/video.vz.gay publishing',
   },
   {
     service: 'news.vz.gay / berita.vz.gay (Segera Hadir)',

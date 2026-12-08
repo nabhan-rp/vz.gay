@@ -1,7 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { DirectoryFilter } from '../components/ServiceDirectory';
 
-export type RouteView = 'home' | 'services' | 'desk' | 'edu' | 'live_domains' | 'about' | 'legal';
+export type RouteView =
+  | 'home'
+  | 'services'
+  | 'desk'
+  | 'edu'
+  | 'unify'
+  | 'live_domains'
+  | 'about'
+  | 'legal';
 export type LegalTab = 'terms' | 'privacy' | 'abuse';
 
 export interface ParsedRoute {
@@ -14,6 +22,10 @@ export interface ParsedRoute {
 const SLUG_TO_FILTER: Record<string, DirectoryFilter> = {
   all: 'all',
   live: 'live',
+  upcoming: 'upcoming',
+  'coming-soon': 'upcoming',
+  development: 'upcoming',
+  roadmap: 'upcoming',
   productivity: 'productivity',
   web: 'web_business',
   web_business: 'web_business',
@@ -30,6 +42,7 @@ const SLUG_TO_FILTER: Record<string, DirectoryFilter> = {
 const FILTER_TO_PATH: Record<DirectoryFilter, string> = {
   all: '/services',
   live: '/services/live',
+  upcoming: '/services/upcoming',
   productivity: '/services/productivity',
   web_business: '/services/web',
   developer_cloud: '/services/cloud',
@@ -59,6 +72,10 @@ export function parsePathname(rawPathname: string): ParsedRoute {
 
   if (clean === '/edu' || clean === '/vz-edu' || clean === '/wiyatax') {
     return { view: 'edu', filter: 'all', legalTab: 'terms', pathname: '/edu' };
+  }
+
+  if (clean === '/unify' || clean === '/vz-unify' || clean === '/pricing') {
+    return { view: 'unify', filter: 'all', legalTab: 'terms', pathname: '/unify' };
   }
 
   if (clean === '/live-domains' || clean === '/live' || clean === '/domains') {

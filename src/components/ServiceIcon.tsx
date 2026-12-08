@@ -17,6 +17,7 @@ import {
   Compass,
   Contact,
   CreditCard,
+  Crown,
   Database,
   EyeOff,
   Feather,
@@ -51,6 +52,7 @@ import {
   Presentation,
   Search,
   Server,
+  Share2,
   ShieldAlert,
   Smile,
   Sparkles,
@@ -64,6 +66,7 @@ import {
   Users,
   Utensils,
   Video,
+  Wand2,
   Webhook,
   Wrench,
 } from 'lucide-react';
@@ -210,5 +213,11 @@ export function ServiceIcon({ name, className = 'w-5 h-5' }: ServiceIconProps) {
       return <Baby className={className} />;
     case 'trophy':
       return <Trophy className={className} />;
+    case 'share-2':
+      return <Share2 className={className} />;
+    case 'crown':
+      return <Crown className={className} />;
+    case 'wand-2':
+      return <Wand2 className={className} />;
   }
 }
