@@ -22,6 +22,7 @@ const DIRECTORY_PAGINATION_COPY = {
     items: 'layanan',
     page: 'Halaman',
     perPage: 'Per halaman:',
+    all: 'All',
     prev: 'Sebelumnya',
     next: 'Berikutnya',
   },
@@ -31,6 +32,7 @@ const DIRECTORY_PAGINATION_COPY = {
     items: 'services',
     page: 'Page',
     perPage: 'Per page:',
+    all: 'All',
     prev: 'Prev',
     next: 'Next',
   },
@@ -48,7 +50,7 @@ export function ServiceDirectory({
   const p = DIRECTORY_PAGINATION_COPY[lang];
 
   const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState<9 | 12 | 18>(9);
+  const [pageSize, setPageSize] = useState<9 | 12 | 18 | 'all'>(9);
 
   const filterTabs: { id: DirectoryFilter; label: string }[] = [
     { id: 'all', label: t.tabs.all },
@@ -98,12 +100,16 @@ export function ServiceDirectory({
   });
 
   const totalCount = filteredServices.length;
-  const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+  const effectivePageSize = pageSize === 'all' ? Math.max(1, totalCount) : pageSize;
+  const totalPages = pageSize === 'all' ? 1 : Math.max(1, Math.ceil(totalCount / effectivePageSize));
   const safePage = Math.min(currentPage, totalPages);
-  const startIndex = (safePage - 1) * pageSize;
-  const paginatedServices = filteredServices.slice(startIndex, startIndex + pageSize);
+  const startIndex = pageSize === 'all' ? 0 : (safePage - 1) * effectivePageSize;
+  const paginatedServices =
+    pageSize === 'all'
+      ? filteredServices
+      : filteredServices.slice(startIndex, startIndex + effectivePageSize);
   const rangeStart = totalCount === 0 ? 0 : startIndex + 1;
-  const rangeEnd = Math.min(totalCount, startIndex + pageSize);
+  const rangeEnd = pageSize === 'all' ? totalCount : Math.min(totalCount, startIndex + effectivePageSize);
 
   return (
     <section id="services" className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-14">
@@ -201,7 +207,7 @@ export function ServiceDirectory({
 
             <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#151922] border border-slate-200/80 dark:border-[#232732] text-xs">
               <span className="px-2 text-slate-500 dark:text-slate-400">{p.perPage}</span>
-              {([9, 12, 18] as const).map((size) => (
+              {([9, 12, 18, 'all'] as const).map((size) => (
                 <button
                   key={size}
                   type="button"
@@ -215,7 +221,7 @@ export function ServiceDirectory({
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
-                  {size}
+                  {size === 'all' ? p.all : size}
                 </button>
               ))}
             </div>
@@ -501,6 +507,17 @@ export function ServiceDirectory({
                 >
                   <span>{p.next}</span>
                   <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPageSize('all');
+                    setCurrentPage(1);
+                  }}
+                  className="min-w-[40px] h-8 px-2.5 font-mono text-xs font-semibold rounded-lg border transition-colors cursor-pointer bg-white dark:bg-[#13161C] border-slate-200 dark:border-[#232732] text-slate-700 dark:text-slate-200 hover:border-blue-500/60"
+                >
+                  {p.all}
                 </button>
               </div>
             </div>

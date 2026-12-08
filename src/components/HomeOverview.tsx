@@ -89,6 +89,7 @@ const HOME_COPY = {
       items: 'layanan aktif',
       page: 'Halaman',
       perPage: 'Per halaman:',
+      all: 'All',
       prev: 'Sebelumnya',
       next: 'Berikutnya',
     },
@@ -149,6 +150,7 @@ const HOME_COPY = {
       items: 'live services',
       page: 'Page',
       perPage: 'Per page:',
+      all: 'All',
       prev: 'Prev',
       next: 'Next',
     },
@@ -166,7 +168,7 @@ export function HomeOverview({
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const [livePage, setLivePage] = useState(1);
-  const [livePageSize, setLivePageSize] = useState<6 | 9 | 12>(6);
+  const [livePageSize, setLivePageSize] = useState<6 | 9 | 12 | 'all'>(6);
 
   const handleRouteClick = (e: MouseEvent<HTMLAnchorElement>, path: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
@@ -178,15 +180,22 @@ export function HomeOverview({
 
   const liveServices = VZ_SERVICES.filter((svc) => svc.status === 'live');
   const totalLiveCount = liveServices.length;
-  const totalLivePages = Math.max(1, Math.ceil(totalLiveCount / livePageSize));
+  const effectiveLivePageSize =
+    livePageSize === 'all' ? Math.max(1, totalLiveCount) : livePageSize;
+  const totalLivePages =
+    livePageSize === 'all' ? 1 : Math.max(1, Math.ceil(totalLiveCount / effectiveLivePageSize));
   const safeLivePage = Math.min(livePage, totalLivePages);
-  const liveStartIndex = (safeLivePage - 1) * livePageSize;
-  const paginatedLiveServices = liveServices.slice(
-    liveStartIndex,
-    liveStartIndex + livePageSize
-  );
+  const liveStartIndex =
+    livePageSize === 'all' ? 0 : (safeLivePage - 1) * effectiveLivePageSize;
+  const paginatedLiveServices =
+    livePageSize === 'all'
+      ? liveServices
+      : liveServices.slice(liveStartIndex, liveStartIndex + effectiveLivePageSize);
   const liveRangeStart = totalLiveCount === 0 ? 0 : liveStartIndex + 1;
-  const liveRangeEnd = Math.min(totalLiveCount, liveStartIndex + livePageSize);
+  const liveRangeEnd =
+    livePageSize === 'all'
+      ? totalLiveCount
+      : Math.min(totalLiveCount, liveStartIndex + effectiveLivePageSize);
 
   const allSearchableServices: VzService[] = [
     ...VZ_SERVICES,
@@ -411,10 +420,10 @@ export function HomeOverview({
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t.liveSubtitle}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            {/* Page Size Switcher (6 / 9 / 12) */}
+            {/* Page Size Switcher (6 / 9 / 12 / All) */}
             <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#151922] border border-slate-200/80 dark:border-[#232732] text-xs">
               <span className="px-2 text-slate-500 dark:text-slate-400">{t.pagination.perPage}</span>
-              {([6, 9, 12] as const).map((size) => (
+              {([6, 9, 12, 'all'] as const).map((size) => (
                 <button
                   key={size}
                   type="button"
@@ -428,7 +437,7 @@ export function HomeOverview({
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
-                  {size}
+                  {size === 'all' ? t.pagination.all : size}
                 </button>
               ))}
             </div>
@@ -605,6 +614,17 @@ export function HomeOverview({
               >
                 <span>{t.pagination.next}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setLivePageSize('all');
+                  setLivePage(1);
+                }}
+                className="min-w-[40px] h-8 px-2.5 font-mono text-xs font-semibold rounded-lg border transition-colors cursor-pointer bg-white dark:bg-[#13161C] border-slate-200 dark:border-[#232732] text-slate-700 dark:text-slate-200 hover:border-blue-500/60"
+              >
+                {t.pagination.all}
               </button>
             </div>
           </div>
