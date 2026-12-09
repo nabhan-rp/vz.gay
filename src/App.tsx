@@ -89,8 +89,8 @@ export default function App() {
         : 'vz.gay — Unified Ecosystem Navigation & SaaS Portal';
     let pageDesc =
       lang === 'id'
-        ? 'Portal navigasi utama untuk 63 layanan ekosistem vz.gay: VZ Search, VZ Desk (17 aplikasi), Files, Convert (245 ekstensi), Shares, Mail, RTC (Talk, Room, Cast), Library, Books, Comic, Manga, Science, Journal (OJS 3.6 & AI Studio), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, AI, Support, Menfess, Ads, Green, VZ Edu, VZ Unify (Pricing), VZ Studio, News, Sports, serta Auth0 SSO terpadu.'
-        : 'Unified navigation portal for 63 vz.gay ecosystem services: VZ Search, VZ Desk (17 live apps), Files, Convert (245 extensions), Shares, Mail, RTC (Talk, Room, Cast), Library, Books, Comic, Manga, Science, Journal (OJS 3.6 & AI Studio), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, AI, Support, Menfess, Ads, Green, VZ Edu, VZ Unify (Pricing), VZ Studio, News, Sports, backed by Auth0 SSO.';
+        ? 'Portal navigasi utama untuk 64 layanan ekosistem vz.gay: VZ Search, VZ Desk (17 aplikasi), Files, Convert (245 ekstensi), Shares, Mail, RTC (Talk, Room, Cast), Library, Books, Comic, Manga, Science, Journal (OJS 3.6 & AI Studio), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, Auth, AI, Support, Menfess, Ads, Green, VZ Edu, VZ Unify (Pricing), VZ Studio, News, Sports, serta Auth0 SSO terpadu.'
+        : 'Unified navigation portal for 64 vz.gay ecosystem services: VZ Search, VZ Desk (17 live apps), Files, Convert (245 extensions), Shares, Mail, RTC (Talk, Room, Cast), Library, Books, Comic, Manga, Science, Journal (OJS 3.6 & AI Studio), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, Auth, AI, Support, Menfess, Ads, Green, VZ Edu, VZ Unify (Pricing), VZ Studio, News, Sports, backed by Auth0 SSO.';
 
     if (route.view === 'services') {
       const catLabel = t.directory.tabs[route.filter];

@@ -640,8 +640,8 @@ export function VzUnifySection({
                       </span>
                       <span>
                         {lang === 'id'
-                          ? 'Sekolah, kampus, dan organisasi yang memerlukan domain formal selain .vz.gay dapat menggunakan domain netral ekosistem seperti *.orgz.top, wiyataxlms.orgz.top, *.isnu.me, atau menghubungkan domain resmi .sch.id / .ac.id / .or.id / .co.id milik institusi.'
-                          : 'Schools, universities, and organizations requiring formal domains outside .vz.gay can deploy on neutral ecosystem domains (*.orgz.top, wiyataxlms.orgz.top, *.isnu.me) or bind custom .sch.id / .ac.id / .or.id / .co.id domains.'}
+                          ? 'Sekolah, kampus, dan organisasi yang memerlukan domain formal selain .vz.gay dapat menggunakan domain netral ekosistem seperti *.orgz.top, wiyataxlms.orgz.top, atau menghubungkan domain resmi .sch.id / .ac.id / .or.id / .co.id milik institusi.'
+                          : 'Schools, universities, and organizations requiring formal domains outside .vz.gay can deploy on neutral ecosystem domains (*.orgz.top, wiyataxlms.orgz.top) or bind custom .sch.id / .ac.id / .or.id / .co.id domains.'}
                       </span>
                     </div>
                   </div>

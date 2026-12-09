@@ -83,13 +83,13 @@ export const UNIFY_PLANS: UnifyPlanSpec[] = [
       'Bebas iklan (Ad-Free) di seluruh ekosistem vz.gay',
       'Pemendek link & QR VZ Links (imy.li) tanpa batas',
       'Akses penuh seluruh 17 aplikasi VZ Desk',
-      'Badge pendukung resmi di profil VZ Auth / ISNU'
+      'Badge pendukung resmi di profil VZ Auth (accounts.vz.gay)'
     ],
     featuresEn: [
       'Ad-Free experience across the entire vz.gay ecosystem',
       'Unlimited VZ Links (imy.li) shortlinks & QR codes',
       'Full access to all 17 VZ Desk applications',
-      'Official supporter badge on VZ Auth / ISNU profile'
+      'Official supporter badge on VZ Auth (accounts.vz.gay) profile'
     ]
   },
   {
@@ -408,13 +408,13 @@ export const UNIFY_PLANS: UnifyPlanSpec[] = [
     storageLimitId: '5 TB+ Dedicated Cloud Storage & Multi-Mirror VZ Shares',
     storageLimitEn: '5 TB+ Dedicated Cloud Storage & Multi-Mirror VZ Shares',
     featuresId: [
-      'Lisensi white-label SkripX Marketplace & SSO kustom VZ Auth / ISNU (*.isnu.me / domain korporat)',
+      'Lisensi white-label SkripX Marketplace & SSO kustom VZ Auth (auth.vz.gay / domain korporat)',
       'Kapasitas produksi penuh NurDB Serverless SQL, UNUL Cloud IDE, & VZ Platform API kuota tinggi',
       'Pemantauan infrastruktur VZ Uptime & CDN + bundel VPS / Hosting Advanced Jajan Server (jajanserver.com)',
       'SLA dukungan teknis prioritas VZ Support & Faktur Pajak resmi PT Galbay'
     ],
     featuresEn: [
-      'White-label SkripX Marketplace license & custom VZ Auth / ISNU SSO (*.isnu.me / corporate domain)',
+      'White-label SkripX Marketplace license & custom VZ Auth SSO (auth.vz.gay / corporate domain)',
       'Full production capacity on NurDB Serverless SQL, UNUL Cloud IDE, & high-quota VZ Platform API',
       'VZ Uptime & CDN infrastructure monitoring + bundled Jajan Server (jajanserver.com) Advanced VPS/Hosting',
       'Priority SLA technical support via VZ Support & official PT Galbay Tax Invoice (Faktur Pajak)'

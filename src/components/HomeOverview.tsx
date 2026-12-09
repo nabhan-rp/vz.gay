@@ -48,7 +48,7 @@ const HOME_COPY = {
         path: '/services',
         meta: '/services',
         title: 'Direktori Layanan Ekosistem',
-        desc: 'Telusuri 63 layanan aktif dan terencana lintas 7 kategori termasuk VZ Journal, VZ Library (5-DB), Convert, Shares, Unify & Studio.',
+        desc: 'Telusuri 64 layanan aktif dan terencana lintas 7 kategori termasuk VZ Journal, VZ Library (5-DB), Convert, Shares, Auth, Unify & Studio.',
       },
       {
         path: '/desk',
@@ -109,7 +109,7 @@ const HOME_COPY = {
         path: '/services',
         meta: '/services',
         title: 'Ecosystem Service Directory',
-        desc: 'Browse 63 live and planned services across 7 categories including VZ Journal, VZ Library (5-DB), Convert, Shares, Unify & Studio.',
+        desc: 'Browse 64 live and planned services across 7 categories including VZ Journal, VZ Library (5-DB), Convert, Shares, Auth, Unify & Studio.',
       },
       {
         path: '/desk',

@@ -78,7 +78,8 @@ export type ServiceIconName =
   | 'trophy'
   | 'share-2'
   | 'crown'
-  | 'wand-2';
+  | 'wand-2'
+  | 'key-round';
 
 export interface LiveChildApp {
   name: string;
@@ -1730,6 +1731,70 @@ export const VZ_SERVICES: VzService[] = [
     },
   },
   {
+    id: 'auth',
+    primaryDomain: 'auth.vz.gay',
+    category: 'developer_cloud',
+    secondaryCategories: ['system_community', 'web_business'],
+    status: 'coming_soon',
+    iconName: 'key-round',
+    name: {
+      id: 'VZ Auth',
+      en: 'VZ Auth',
+    },
+    shortType: {
+      id: 'Platform SaaS OAuth 2.0 / OIDC & "Login with VZ" (Segera Hadir)',
+      en: 'OAuth 2.0 / OIDC Identity Provider & "Login with VZ" SaaS (Coming Soon)',
+    },
+    description: {
+      id: '[SEGERA HADIR — BELUM TERSEDIA] Layanan Identity Provider (IdP) OAuth 2.0 & OpenID Connect (OIDC) multi-tenant di auth.vz.gay yang memungkinkan pengembang dan aplikasi bisnis memasang tombol "Login with VZ", manajemen sesi SSO, Passkey (WebAuthn), serta autentikasi pengguna akhir lintas platform secara terpadu.',
+      en: '[COMING SOON — NOT YET AVAILABLE] Multi-tenant OAuth 2.0 & OpenID Connect (OIDC) Identity Provider SaaS at auth.vz.gay enabling developers and business applications to integrate "Login with VZ", unified SSO session management, Passkeys (WebAuthn), and end-user authentication across web and mobile apps.',
+    },
+    clientDomainPatterns: [
+      'auth.vz.gay',
+      'auth.vz.gay/.well-known/openid-configuration',
+      'auth.vz.gay/.well-known/jwks.json',
+      'auth.vz.gay/oauth/authorize',
+      'auth.vz.gay/oauth/token',
+      'auth.vz.gay/oauth/userinfo',
+    ],
+    architectureNotes: {
+      id: 'STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Dirancang sebagai OAuth 2.0 / OIDC Identity Broker bagi developer eksternal maupun aplikasi bisnis (berbeda dengan accounts.vz.gay yang menangani SSO internal ekosistem vz.gay). Mengusung isolasi tenant berbasis Durable Objects SQLite & skema NurDB, penandatanganan token asimetris RS256/ES256 dengan rotasi kunci JWKS, perlindungan PKCE (S256), serta dukungan login Social OAuth dan Passkey/WebAuthn.',
+      en: 'STATUS: COMING SOON (not yet publicly launched). Architected as an OAuth 2.0 / OIDC Identity Broker for third-party developers and B2B/B2C applications (distinct from accounts.vz.gay which handles internal vz.gay ecosystem SSO). Built around per-tenant Durable Objects SQLite & NurDB schemas, asymmetric RS256/ES256 token signing with JWKS rotation, PKCE (S256) enforcement, plus Social OAuth and Passkey/WebAuthn login methods.',
+    },
+    highlights: [
+      {
+        label: {
+          id: 'Standar OAuth 2.0 & OpenID Connect (OIDC) Penuh',
+          en: 'Full OAuth 2.0 & OpenID Connect (OIDC) Compliance',
+        },
+        value: {
+          id: 'Discovery /.well-known/openid-configuration · JWKS RS256/ES256 · Authorization Code + PKCE (S256) · Refresh Token & UserInfo endpoint',
+          en: 'Discovery /.well-known/openid-configuration · RS256/ES256 JWKS · Authorization Code + PKCE (S256) · Refresh Token & UserInfo endpoints',
+        },
+      },
+      {
+        label: {
+          id: 'Tombol "Login with VZ" & Konsol Aplikasi Developer',
+          en: '"Login with VZ" & Developer Application Console',
+        },
+        value: {
+          id: 'Registrasi aplikasi klien (client_id & client_secret), whitelist redirect_uri, layar persetujuan scope, serta dukungan Passkey (WebAuthn)',
+          en: 'Client app registration (client_id & client_secret), redirect_uri whitelisting, scope consent screens, and Passkey (WebAuthn) support',
+        },
+      },
+      {
+        label: {
+          id: 'Isolasi Tenant Edge & Integrasi Ekosistem VZ',
+          en: 'Edge Tenant Isolation & VZ Ecosystem Integration',
+        },
+        value: {
+          id: 'Penyimpanan sesi dan kredensial terisolasi per tenant di atas Durable Objects SQLite / NurDB serta dukungan custom domain organisasi',
+          en: 'Per-tenant isolated credential and session storage backed by Durable Objects SQLite / NurDB with organizational custom domain support',
+        },
+      },
+    ],
+  },
+  {
     id: 'platform',
     primaryDomain: 'platform.vz.gay',
     category: 'developer_cloud',
@@ -2980,8 +3045,8 @@ export const VZ_SERVICES: VzService[] = [
       'accounts.vz.gay',
     ],
     architectureNotes: {
-      id: 'STATUS: SEGERA HADIR (COMING SOON) & pay.vz.gay DALAM PENGEMBANGAN — seluruh harga pada halaman /unify merupakan Harga Rencana (belum dapat di-order/checkout langsung). Mendukung siklus Bulanan maupun Tahunan (Hemat 2 Bulan / bayar 10 bulan untuk 12 bulan via QRIS pay.vz.gay tanpa kartu kredit), opsi domain netral institusi (*.orgz.top, wiyataxlms.orgz.top, *.isnu.me, .sch.id/.ac.id), Program Affiliate (gratis +7 hari paket yang sama untuk referral pertama mingguan pada paket Personal/Organisasi maks. 2 user/bulan non-stacking, atau konversi otomatis ke Kredit Affiliate: Personal 5%, Edu 2,5% langsung sejak orang pertama, Organisasi 10% yang dapat ditukar menjadi Credit Cloud, tabungan langganan, atau koin diskon jajanserver.com ala GoPay Coins), serta pendaftaran Waiting List yang mengirimkan tiket otomatis ke POST https://support.vz.gay/api/public/tickets.',
-      en: 'STATUS: COMING SOON & pay.vz.gay IN DEVELOPMENT — all prices on /unify represent Planned Pricing (not yet open for direct checkout). Features Monthly and Annual billing (Save 2 Months / pay 10 months for 12 via QRIS on pay.vz.gay without credit cards), neutral institutional domain options (*.orgz.top, wiyataxlms.orgz.top, *.isnu.me, .sch.id/.ac.id), the VZ Unify Affiliate Program (+7 days free same-plan subscription for the 1st weekly referral on Personal/Organization plans up to max 2 users/month non-stacking, or automatic conversion into Affiliate Credit: Personal 5%, Edu 2.5% from referral #1, Organization 10% redeemable for Cloud Credit, subscription balance, or GoPay-Coins-style discounts on jajanserver.com), plus live Waiting List submission integrated with POST https://support.vz.gay/api/public/tickets.',
+      id: 'STATUS: SEGERA HADIR (COMING SOON) & pay.vz.gay DALAM PENGEMBANGAN — seluruh harga pada halaman /unify merupakan Harga Rencana (belum dapat di-order/checkout langsung). Mendukung siklus Bulanan maupun Tahunan (Hemat 2 Bulan / bayar 10 bulan untuk 12 bulan via QRIS pay.vz.gay tanpa kartu kredit), opsi domain netral institusi (*.orgz.top, wiyataxlms.orgz.top, .sch.id/.ac.id), Program Affiliate (gratis +7 hari paket yang sama untuk referral pertama mingguan pada paket Personal/Organisasi maks. 2 user/bulan non-stacking, atau konversi otomatis ke Kredit Affiliate: Personal 5%, Edu 2,5% langsung sejak orang pertama, Organisasi 10% yang dapat ditukar menjadi Credit Cloud, tabungan langganan, atau koin diskon jajanserver.com ala GoPay Coins), serta pendaftaran Waiting List yang mengirimkan tiket otomatis ke POST https://support.vz.gay/api/public/tickets.',
+      en: 'STATUS: COMING SOON & pay.vz.gay IN DEVELOPMENT — all prices on /unify represent Planned Pricing (not yet open for direct checkout). Features Monthly and Annual billing (Save 2 Months / pay 10 months for 12 via QRIS on pay.vz.gay without credit cards), neutral institutional domain options (*.orgz.top, wiyataxlms.orgz.top, .sch.id/.ac.id), the VZ Unify Affiliate Program (+7 days free same-plan subscription for the 1st weekly referral on Personal/Organization plans up to max 2 users/month non-stacking, or automatic conversion into Affiliate Credit: Personal 5%, Edu 2.5% from referral #1, Organization 10% redeemable for Cloud Credit, subscription balance, or GoPay-Coins-style discounts on jajanserver.com), plus live Waiting List submission integrated with POST https://support.vz.gay/api/public/tickets.',
     },
     highlights: [
       {
@@ -3772,6 +3837,21 @@ export const CLIENT_DOMAIN_MATRIX = [
       '301 share.vz.gay ke shares.vz.gay · Distribusi file ke puluhan–ratusan endpoint publik + cron job pendeteksi tautan mati',
     routingNoteEn:
       '301 share.vz.gay to shares.vz.gay · Mirrors files across dozens–hundreds of public endpoints + scheduled cron dead-link checks',
+  },
+  {
+    service: 'auth.vz.gay (Segera Hadir)',
+    roleId: 'Platform SaaS OAuth 2.0 / OIDC & "Login with VZ"',
+    roleEn: 'OAuth 2.0 / OIDC Identity Provider & "Login with VZ" SaaS',
+    patterns: [
+      'auth.vz.gay',
+      'auth.vz.gay/.well-known/openid-configuration',
+      'auth.vz.gay/.well-known/jwks.json',
+      'auth.vz.gay/oauth/*',
+    ],
+    routingNoteId:
+      'Segera Hadir — Identity Provider OAuth 2.0 / OIDC B2B & B2C untuk aplikasi pihak ketiga & organisasi (terpisah dari SSO internal accounts.vz.gay)',
+    routingNoteEn:
+      'Coming Soon — B2B & B2C OAuth 2.0 / OIDC Identity Provider for third-party & organizational apps (separate from internal accounts.vz.gay SSO)',
   },
   {
     service: 'unify.vz.gay (Segera Hadir · Tab Pricing /unify)',

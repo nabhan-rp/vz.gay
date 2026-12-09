@@ -32,6 +32,7 @@ import {
   HeartHandshake,
   HeartPulse,
   Image as ImageIcon,
+  KeyRound,
   Layers,
   LayoutGrid,
   Leaf,
@@ -219,5 +220,7 @@ export function ServiceIcon({ name, className = 'w-5 h-5' }: ServiceIconProps) {
       return <Crown className={className} />;
     case 'wand-2':
       return <Wand2 className={className} />;
+    case 'key-round':
+      return <KeyRound className={className} />;
   }
 }

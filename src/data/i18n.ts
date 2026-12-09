@@ -140,7 +140,7 @@ export const UI_COPY = {
       pageTitle: 'VZ Unify (unify.vz.gay) — Pricing 12 Tier, Program Affiliate & Waiting List',
       sectionTitle: 'VZ Unify — Langganan All-in-One Seluruh Layanan VZ (Harga Rencana)',
       sectionSubtitle:
-        'Satu akun (VZ Auth / ISNU) dan satu paket langganan di unify.vz.gay untuk membuka kuota dan fitur pro di 60+ web app ekosistem vz.gay (ala Google One / Meta One). Catatan: karena unify.vz.gay berstatus Coming Soon dan gerbang pembayaran pay.vz.gay masih dalam pengembangan (In Development), seluruh harga di bawah ini adalah Harga Rencana dan belum dapat di-checkout langsung—namun Anda sudah dapat mencoba simulator Affiliate serta mendaftar Waiting List resmi yang otomatis tercatat ke support.vz.gay.',
+        'Satu akun (VZ Auth / Auth0 SSO) dan satu paket langganan di unify.vz.gay untuk membuka kuota dan fitur pro di 60+ web app ekosistem vz.gay (ala Google One / Meta One). Catatan: karena unify.vz.gay berstatus Coming Soon dan gerbang pembayaran pay.vz.gay masih dalam pengembangan (In Development), seluruh harga di bawah ini adalah Harga Rencana dan belum dapat di-checkout langsung—namun Anda sudah dapat mencoba simulator Affiliate serta mendaftar Waiting List resmi yang otomatis tercatat ke support.vz.gay.',
       inspectBlueprint: 'Rincian Arsitektur VZ Unify',
       openMyAccount: 'Kelola Akun SSO (myaccount.vz.gay)',
       joinWaitlistCta: 'Daftar Waiting List & Affiliate',
@@ -154,7 +154,7 @@ export const UI_COPY = {
       ],
       pillarsHeading: 'Layanan Ekosistem yang Disatukan dalam VZ Unify',
       pillarsSubtitle:
-        'Satu keanggotaan di unify.vz.gay otomatis tersinkronisasi melalui token Auth0 SSO / ISNU ke seluruh vertikal layanan di bawah ini tanpa tagihan terpisah per subdomain:',
+        'Satu keanggotaan di unify.vz.gay otomatis tersinkronisasi melalui token Auth0 SSO / VZ Auth ke seluruh vertikal layanan di bawah ini tanpa tagihan terpisah per subdomain:',
       pillars: [
         {
           title: 'Produktivitas, Konversi 768 MB & Multi-Mirror Shares',
@@ -416,7 +416,7 @@ export const UI_COPY = {
       pageTitle: 'VZ Unify (unify.vz.gay) — 12-Tier Pricing, Affiliate Program & Waiting List',
       sectionTitle: 'VZ Unify — All-in-One Subscription for Every VZ Service (Planned Pricing)',
       sectionSubtitle:
-        'One unified identity (VZ Auth / ISNU) and one membership at unify.vz.gay to unlock pooled quotas and pro capabilities across 60+ vz.gay web applications (Google One / Meta One model). Note: because unify.vz.gay is Coming Soon and pay.vz.gay is still under active development, all prices shown below are Planned Pricing and cannot be ordered directly yet—however, you can test the interactive Affiliate rule simulator and join the official Waiting List backed directly by support.vz.gay.',
+        'One unified identity (VZ Auth / Auth0 SSO) and one membership at unify.vz.gay to unlock pooled quotas and pro capabilities across 60+ vz.gay web applications (Google One / Meta One model). Note: because unify.vz.gay is Coming Soon and pay.vz.gay is still under active development, all prices shown below are Planned Pricing and cannot be ordered directly yet—however, you can test the interactive Affiliate rule simulator and join the official Waiting List backed directly by support.vz.gay.',
       inspectBlueprint: 'Inspect VZ Unify Architecture',
       openMyAccount: 'Manage SSO Account (myaccount.vz.gay)',
       joinWaitlistCta: 'Join Waiting List & Affiliate',
@@ -430,7 +430,7 @@ export const UI_COPY = {
       ],
       pillarsHeading: 'Ecosystem Verticals United Under VZ Unify',
       pillarsSubtitle:
-        'A single membership at unify.vz.gay automatically syncs via Auth0 SSO / ISNU token claims across every ecosystem vertical below without separate per-app bills:',
+        'A single membership at unify.vz.gay automatically syncs via Auth0 SSO / VZ Auth token claims across every ecosystem vertical below without separate per-app bills:',
       pillars: [
         {
           title: 'Productivity, 768 MB Conversion & Multi-Mirror Shares',
