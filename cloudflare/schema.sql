@@ -33,3 +33,34 @@ CREATE TABLE IF NOT EXISTS redirect_rules (
 INSERT OR REPLACE INTO redirect_rules (id, source_host, target_url, status_code, service_id) VALUES
   ('redir-kaca-blog', 'kaca.blog', 'https://go-blog.vz.gay', 301, 'go-blog');
 
+-- Portal User Bookmarks (Favorite Services) supporting Akun VZ sub, legacy sub, and email lookup
+CREATE TABLE IF NOT EXISTS user_bookmarks (
+  id TEXT PRIMARY KEY,
+  user_sub TEXT NOT NULL,
+  legacy_auth0_sub TEXT DEFAULT NULL,
+  user_email TEXT DEFAULT NULL,
+  service_id TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE(user_sub, service_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_user_bookmarks_sub ON user_bookmarks(user_sub);
+CREATE INDEX IF NOT EXISTS idx_user_bookmarks_legacy_sub ON user_bookmarks(legacy_auth0_sub);
+CREATE INDEX IF NOT EXISTS idx_user_bookmarks_email ON user_bookmarks(LOWER(user_email));
+
+-- Portal User Preferences (Language, Theme, Default Directory Filter)
+CREATE TABLE IF NOT EXISTS user_preferences (
+  user_sub TEXT PRIMARY KEY,
+  legacy_auth0_sub TEXT DEFAULT NULL,
+  user_email TEXT DEFAULT NULL,
+  preferred_lang TEXT DEFAULT 'id',
+  preferred_theme TEXT DEFAULT 'system',
+  default_filter TEXT DEFAULT 'all',
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_user_preferences_legacy_sub ON user_preferences(legacy_auth0_sub);
+CREATE INDEX IF NOT EXISTS idx_user_preferences_email ON user_preferences(LOWER(user_email));
+
+

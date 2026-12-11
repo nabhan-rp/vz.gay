@@ -5,21 +5,29 @@ pages_build_output_dir = "dist"
 
 [vars]
 APP_DOMAIN = "vz.gay"
-AUTH0_DOMAIN = "accounts.vz.gay"
+VZ_OIDC_ISSUER = "https://accounts.vz.gay"
+VZ_OIDC_CLIENT_ID = "vzportal"
+VITE_VZ_OIDC_ISSUER = "https://accounts.vz.gay"
+VITE_VZ_OIDC_CLIENT_ID = "vzportal"
+VITE_VZ_OIDC_REDIRECT_URI = "https://vz.gay/auth/callback"
+VITE_ACCOUNT_PORTAL_URL = "https://myaccount.vz.gay"
 ACCOUNT_DASHBOARD_URL = "https://myaccount.vz.gay"
 SPONSOR_DOMAIN = "jajanserver.com"
 VITE_SUPPORT_API_URL = "https://support.vz.gay"
 VITE_SUPPORT_TURNSTILE_SITE_KEY = "0x4AAAAAAGWaOorjmzmCqhEP"
 
-# Catatan Arsitektur:
-# 1. Tiket laporan Abuse/DMCA dari /legal/abuse dikirim langsung ke Cloudflare Worker terpisah
-#    di support.vz.gay (POST /api/public/tickets) yang memiliki database D1 tersendiri (SUPPORT_DB / vz_support_db).
-# 2. Public Site Key Turnstile (0x4AAAAAAGWaOorjmzmCqhEP) sudah disetel sebagai default di kode & [vars].
-#    Secret Key Turnstile (TURNSTILE_SECRET_KEY) HANYA disimpan di secret Worker support.vz.gay.
-# 3. Blok D1, KV, dan R2 di bawah ini HANYA opsional untuk endpoint Pages Functions internal
-#    (/functions/api/services.ts, /functions/api/redirects.ts, /functions/api/assets/*) apabila
-#    suatu saat katalog direktori layanan ingin disajikan dari database edge, bukan dari kode statis.
-#    Biarkan tetap dalam keadaan komentar (commented) jika vz.gay di-deploy sebagai portal statis.
+# Catatan Arsitektur & Secret:
+# 1. Secret INTERNAL_RPC_SECRET (dipakai oleh GET /internal/v1/user-summary untuk Service Binding
+#    dari vzdashboard / myaccount.vz.gay) TIDAK BOLEH ditulis di file ini.
+#    Pasang melalui:
+#      wrangler secret put INTERNAL_RPC_SECRET --name vz-gay
+#    (atau untuk Cloudflare Pages project):
+#      wrangler pages secret put INTERNAL_RPC_SECRET --project-name vz-gay
+# 2. Klien OIDC vzportal adalah Public Client (Authorization Code + PKCE S256) tanpa client_secret di frontend.
+# 3. Tiket laporan Abuse/DMCA dari /legal/abuse & Waiting List /unify dikirim langsung ke support.vz.gay
+#    (POST /api/public/tickets). Public Site Key Turnstile (0x4AAAAAAGWaOorjmzmCqhEP) aman ditaruh di [vars].
+# 4. Aktifkan blok D1 vz_portal_db di bawah ini (isi database_id) agar GET /internal/v1/user-summary
+#    membaca data bookmark & preferensi portal pengguna secara strictly read-only:
 #
 # [[d1_databases]]
 # binding = "DB"
@@ -33,4 +41,5 @@ VITE_SUPPORT_TURNSTILE_SITE_KEY = "0x4AAAAAAGWaOorjmzmCqhEP"
 # [[r2_buckets]]
 # binding = "ASSETS_BUCKET"
 # bucket_name = "vz-gay-assets"
+
 

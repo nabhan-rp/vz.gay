@@ -10,7 +10,10 @@ export const UI_COPY = {
       liveApps: 'Aplikasi Aktif',
       infrastructure: 'Akun & Mitra',
       legal: 'Legal & Abuse',
-      myAccountCta: 'MyAccount',
+      myAccountCta: 'Dashboard',
+      signInCta: 'Masuk',
+      signUpCta: 'Daftar',
+      signOutCta: 'Keluar',
     },
     controls: {
       themeSystem: 'Sistem',
@@ -96,7 +99,7 @@ export const UI_COPY = {
       summaryStrip: [
         { label: 'Status Payung VZ Edu', value: 'edu.vz.gay · Segera Hadir (Belum Tersedia)' },
         { label: 'WiyataxLMS SaaS & Demo', value: 'lms.vz.gay (Segera Hadir) · wiyataxlms.code.vz.gay (Aktif)' },
-        { label: 'Identitas & Tenant Sekolah', value: '*.edu.vz.gay · Auth0 SSO (accounts.vz.gay) & VZ Desk' },
+        { label: 'Identitas & Tenant Sekolah', value: '*.edu.vz.gay · Akun VZ (accounts.vz.gay) & VZ Desk' },
       ],
       spotlightHeading: 'WiyataxLMS di Dalam VZ Edu',
       spotlightSubtitle:
@@ -140,9 +143,9 @@ export const UI_COPY = {
       pageTitle: 'VZ Unify (unify.vz.gay) — Pricing 12 Tier, Program Affiliate & Waiting List',
       sectionTitle: 'VZ Unify — Langganan All-in-One Seluruh Layanan VZ (Harga Rencana)',
       sectionSubtitle:
-        'Satu akun (VZ Auth / Auth0 SSO) dan satu paket langganan di unify.vz.gay untuk membuka kuota dan fitur pro di 60+ web app ekosistem vz.gay (ala Google One / Meta One). Catatan: karena unify.vz.gay berstatus Coming Soon dan gerbang pembayaran pay.vz.gay masih dalam pengembangan (In Development), seluruh harga di bawah ini adalah Harga Rencana dan belum dapat di-checkout langsung—namun Anda sudah dapat mencoba simulator Affiliate serta mendaftar Waiting List resmi yang otomatis tercatat ke support.vz.gay.',
+        'Satu Akun VZ (accounts.vz.gay) dan satu paket langganan di unify.vz.gay untuk membuka kuota dan fitur pro di 60+ web app ekosistem vz.gay (ala Google One / Meta One). Catatan: karena unify.vz.gay berstatus Coming Soon dan gerbang pembayaran pay.vz.gay masih dalam pengembangan (In Development), seluruh harga di bawah ini adalah Harga Rencana dan belum dapat di-checkout langsung—namun Anda sudah dapat mencoba simulator Affiliate serta mendaftar Waiting List resmi yang otomatis tercatat ke support.vz.gay.',
       inspectBlueprint: 'Rincian Arsitektur VZ Unify',
-      openMyAccount: 'Kelola Akun SSO (myaccount.vz.gay)',
+      openMyAccount: 'Kelola Akun VZ (myaccount.vz.gay)',
       joinWaitlistCta: 'Daftar Waiting List & Affiliate',
       plannedNoticeTitle: 'Catatan Status: Harga Rencana (pay.vz.gay Sedang Dikembangkan)',
       plannedNoticeBody:
@@ -154,7 +157,7 @@ export const UI_COPY = {
       ],
       pillarsHeading: 'Layanan Ekosistem yang Disatukan dalam VZ Unify',
       pillarsSubtitle:
-        'Satu keanggotaan di unify.vz.gay otomatis tersinkronisasi melalui token Auth0 SSO / VZ Auth ke seluruh vertikal layanan di bawah ini tanpa tagihan terpisah per subdomain:',
+        'Satu keanggotaan di unify.vz.gay otomatis tersinkronisasi melalui Akun VZ ke seluruh vertikal layanan di bawah ini tanpa tagihan terpisah per subdomain:',
       pillars: [
         {
           title: 'Produktivitas, Konversi 768 MB & Multi-Mirror Shares',
@@ -195,19 +198,19 @@ export const UI_COPY = {
     edgeAndSso: {
       sectionTitle: 'Akun Terpadu & Dukungan Mitra',
       sectionSubtitle:
-        'Masuk langsung melalui myaccount.vz.gay tanpa formulir masuk terpisah di portal utama—satu sistem identitas Auth0 untuk seluruh subdomain vz.gay.',
+        'Masuk atau daftar melalui accounts.vz.gay dan kelola profil serta layanan Anda di myaccount.vz.gay—satu Akun VZ terpadu untuk seluruh subdomain vz.gay.',
       imageAlt: 'Pusat jaringan layanan vz.gay',
       imageCaption: 'Ekosistem Terhubung · Didukung sponsor jajanserver.com',
       cards: [
         {
-          title: 'Autentikasi Tunggal (SSO)',
+          title: 'Masuk & Daftar Akun VZ',
           meta: 'accounts.vz.gay',
-          desc: 'Masuk sekali melalui Auth0 SSO untuk mengakses berbagai layanan dan aplikasi di bawah domain *.vz.gay.',
+          desc: 'Masuk sekali menggunakan Akun VZ untuk mengakses berbagai layanan dan aplikasi di bawah domain *.vz.gay.',
         },
         {
-          title: 'Dasbor Akun Pengguna',
+          title: 'Kelola Akun VZ',
           meta: 'myaccount.vz.gay',
-          desc: 'Pusat pengelolaan profil, preferensi layanan, dan keamanan akun pribadi Anda dalam satu halaman.',
+          desc: 'Pusat pengelolaan profil, layanan favorit, dan keamanan akun pribadi Anda dalam satu halaman.',
         },
         {
           title: 'Privasi & Penyimpanan Ringan',
@@ -249,11 +252,11 @@ export const UI_COPY = {
     },
     adultGate: {
       title: 'Konfirmasi Usia 21+ & Kepatuhan Wilayah',
-      subtitle: 'Layanan 21zone.vz.gay dibatasi khusus pengguna berusia 21 tahun ke atas serta tunduk pada pembatasan IP regional Cloudflare.',
+      subtitle: 'Layanan 21zone.vz.gay dibatasi khusus pengguna berusia 21 tahun ke atas serta tunduk pada pembatasan akses regional.',
       dobLabel: 'Tanggal Lahir Anda (Wajib 21+)',
       dobHelper: 'Tanggal lahir diproses secara lokal di browser untuk memverifikasi kelayakan usia sebelum membuka tautan.',
       acknowledgeLabel:
-        'Saya menyatakan berusia minimal 21 tahun, memahami bahwa akses dapat diblokir otomatis oleh pembatasan IP regional Cloudflare di yurisdiksi tertentu, serta menyetujui kebijakan nol toleransi TLD .gay.',
+        'Saya menyatakan berusia minimal 21 tahun, memahami bahwa akses dapat diblokir otomatis oleh pembatasan wilayah di yurisdiksi tertentu, serta menyetujui kebijakan nol toleransi TLD .gay.',
       verifyAndUnlock: 'Verifikasi Usia 21+',
       openZoneButton: 'Lanjutkan ke 21zone.vz.gay',
       resetVerification: 'Atur Ulang Verifikasi',
@@ -286,7 +289,10 @@ export const UI_COPY = {
       liveApps: 'Live Apps',
       infrastructure: 'Account & Partners',
       legal: 'Legal & Abuse',
-      myAccountCta: 'MyAccount',
+      myAccountCta: 'Dashboard',
+      signInCta: 'Sign In',
+      signUpCta: 'Sign Up',
+      signOutCta: 'Sign Out',
     },
     controls: {
       themeSystem: 'System',
@@ -372,7 +378,7 @@ export const UI_COPY = {
       summaryStrip: [
         { label: 'VZ Edu Umbrella Status', value: 'edu.vz.gay · Coming Soon (Not Yet Available)' },
         { label: 'WiyataxLMS SaaS & Demo', value: 'lms.vz.gay (Coming Soon) · wiyataxlms.code.vz.gay (Live)' },
-        { label: 'Identity & School Tenants', value: '*.edu.vz.gay · Auth0 SSO (accounts.vz.gay) & VZ Desk' },
+        { label: 'Identity & School Tenants', value: '*.edu.vz.gay · Akun VZ (accounts.vz.gay) & VZ Desk' },
       ],
       spotlightHeading: 'WiyataxLMS Inside VZ Edu',
       spotlightSubtitle:
@@ -416,9 +422,9 @@ export const UI_COPY = {
       pageTitle: 'VZ Unify (unify.vz.gay) — 12-Tier Pricing, Affiliate Program & Waiting List',
       sectionTitle: 'VZ Unify — All-in-One Subscription for Every VZ Service (Planned Pricing)',
       sectionSubtitle:
-        'One unified identity (VZ Auth / Auth0 SSO) and one membership at unify.vz.gay to unlock pooled quotas and pro capabilities across 60+ vz.gay web applications (Google One / Meta One model). Note: because unify.vz.gay is Coming Soon and pay.vz.gay is still under active development, all prices shown below are Planned Pricing and cannot be ordered directly yet—however, you can test the interactive Affiliate rule simulator and join the official Waiting List backed directly by support.vz.gay.',
+        'One Akun VZ (accounts.vz.gay) and one membership at unify.vz.gay to unlock pooled quotas and pro capabilities across 60+ vz.gay web applications (Google One / Meta One model). Note: because unify.vz.gay is Coming Soon and pay.vz.gay is still under active development, all prices shown below are Planned Pricing and cannot be ordered directly yet—however, you can test the interactive Affiliate rule simulator and join the official Waiting List backed directly by support.vz.gay.',
       inspectBlueprint: 'Inspect VZ Unify Architecture',
-      openMyAccount: 'Manage SSO Account (myaccount.vz.gay)',
+      openMyAccount: 'Manage VZ Account (myaccount.vz.gay)',
       joinWaitlistCta: 'Join Waiting List & Affiliate',
       plannedNoticeTitle: 'Status Notice: Planned Pricing (pay.vz.gay Under Development)',
       plannedNoticeBody:
@@ -430,7 +436,7 @@ export const UI_COPY = {
       ],
       pillarsHeading: 'Ecosystem Verticals United Under VZ Unify',
       pillarsSubtitle:
-        'A single membership at unify.vz.gay automatically syncs via Auth0 SSO / VZ Auth token claims across every ecosystem vertical below without separate per-app bills:',
+        'A single membership at unify.vz.gay automatically syncs through your Akun VZ across every ecosystem vertical below without separate per-app bills:',
       pillars: [
         {
           title: 'Productivity, 768 MB Conversion & Multi-Mirror Shares',
@@ -471,19 +477,19 @@ export const UI_COPY = {
     edgeAndSso: {
       sectionTitle: 'Unified Account & Ecosystem Partners',
       sectionSubtitle:
-        'Sign in directly via myaccount.vz.gay with zero extra modal walls—one unified Auth0 identity connecting every *.vz.gay subdomain.',
+        'Sign in or register at accounts.vz.gay and manage your profile and services at myaccount.vz.gay—one unified Akun VZ connecting every *.vz.gay subdomain.',
       imageAlt: 'Connected network for vz.gay services',
       imageCaption: 'Connected Ecosystem · Sponsored by jajanserver.com',
       cards: [
         {
-          title: 'Single Sign-On (SSO)',
+          title: 'Sign In & Register (Akun VZ)',
           meta: 'accounts.vz.gay',
-          desc: 'Sign in once via Auth0 SSO to access tools and applications across *.vz.gay subdomains.',
+          desc: 'Sign in once with Akun VZ to access tools and applications across *.vz.gay subdomains.',
         },
         {
-          title: 'User Account Dashboard',
+          title: 'Manage VZ Account',
           meta: 'myaccount.vz.gay',
-          desc: 'Manage your profile, connected services, and personal account settings from one central dashboard.',
+          desc: 'Manage your profile, favorite services, and personal account security from one central dashboard.',
         },
         {
           title: 'Privacy & Lightweight Design',
@@ -525,11 +531,11 @@ export const UI_COPY = {
     },
     adultGate: {
       title: '21+ Age & Regional Compliance Confirmation',
-      subtitle: 'Access to 21zone.vz.gay is strictly limited to users aged 21 and older and subject to Cloudflare regional IP restrictions.',
+      subtitle: 'Access to 21zone.vz.gay is strictly limited to users aged 21 and older and subject to regional access restrictions.',
       dobLabel: 'Your Date of Birth (21+ Required)',
       dobHelper: 'Your date of birth is checked locally in your browser to verify age eligibility before unlocking the link.',
       acknowledgeLabel:
-        'I confirm that I am at least 21 years old, understand that access may be automatically geo-blocked by Cloudflare regional IP restrictions in certain jurisdictions, and agree to the .gay TLD zero-tolerance policy.',
+        'I confirm that I am at least 21 years old, understand that access may be automatically geo-blocked by regional restrictions in certain jurisdictions, and agree to the .gay TLD zero-tolerance policy.',
       verifyAndUnlock: 'Verify Age 21+',
       openZoneButton: 'Continue to 21zone.vz.gay',
       resetVerification: 'Reset Verification',

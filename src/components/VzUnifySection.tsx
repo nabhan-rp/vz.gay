@@ -291,8 +291,8 @@ export function VzUnifySection({
     if (!turnstileToken) {
       setWaitlistError(
         lang === 'id'
-          ? 'Mohon selesaikan verifikasi keamanan Cloudflare Turnstile terlebih dahulu.'
-          : 'Please complete the Cloudflare Turnstile security check before submitting.'
+          ? 'Mohon selesaikan verifikasi keamanan terlebih dahulu.'
+          : 'Please complete the security verification check before submitting.'
       );
       return;
     }
@@ -1310,8 +1310,8 @@ export function VzUnifySection({
                     {turnstileError && (
                       <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">
                         {lang === 'id'
-                          ? 'Widget Turnstile sedang memuat ulang. Pastikan koneksi ke challenges.cloudflare.com tidak diblokir.'
-                          : 'Turnstile security widget could not be initialized. Please ensure challenges.cloudflare.com is reachable.'}
+                          ? 'Widget verifikasi keamanan sedang memuat ulang. Pastikan koneksi internet Anda stabil.'
+                          : 'Security verification widget could not be initialized. Please check your connection and try again.'}
                       </p>
                     )}
                   </div>

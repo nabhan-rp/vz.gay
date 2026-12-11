@@ -5,17 +5,22 @@ import {
   Globe,
   Layers,
   LayoutGrid,
+  LogIn,
+  LogOut,
   Menu,
   Monitor,
   Moon,
   Scale,
   ShieldCheck,
   Sun,
+  UserPlus,
   X,
 } from 'lucide-react';
 import { UI_COPY, type Language } from '../data/i18n';
+import { VZ_ACCOUNT_PORTAL_LINKS } from '../data/services';
 import type { ParsedRoute } from '../hooks/usePathRouter';
 import type { ThemePreference } from '../hooks/useTheme';
+import { useVzAuth } from '../hooks/useVzAuth';
 import type { DirectoryFilter } from './ServiceDirectory';
 
 interface TopBarProps {
@@ -36,8 +41,13 @@ export function TopBar({
   onNavigate,
 }: TopBarProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const { user, isAuthenticated, signOut } = useVzAuth();
   const t = UI_COPY[lang];
   const navCopy = t.nav;
+
+  const userDisplayName =
+    user?.name || user?.preferred_username || user?.email?.split('@')[0] || 'Akun VZ';
+  const userInitial = userDisplayName.trim().charAt(0).toUpperCase() || 'V';
 
   useEffect(() => {
     setDrawerOpen(false);
@@ -119,26 +129,30 @@ export function TopBar({
       ? lang === 'id'
         ? 'Beranda'
         : 'Home'
-      : route.view === 'services'
-        ? navCopy.services
-        : route.view === 'desk'
-          ? navCopy.vzDesk
-          : route.view === 'edu'
-            ? navCopy.vzEdu
-            : route.view === 'unify'
-              ? navCopy.pricing
-              : route.view === 'live_domains'
-                ? navCopy.liveApps
-                : route.view === 'legal'
-                  ? navCopy.legal
-                  : navCopy.infrastructure;
+      : route.view === 'auth_callback'
+        ? lang === 'id'
+          ? 'Masuk Akun VZ'
+          : 'Sign In'
+        : route.view === 'services'
+          ? navCopy.services
+          : route.view === 'desk'
+            ? navCopy.vzDesk
+            : route.view === 'edu'
+              ? navCopy.vzEdu
+              : route.view === 'unify'
+                ? navCopy.pricing
+                : route.view === 'live_domains'
+                  ? navCopy.liveApps
+                  : route.view === 'legal'
+                    ? navCopy.legal
+                    : navCopy.infrastructure;
 
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-[#232732] bg-[#FAFAFA]/95 dark:bg-[#0B0D11]/95 backdrop-blur-md">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3 lg:gap-4">
           {/* Zone 1: Single-line Brand Wordmark (+ Mobile Active Section Indicator) */}
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center gap-2.5 min-w-0 shrink-0">
             <a
               href="/"
               onClick={(e) => handleLinkClick(e, '/')}
@@ -160,7 +174,7 @@ export function TopBar({
           {/* Zone 2: Desktop Primary Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300"
+            className="hidden md:flex items-center gap-3.5 lg:gap-6 xl:gap-7 text-xs lg:text-sm font-medium text-slate-600 dark:text-slate-300 min-w-0"
           >
             {navItems.map((item) => {
               const isActive = route.view === item.view;
@@ -182,17 +196,64 @@ export function TopBar({
             })}
           </nav>
 
-          {/* Zone 3: Direct MyAccount Action + Mobile Hamburger Button */}
-          <div className="flex items-center gap-2 shrink-0">
-            <a
-              href="https://myaccount.vz.gay"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0D11]"
-            >
-              <span>{navCopy.myAccountCta}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+          {/* Zone 3: Akun VZ Sign-In / Signed-In Avatar & Dashboard CTA + Mobile Hamburger Button */}
+          <div className="flex items-center gap-1.5 lg:gap-2 shrink-0">
+            {isAuthenticated && user ? (
+              <>
+                <a
+                  href={VZ_ACCOUNT_PORTAL_LINKS.manageAccount}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={lang === 'id' ? 'Kelola Akun VZ (myaccount.vz.gay)' : 'Manage VZ Account (myaccount.vz.gay)'}
+                  className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 text-xs lg:text-sm font-medium text-slate-800 dark:text-slate-100 bg-slate-100 hover:bg-slate-200 dark:bg-[#171B24] dark:hover:bg-[#202634] border border-slate-200/80 dark:border-[#252A36] rounded-full transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                >
+                  {user.picture ? (
+                    <img
+                      src={user.picture}
+                      alt={userDisplayName}
+                      referrerPolicy="no-referrer"
+                      className="w-6 h-6 rounded-full object-cover"
+                    />
+                  ) : (
+                    <span className="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold inline-flex items-center justify-center">
+                      {userInitial}
+                    </span>
+                  )}
+                  <span className="max-w-[110px] truncate">{userDisplayName}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
+                </a>
+                <button
+                  type="button"
+                  onClick={signOut}
+                  aria-label={navCopy.signOutCta}
+                  title={navCopy.signOutCta}
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-[#252A36] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#1D222F] transition-colors cursor-pointer shrink-0"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
+              </>
+            ) : (
+              <>
+                <a
+                  href={VZ_ACCOUNT_PORTAL_LINKS.login}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden sm:inline-flex items-center gap-1 px-2.5 lg:px-3 py-1.5 lg:py-2 text-xs lg:text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#181C26] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                >
+                  <span>{navCopy.signInCta}</span>
+                </a>
+                <a
+                  href={VZ_ACCOUNT_PORTAL_LINKS.manageAccount}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={lang === 'id' ? 'Kelola Akun VZ (myaccount.vz.gay)' : 'Manage VZ Account (myaccount.vz.gay)'}
+                  className="inline-flex items-center gap-1.5 px-3 lg:px-3.5 py-1.5 lg:py-2 text-xs lg:text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0D11]"
+                >
+                  <span>{navCopy.myAccountCta}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </>
+            )}
 
             <button
               type="button"
@@ -433,17 +494,39 @@ export function TopBar({
               </div>
             </div>
 
-            {/* Direct MyAccount Link in Mobile Drawer */}
-            <div className="mt-6 pt-4 border-t border-slate-200 dark:border-[#232732]">
+            {/* Direct Akun VZ Links in Mobile Drawer */}
+            <div className="mt-6 pt-4 border-t border-slate-200 dark:border-[#232732] space-y-2">
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href={VZ_ACCOUNT_PORTAL_LINKS.login}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setDrawerOpen(false)}
+                  className="py-2 px-3 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-[#171B24] dark:hover:bg-[#202634] rounded-xl transition-colors"
+                >
+                  <LogIn className="w-3.5 h-3.5" />
+                  <span>{navCopy.signInCta}</span>
+                </a>
+                <a
+                  href={VZ_ACCOUNT_PORTAL_LINKS.register}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setDrawerOpen(false)}
+                  className="py-2 px-3 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-[#171B24] dark:hover:bg-[#202634] rounded-xl transition-colors"
+                >
+                  <UserPlus className="w-3.5 h-3.5" />
+                  <span>{navCopy.signUpCta}</span>
+                </a>
+              </div>
               <a
-                href="https://myaccount.vz.gay"
+                href={VZ_ACCOUNT_PORTAL_LINKS.manageAccount}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setDrawerOpen(false)}
                 className="w-full py-2.5 px-4 inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 rounded-xl transition-colors"
               >
                 <ShieldCheck className="w-4 h-4" />
-                <span>myaccount.vz.gay</span>
+                <span>{navCopy.myAccountCta}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>

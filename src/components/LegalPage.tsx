@@ -143,15 +143,15 @@ const LEGAL_COPY = {
     privacySections: [
       {
         heading: '1. Identitas Terpusat (accounts.vz.gay & myaccount.vz.gay)',
-        body: 'Autentikasi lintas layanan menggunakan Auth0 SSO pada accounts.vz.gay dan pengelolaan profil di myaccount.vz.gay. Kami hanya memproses informasi akun minimum (nama pengguna, alamat email, dan preferensi profil) yang diperlukan untuk menjaga sesi aktif antar subdomain.',
+        body: 'Autentikasi lintas layanan menggunakan Akun VZ di accounts.vz.gay dan pengelolaan profil di myaccount.vz.gay. Kami hanya memproses informasi akun minimum (nama pengguna, alamat email, dan preferensi profil) yang diperlukan untuk menjaga sesi aktif antar subdomain.',
       },
       {
         heading: '2. Prinsip Minimasi Data & Penyimpanan Perangkat',
-        body: 'Aplikasi produktivitas VZ Desk mendukung format sumber ringan (.md, .csv, .svg, .typ, .vcf) dan opsi enkripsi offline .enc (MyVault). Email di mail.vz.gay disimpan lokal di perangkat Anda, sementara verifikasi usia 21+ di portal ini diproses secara lokal di browser tanpa mengirim tanggal lahir ke peladen pelacakan iklan.',
+        body: 'Aplikasi produktivitas VZ Desk mendukung format sumber ringan (.md, .csv, .svg, .typ, .vcf) dan opsi enkripsi offline .enc (MyVault). Email di mail.vz.gay disimpan lokal di perangkat Anda, sementara verifikasi usia 21+ di portal ini diproses secara lokal di browser tanpa mengirim tanggal lahir ke layanan pelacakan iklan.',
       },
       {
-        heading: '3. Keamanan Jaringan & Pembatasan IP Regional Cloudflare',
-        body: 'Seluruh lalu lintas domain *.vz.gay dilindungi oleh lapisan keamanan edge Cloudflare untuk mitigasi DDoS, SSL/TLS, dan penegakan pembatasan wilayah IP pada layanan terbatas seperti 21zone.vz.gay sesuai regulasi yurisdiksi setempat.',
+        heading: '3. Keamanan Jaringan & Pembatasan Akses Regional',
+        body: 'Seluruh lalu lintas domain *.vz.gay dilindungi oleh lapisan keamanan jaringan global untuk mitigasi DDoS, enkripsi SSL/TLS, dan penegakan pembatasan wilayah akses pada layanan terbatas seperti 21zone.vz.gay sesuai regulasi yurisdiksi setempat.',
       },
       {
         heading: '4. Hak Akses, Koreksi & Penghapusan Data',
@@ -182,14 +182,14 @@ const LEGAL_COPY = {
         'Jelaskan lokasi konten, dasar kepemilikan hak cipta (untuk DMCA), atau bukti penyalahgunaan secara ringkas...',
       goodFaithLabel:
         'Saya menyatakan dengan itikad baik bahwa informasi dalam laporan ini akurat dan penggunaan materi terlapor tidak diizinkan oleh pemilik hak atau melanggar ketentuan layanan vz.gay.',
-      turnstileLabel: 'Verifikasi Keamanan Cloudflare Turnstile',
-      turnstileMissingKeyTitle: 'Kunci Situs Turnstile Belum Dikonfigurasi',
+      turnstileLabel: 'Verifikasi Keamanan Anti-Bot',
+      turnstileMissingKeyTitle: 'Verifikasi Keamanan Belum Dikonfigurasi',
       turnstileMissingKeyDesc:
-        'Variabel VITE_SUPPORT_TURNSTILE_SITE_KEY belum diatur pada environment ini. Pengiriman langsung ke API tiket dinonaktifkan sementara; Anda tetap dapat mengirim laporan melalui tombol email abuse@vz.gay di bawah.',
+        'Pengiriman langsung ke layanan tiket sedang belum diaktifkan pada lingkungan ini; Anda tetap dapat mengirim laporan melalui tombol email abuse@vz.gay di bawah.',
       turnstileRequiredError:
-        'Selesaikan verifikasi manusia Cloudflare Turnstile terlebih dahulu sebelum mengirim laporan.',
+        'Selesaikan verifikasi keamanan terlebih dahulu sebelum mengirim laporan.',
       turnstileLoadError:
-        'Widget verifikasi Cloudflare Turnstile gagal dimuat. Muat ulang tantangan atau gunakan jalur email abuse@vz.gay.',
+        'Widget verifikasi keamanan gagal dimuat. Muat ulang tantangan atau gunakan jalur email abuse@vz.gay.',
       refreshTurnstile: 'Muat Ulang Verifikasi',
       submitBtn: 'Kirim Laporan & Buat Nomor Tiket',
       submittingBtn: 'Mengirim Laporan ke VZ Support...',
@@ -198,16 +198,16 @@ const LEGAL_COPY = {
       error400:
         'Permintaan ditolak (HTTP 400): Periksa kembali format URL terlapor (harus URL lengkap https:// atau http://), alamat email, dan panjang teks laporan Anda.',
       error403:
-        'Verifikasi keamanan atau izin Origin ditolak (HTTP 403): Tantangan Cloudflare Turnstile tidak valid/kedaluwarsa atau domain pengirim belum diizinkan. Silakan ulangi verifikasi Turnstile.',
+        'Verifikasi keamanan ditolak (HTTP 403): Tantangan keamanan tidak valid atau kedaluwarsa. Silakan ulangi verifikasi keamanan.',
       error413:
-        'Ukuran laporan terlalu besar (HTTP 413): Batas ukuran permintaan Worker adalah 16 KiB (maksimal 10.000 karakter isi laporan). Mohon ringkas rincian laporan Anda lalu kirim kembali.',
+        'Ukuran laporan terlalu besar (HTTP 413): Mohon ringkas rincian laporan Anda (maksimal 10.000 karakter) lalu kirim kembali.',
       error405_415:
-        'Kesalahan konfigurasi protokol/format API (HTTP 405/415): Endpoint hanya menerima metode POST dengan header Content-Type: application/json.',
+        'Terjadi kendala pengiriman formulir (HTTP 405/415). Silakan coba lagi atau kirim melalui email abuse@vz.gay.',
       error503:
-        'Layanan tiket VZ Support sedang belum aktif atau dalam pemeliharaan konfigurasi (HTTP 503). Data formulir Anda tetap tersimpan—coba lagi nanti atau kirim langsung via email abuse@vz.gay.',
+        'Layanan tiket VZ Support sedang dalam pemeliharaan sementara (HTTP 503). Data formulir Anda tetap tersimpan—coba lagi nanti atau kirim langsung via email abuse@vz.gay.',
       errorNetwork:
-        'Tidak dapat terhubung ke server tiket VZ Support saat ini. Isian Anda tidak hilang—silakan coba kirim ulang atau gunakan tombol eskalasi email abuse@vz.gay di bawah.',
-      ticketSuccessTitle: 'Laporan Tercatat di Server — Nomor Referensi Resmi Dibuat',
+        'Tidak dapat terhubung ke layanan tiket VZ Support saat ini. Isian Anda tidak hilang—silakan coba kirim ulang atau gunakan tombol eskalasi email abuse@vz.gay di bawah.',
+      ticketSuccessTitle: 'Laporan Tercatat — Nomor Referensi Resmi Dibuat',
       ticketSuccessDesc:
         'Tiket Anda telah tersimpan di basis data VZ Support. Simpan nomor referensi resmi di bawah ini untuk tindak lanjut bersama tim Trust & Safety.',
       copyTicket: 'Salin ID Tiket',
@@ -248,15 +248,15 @@ const LEGAL_COPY = {
     privacySections: [
       {
         heading: '1. Unified Identity (accounts.vz.gay & myaccount.vz.gay)',
-        body: 'Cross-service authentication uses Auth0 SSO on accounts.vz.gay and profile settings on myaccount.vz.gay. We process only the minimum account metadata (username, email address, and profile settings) required to keep sessions consistent across subdomains.',
+        body: 'Cross-service authentication uses Akun VZ on accounts.vz.gay and profile settings on myaccount.vz.gay. We process only the minimum account metadata (username, email address, and profile settings) required to keep sessions consistent across subdomains.',
       },
       {
         heading: '2. Data Minimization & On-Device Storage',
         body: 'VZ Desk relies on compact plain-text source formats (.md, .csv, .svg, .typ, .vcf) with optional offline .enc encryption (MyVault). Email messages in mail.vz.gay stay on your local device, and 21+ age confirmation on this portal is evaluated locally in your browser without ad-tracking telemetry.',
       },
       {
-        heading: '3. Edge Security & Cloudflare Regional IP Compliance',
-        body: 'Traffic across *.vz.gay is protected by Cloudflare edge security for DDoS mitigation, TLS encryption, and regional IP enforcement on age-restricted zones such as 21zone.vz.gay to respect local laws.',
+        heading: '3. Network Security & Regional Access Compliance',
+        body: 'Traffic across *.vz.gay is protected by global network security for DDoS mitigation, TLS encryption, and regional access enforcement on age-restricted zones such as 21zone.vz.gay to respect local laws.',
       },
       {
         heading: '4. Data Access, Correction & Deletion Rights',
@@ -287,14 +287,14 @@ const LEGAL_COPY = {
         'Describe the offending URL, proof of copyright ownership (for DMCA), or abuse details...',
       goodFaithLabel:
         'I state in good faith that the information provided in this report is accurate and that the reported material is unauthorized or violates vz.gay Terms of Service.',
-      turnstileLabel: 'Cloudflare Turnstile Human Verification',
-      turnstileMissingKeyTitle: 'Turnstile Site Key Not Configured',
+      turnstileLabel: 'Anti-Bot Security Verification',
+      turnstileMissingKeyTitle: 'Security Verification Not Configured',
       turnstileMissingKeyDesc:
-        'VITE_SUPPORT_TURNSTILE_SITE_KEY is not set in this environment. Direct API ticket creation is disabled until configured; you can still send your report via the abuse@vz.gay email fallback below.',
+        'Direct ticket submission is not enabled in this environment yet; you can still send your report via the abuse@vz.gay email fallback below.',
       turnstileRequiredError:
-        'Please complete the Cloudflare Turnstile human verification challenge before submitting.',
+        'Please complete the security verification challenge before submitting.',
       turnstileLoadError:
-        'The Cloudflare Turnstile verification widget failed to load. Please refresh the challenge or use the abuse@vz.gay email fallback.',
+        'The security verification widget failed to load. Please refresh the challenge or use the abuse@vz.gay email fallback.',
       refreshTurnstile: 'Refresh Verification',
       submitBtn: 'Submit Report & Generate Ticket ID',
       submittingBtn: 'Submitting Report to VZ Support...',
@@ -303,15 +303,15 @@ const LEGAL_COPY = {
       error400:
         'Invalid report data (HTTP 400): Please verify that the reported URL is a full https:// or http:// address and all required fields are within length limits.',
       error403:
-        'Human verification or Origin check failed (HTTP 403): The Cloudflare Turnstile token expired/failed or this origin is not yet whitelisted. Please complete the refreshed Turnstile challenge.',
+        'Security verification failed (HTTP 403): The verification challenge expired or could not be validated. Please complete the refreshed verification check.',
       error413:
-        'Report payload too large (HTTP 413): The support Worker enforces a 16 KiB request limit (max 10,000 characters). Please shorten your report details and try again.',
+        'Report payload too large (HTTP 413): Please shorten your report details (max 10,000 characters) and try again.',
       error405_415:
-        'API method or content-type mismatch (HTTP 405/415): The endpoint accepts only POST requests with Content-Type: application/json.',
+        'Submission request could not be processed (HTTP 405/415). Please retry or send directly via abuse@vz.gay.',
       error503:
-        'The VZ Support ticket service is currently unavailable or awaiting backend binding configuration (HTTP 503). Your form input is preserved—retry shortly or send directly via abuse@vz.gay.',
+        'The VZ Support ticket service is temporarily unavailable (HTTP 503). Your form input is preserved—retry shortly or send directly via abuse@vz.gay.',
       errorNetwork:
-        'Could not reach the VZ Support ticket API right now. Your input has been preserved—please retry or use the direct abuse@vz.gay email button below.',
+        'Could not reach the VZ Support ticket service right now. Your input has been preserved—please retry or use the direct abuse@vz.gay email button below.',
       ticketSuccessTitle: 'Report Recorded — Official Ticket Reference Created',
       ticketSuccessDesc:
         'Your report has been saved to the VZ Support database. Keep the reference ID below for Trust & Safety follow-up.',

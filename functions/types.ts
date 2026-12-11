@@ -28,9 +28,11 @@ export interface CloudflareEnv {
   PORTAL_KV?: KVNamespace;
   ASSETS_BUCKET?: R2Bucket;
   APP_DOMAIN?: string;
-  AUTH0_DOMAIN?: string;
+  VZ_OIDC_ISSUER?: string;
+  VZ_OIDC_CLIENT_ID?: string;
   ACCOUNT_DASHBOARD_URL?: string;
   SPONSOR_DOMAIN?: string;
+  INTERNAL_RPC_SECRET?: string;
 }
 
 export interface PagesContext {

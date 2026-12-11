@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react';
 import { UI_COPY, type Language } from '../data/i18n';
+import { VZ_ACCOUNT_PORTAL_LINKS } from '../data/services';
 
 interface FooterProps {
   lang: Language;
@@ -8,6 +9,7 @@ interface FooterProps {
 
 export function Footer({ lang, onNavigate }: FooterProps) {
   const t = UI_COPY[lang].footer;
+  const nav = UI_COPY[lang].nav;
 
   const handleRouteClick = (e: MouseEvent<HTMLAnchorElement>, path: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
@@ -54,12 +56,20 @@ export function Footer({ lang, onNavigate }: FooterProps) {
             {t.abuseLink}
           </a>
           <a
-            href="https://myaccount.vz.gay"
+            href={VZ_ACCOUNT_PORTAL_LINKS.login}
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap"
           >
-            {t.dashboardLink}
+            {nav.signInCta} / {nav.signUpCta}
+          </a>
+          <a
+            href={VZ_ACCOUNT_PORTAL_LINKS.manageAccount}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap"
+          >
+            {nav.myAccountCta}
           </a>
           <a
             href="https://support.vz.gay"

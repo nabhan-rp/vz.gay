@@ -1,6 +1,7 @@
 import { useState, type MouseEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Server } from 'lucide-react';
 import { UI_COPY, type Language } from '../data/i18n';
+import { VZ_ACCOUNT_PORTAL_LINKS } from '../data/services';
 
 interface EdgeAndSsoSectionProps {
   lang: Language;
@@ -83,14 +84,23 @@ export function EdgeAndSsoSection({ lang, onNavigate }: EdgeAndSsoSectionProps) 
                 </div>
 
                 {isSso && (
-                  <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#1E232D] flex items-center justify-between gap-2">
+                  <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#1E232D] flex items-center justify-between gap-3">
                     <a
-                      href="https://accounts.vz.gay"
+                      href={VZ_ACCOUNT_PORTAL_LINKS.login}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-xs text-blue-600 dark:text-blue-400 hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
                     >
-                      <span>accounts.vz.gay</span>
+                      <span>{lang === 'id' ? 'Masuk' : 'Sign In'}</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </a>
+                    <a
+                      href={VZ_ACCOUNT_PORTAL_LINKS.register}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:underline"
+                    >
+                      <span>{lang === 'id' ? 'Daftar' : 'Sign Up'}</span>
                       <ArrowUpRight className="w-3 h-3" />
                     </a>
                   </div>
@@ -99,12 +109,12 @@ export function EdgeAndSsoSection({ lang, onNavigate }: EdgeAndSsoSectionProps) 
                 {isDashboard && (
                   <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#1E232D] flex items-center justify-between gap-2">
                     <a
-                      href="https://myaccount.vz.gay"
+                      href={VZ_ACCOUNT_PORTAL_LINKS.manageAccount}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-xs text-blue-600 dark:text-blue-400 hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
                     >
-                      <span>myaccount.vz.gay</span>
+                      <span>{lang === 'id' ? 'Kelola Akun VZ' : 'Manage VZ Account'}</span>
                       <ArrowUpRight className="w-3 h-3" />
                     </a>
                   </div>

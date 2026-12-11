@@ -9,7 +9,8 @@ export type RouteView =
   | 'unify'
   | 'live_domains'
   | 'about'
-  | 'legal';
+  | 'legal'
+  | 'auth_callback';
 export type LegalTab = 'terms' | 'privacy' | 'abuse';
 
 export interface ParsedRoute {
@@ -64,6 +65,10 @@ export function parsePathname(rawPathname: string): ParsedRoute {
 
   if (clean === '/') {
     return { view: 'home', filter: 'all', legalTab: 'terms', pathname: '/' };
+  }
+
+  if (clean === '/auth/callback') {
+    return { view: 'auth_callback', filter: 'all', legalTab: 'terms', pathname: '/auth/callback' };
   }
 
   if (clean === '/desk' || clean === '/vz-desk') {

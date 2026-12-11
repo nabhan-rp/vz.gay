@@ -1,5 +1,11 @@
 export type ServiceStatus = 'live' | 'development' | 'coming_soon';
 
+export const VZ_ACCOUNT_PORTAL_LINKS = {
+  manageAccount: 'https://myaccount.vz.gay',
+  login: 'https://accounts.vz.gay',
+  register: 'https://accounts.vz.gay/register',
+} as const;
+
 export type ServiceCategory =
   | 'web_business'
   | 'media_content'
@@ -624,8 +630,8 @@ export const VZ_EDU_MODULES: VzEduModule[] = [
       en: 'School & Campus Provisioning, Roles & Custom Domains (*.edu.vz.gay)',
     },
     description: {
-      id: 'Konsol onboarding terpadu bagi sekolah, kampus, dan lembaga pelatihan untuk memprovisikan tenant WiyataxLMS, mengatur domain kustom (*.edu.vz.gay), serta mengelola hak akses Admin, Guru, Siswa, dan Orang Tua berbasis Auth0 SSO.',
-      en: 'Centralized onboarding console for schools, campuses, and training centers to provision WiyataxLMS tenants, map custom subdomains (*.edu.vz.gay), and manage Admin, Teacher, Student, and Guardian roles via Auth0 SSO.',
+      id: 'Konsol onboarding terpadu bagi sekolah, kampus, dan lembaga pelatihan untuk memprovisikan tenant WiyataxLMS, mengatur domain kustom (*.edu.vz.gay), serta mengelola hak akses Admin, Guru, Siswa, dan Orang Tua berbasis Akun VZ.',
+      en: 'Centralized onboarding console for schools, campuses, and training centers to provision WiyataxLMS tenants, map custom subdomains (*.edu.vz.gay), and manage Admin, Teacher, Student, and Guardian roles via Akun VZ.',
     },
     scopeNote: {
       id: 'Isolasi data per institusi · Autentikasi accounts.vz.gay & cadangan terenkripsi',
@@ -1292,8 +1298,8 @@ export const VZ_SERVICES: VzService[] = [
         domain: 'wisatamasalalu.kaca.blog',
         kind: 'app',
         description: {
-          id: 'Dokumentasi resmi bahasa pemrograman UNUL & Enki Engine C (sintaksis Indonesia, UI OTIM/SNUL, database Imah · Playground kompiler daring 2-Worker via Service Bindings + Cloudflare Containers GCC non-root tanpa sudo: Segera Hadir / Coming Soon)',
-          en: 'Official documentation for the UNUL programming language & Enki Engine C (Indonesian syntax, OTIM/SNUL UI, Imah DB · 2-Worker Service Bindings + Cloudflare Containers non-root GCC online compiler sandbox: Coming Soon)',
+          id: 'Dokumentasi resmi bahasa pemrograman UNUL & Enki Engine C (sintaksis Indonesia, UI OTIM/SNUL, database Imah · Playground kompiler daring 2-Worker via Service Bindings + kontainer cloud otomatis GCC non-root tanpa sudo: Segera Hadir / Coming Soon)',
+          en: 'Official documentation for the UNUL programming language & Enki Engine C (Indonesian syntax, OTIM/SNUL UI, Imah DB · 2-Worker Service Bindings + kontainer cloud otomatis non-root GCC online compiler sandbox: Coming Soon)',
         },
       },
       {
@@ -1307,8 +1313,8 @@ export const VZ_SERVICES: VzService[] = [
       },
     ],
     architectureNotes: {
-      id: 'Berjalan di Cloudflare D1 + R2 + KV dengan isolasi penuh per-situs (seluruh modul tambahan dari InkFrame Flipbook, LensaStudio, WiyataxLMS, dan Republik Jomokerto bersifat opt-in per situs agar portal utama tetap bersih). Dilengkapi sanitasi ketat pada Canonical/Open Graph URL, importer WordPress XML (WXR)/JSON/MD/HTML, serta Recycle Bin 14 hari.',
-      en: 'Powered by Cloudflare D1 + R2 + KV with strict per-site tenant isolation (all capabilities adopted from InkFrame Flipbook, LensaStudio, WiyataxLMS, and Republik Jomokerto are per-site opt-in modules and canvas blocks so the main portal stays clean). Includes strict Canonical/Open Graph sanitization, WordPress XML (WXR)/JSON/MD/HTML importing, and a 14-day Recycle Bin.',
+      id: 'Berjalan di basis data cloud + R2 + KV dengan isolasi penuh per-situs (seluruh modul tambahan dari InkFrame Flipbook, LensaStudio, WiyataxLMS, dan Republik Jomokerto bersifat opt-in per situs agar portal utama tetap bersih). Dilengkapi sanitasi ketat pada Canonical/Open Graph URL, importer WordPress XML (WXR)/JSON/MD/HTML, serta Recycle Bin 14 hari.',
+      en: 'Powered by basis data cloud + R2 + KV with strict per-site tenant isolation (all capabilities adopted from InkFrame Flipbook, LensaStudio, WiyataxLMS, and Republik Jomokerto are per-site opt-in modules and canvas blocks so the main portal stays clean). Includes strict Canonical/Open Graph sanitization, WordPress XML (WXR)/JSON/MD/HTML importing, and a 14-day Recycle Bin.',
     },
     highlights: [
       {
@@ -1369,8 +1375,8 @@ export const VZ_SERVICES: VzService[] = [
         domain: 'wisatamasalalu.kaca.blog',
         kind: 'app',
         description: {
-          id: 'Dokumentasi resmi bahasa pemrograman UNUL & Enki Engine C di *.kaca.blog (Playground kompiler C/UNUL 2-Worker Service Bindings + Cloudflare Containers GCC non-root berbatas ulimit & timeout: Segera Hadir / Coming Soon)',
-          en: 'Official UNUL programming language & Enki Engine C documentation on *.kaca.blog (2-Worker Service Bindings + Cloudflare Containers non-root GCC online compiler sandbox with ulimit & timeout isolation: Coming Soon)',
+          id: 'Dokumentasi resmi bahasa pemrograman UNUL & Enki Engine C di *.kaca.blog (Playground kompiler C/UNUL 2-Worker Service Bindings + kontainer cloud otomatis GCC non-root berbatas ulimit & timeout: Segera Hadir / Coming Soon)',
+          en: 'Official UNUL programming language & Enki Engine C documentation on *.kaca.blog (2-Worker Service Bindings + kontainer cloud otomatis non-root GCC online compiler sandbox with ulimit & timeout isolation: Coming Soon)',
         },
       },
       {
@@ -1409,8 +1415,8 @@ export const VZ_SERVICES: VzService[] = [
       en: 'Official vz.gay publication for platform release announcements, engineering notes, user guides, and ecosystem updates on a clean dedicated domain without level-2 client subdomains.',
     },
     architectureNotes: {
-      id: 'Sudah aktif di blog.vz.gay sebagai blog resmi internal VZ (tidak lagi dialihkan ke Go-Blog maupun memakai *.blog.vz.gay karena batas SSL wildcard Cloudflare pada subdomain tingkat 2).',
-      en: 'Live at blog.vz.gay as the official VZ blog (no longer redirecting to Go-Blog or using *.blog.vz.gay due to Cloudflare level-2 wildcard SSL limitations).',
+      id: 'Sudah aktif di blog.vz.gay sebagai blog resmi internal VZ (tidak lagi dialihkan ke Go-Blog maupun memakai *.blog.vz.gay karena standar keamanan sertifikat SSL wildcard pada subdomain tingkat 2).',
+      en: 'Live at blog.vz.gay as the official VZ blog (no longer redirecting to Go-Blog or using *.blog.vz.gay due to jaringan cloud level-2 wildcard SSL limitations).',
     },
   },
   {
@@ -1556,8 +1562,8 @@ export const VZ_SERVICES: VzService[] = [
     },
     clientDomainPatterns: ['ads.vz.gay'],
     architectureNotes: {
-      id: 'Sudah aktif (HTTP 200) di ads.vz.gay menggunakan Cloudflare Pages Functions dengan kriptografi edge untuk penandatanganan token tayangan/klik, skema database properti penerbit & moderasi keamanan konten, serta integrasi ke panel iklan di VZ Builder dan pencairan VZ Pay.',
-      en: 'Live (HTTP 200) at ads.vz.gay backed by Cloudflare Pages Functions with edge cryptography for impression/click token signing, publisher property and content moderation database schemas, and planned payout bridging to VZ Pay.',
+      id: 'Sudah aktif (HTTP 200) di ads.vz.gay menggunakan hosting web global Functions dengan kriptografi edge untuk penandatanganan token tayangan/klik, skema database properti penerbit & moderasi keamanan konten, serta integrasi ke panel iklan di VZ Builder dan pencairan VZ Pay.',
+      en: 'Live (HTTP 200) at ads.vz.gay backed by hosting web global Functions with edge cryptography for impression/click token signing, publisher property and content moderation database schemas, and planned payout bridging to VZ Pay.',
     },
     highlights: [
       {
@@ -1576,7 +1582,7 @@ export const VZ_SERVICES: VzService[] = [
           en: 'Transparent Revenue Split & Edge Anti-Fraud',
         },
         value: {
-          id: '75% Pendapatan Penerbit · 25% Operasional Jaringan · 0% Biaya House Backfill · Penandatanganan token kriptografi di Cloudflare Edge',
+          id: '75% Pendapatan Penerbit · 25% Operasional Jaringan · 0% Biaya House Backfill · Penandatanganan token kriptografi di jaringan cloud Edge',
           en: '75% Publisher Revenue · 25% Network Operations · 0% House Backfill Fee · Edge cryptographic impression/click token signing',
         },
       },
@@ -1742,12 +1748,12 @@ export const VZ_SERVICES: VzService[] = [
       en: 'VZ Auth',
     },
     shortType: {
-      id: 'Platform SaaS OAuth 2.0 / OIDC & "Login with VZ" (Segera Hadir)',
-      en: 'OAuth 2.0 / OIDC Identity Provider & "Login with VZ" SaaS (Coming Soon)',
+      id: 'Platform SaaS autentikasi modern & "Login with VZ" (Segera Hadir)',
+      en: 'autentikasi modern Identity Provider & "Login with VZ" SaaS (Coming Soon)',
     },
     description: {
-      id: '[SEGERA HADIR — BELUM TERSEDIA] Layanan Identity Provider (IdP) OAuth 2.0 & OpenID Connect (OIDC) multi-tenant di auth.vz.gay yang memungkinkan pengembang dan aplikasi bisnis memasang tombol "Login with VZ", manajemen sesi SSO, Passkey (WebAuthn), serta autentikasi pengguna akhir lintas platform secara terpadu.',
-      en: '[COMING SOON — NOT YET AVAILABLE] Multi-tenant OAuth 2.0 & OpenID Connect (OIDC) Identity Provider SaaS at auth.vz.gay enabling developers and business applications to integrate "Login with VZ", unified SSO session management, Passkeys (WebAuthn), and end-user authentication across web and mobile apps.',
+      id: '[SEGERA HADIR — BELUM TERSEDIA] Layanan Identity Provider (IdP) autentikasi modern & masuk tunggal multi-tenant di auth.vz.gay yang memungkinkan pengembang dan aplikasi bisnis memasang tombol "Login with VZ", manajemen sesi SSO, Passkey (WebAuthn), serta autentikasi pengguna akhir lintas platform secara terpadu.',
+      en: '[COMING SOON — NOT YET AVAILABLE] Multi-tenant autentikasi modern & masuk tunggal Identity Provider SaaS at auth.vz.gay enabling developers and business applications to integrate "Login with VZ", unified SSO session management, Passkeys (WebAuthn), and end-user authentication across web and mobile apps.',
     },
     clientDomainPatterns: [
       'auth.vz.gay',
@@ -1758,14 +1764,14 @@ export const VZ_SERVICES: VzService[] = [
       'auth.vz.gay/oauth/userinfo',
     ],
     architectureNotes: {
-      id: 'STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Dirancang sebagai OAuth 2.0 / OIDC Identity Broker bagi developer eksternal maupun aplikasi bisnis (berbeda dengan accounts.vz.gay yang menangani SSO internal ekosistem vz.gay). Mengusung isolasi tenant berbasis Durable Objects SQLite & skema NurDB, penandatanganan token asimetris RS256/ES256 dengan rotasi kunci JWKS, perlindungan PKCE (S256), serta dukungan login Social OAuth dan Passkey/WebAuthn.',
-      en: 'STATUS: COMING SOON (not yet publicly launched). Architected as an OAuth 2.0 / OIDC Identity Broker for third-party developers and B2B/B2C applications (distinct from accounts.vz.gay which handles internal vz.gay ecosystem SSO). Built around per-tenant Durable Objects SQLite & NurDB schemas, asymmetric RS256/ES256 token signing with JWKS rotation, PKCE (S256) enforcement, plus Social OAuth and Passkey/WebAuthn login methods.',
+      id: 'STATUS: SEGERA HADIR (COMING SOON — belum tersedia secara publik). Dirancang sebagai autentikasi modern Identity Broker bagi developer eksternal maupun aplikasi bisnis (berbeda dengan accounts.vz.gay yang menangani SSO internal ekosistem vz.gay). Mengusung isolasi tenant berbasis Durable Objects SQLite & skema NurDB, penandatanganan token asimetris RS256/ES256 dengan rotasi kunci JWKS, perlindungan PKCE (S256), serta dukungan login Social OAuth dan Passkey/WebAuthn.',
+      en: 'STATUS: COMING SOON (not yet publicly launched). Architected as an autentikasi modern Identity Broker for third-party developers and B2B/B2C applications (distinct from accounts.vz.gay which handles internal vz.gay ecosystem SSO). Built around per-tenant Durable Objects SQLite & NurDB schemas, asymmetric RS256/ES256 token signing with JWKS rotation, PKCE (S256) enforcement, plus Social OAuth and Passkey/WebAuthn login methods.',
     },
     highlights: [
       {
         label: {
-          id: 'Standar OAuth 2.0 & OpenID Connect (OIDC) Penuh',
-          en: 'Full OAuth 2.0 & OpenID Connect (OIDC) Compliance',
+          id: 'Standar autentikasi modern & masuk tunggal Penuh',
+          en: 'Full autentikasi modern & masuk tunggal Compliance',
         },
         value: {
           id: 'Discovery /.well-known/openid-configuration · JWKS RS256/ES256 · Authorization Code + PKCE (S256) · Refresh Token & UserInfo endpoint',
@@ -1879,8 +1885,8 @@ export const VZ_SERVICES: VzService[] = [
       {
         label: { id: 'Autentikasi & Panduan Integrasi', en: 'Authentication & Integration Guides' },
         value: {
-          id: 'Panduan pengelolaan API Key (X-API-Key), Auth0 SSO (accounts.vz.gay), serta contoh integrasi lintas layanan vz.gay',
-          en: 'Guides for API Key (X-API-Key) management, Auth0 SSO (accounts.vz.gay), and cross-service vz.gay integrations',
+          id: 'Panduan pengelolaan API Key (X-API-Key), Akun VZ (accounts.vz.gay), serta contoh integrasi lintas layanan vz.gay',
+          en: 'Guides for API Key (X-API-Key) management, Akun VZ (accounts.vz.gay), and cross-service vz.gay integrations',
         },
       },
       {
@@ -1931,8 +1937,8 @@ export const VZ_SERVICES: VzService[] = [
       en: 'Official VZ AI Gateway & Interactive chat.ai.vz.gay Preview',
     },
     description: {
-      id: 'Halaman pengantar resmi VZ AI yang sudah aktif di ai.vz.gay dengan kotak pratinjau (sandbox) interaktif lokal di browser, sementara portal percakapan penuh sedang dikembangkan secara terpisah di chat.ai.vz.gay dengan dukungan Auth0 SSO (accounts.vz.gay), asisten dokumen & tabel VZ Desk (DOC/DOCX, CSV, XLS/XLSX), serta gerbang API platform.vz.gay.',
-      en: 'Official VZ AI gateway live at ai.vz.gay featuring a 100% in-browser interactive preview sandbox, while the full conversational workspace is being built on chat.ai.vz.gay with Auth0 SSO (accounts.vz.gay), VZ Desk document and spreadsheet assistance (DOC/DOCX, CSV, XLS/XLSX), and the platform.vz.gay API gateway.',
+      id: 'Halaman pengantar resmi VZ AI yang sudah aktif di ai.vz.gay dengan kotak pratinjau (sandbox) interaktif lokal di browser, sementara portal percakapan penuh sedang dikembangkan secara terpisah di chat.ai.vz.gay dengan dukungan Akun VZ (accounts.vz.gay), asisten dokumen & tabel VZ Desk (DOC/DOCX, CSV, XLS/XLSX), serta gerbang API platform.vz.gay.',
+      en: 'Official VZ AI gateway live at ai.vz.gay featuring a 100% in-browser interactive preview sandbox, while the full conversational workspace is being built on chat.ai.vz.gay with Akun VZ (accounts.vz.gay), VZ Desk document and spreadsheet assistance (DOC/DOCX, CSV, XLS/XLSX), and the platform.vz.gay API gateway.',
     },
     clientDomainPatterns: [
       'ai.vz.gay',
@@ -1940,8 +1946,8 @@ export const VZ_SERVICES: VzService[] = [
       'platform.vz.gay/v1/ai/responses',
     ],
     architectureNotes: {
-      id: 'Sudah aktif (HTTP 200) di ai.vz.gay sebagai landing page statis murni di Cloudflare Pages (.pages.dev) dengan konsumsi 0 kuota Workers dan dilengkapi mesin pratinjau lokal di browser serta pendaftaran akses awal. Mengikuti pemisahan domain modern: ai.vz.gay berperan sebagai gerbang pengantar aktif, sedangkan antarmuka obrolan penuh ditempatkan di subdomain terdedikasi chat.ai.vz.gay (Dalam Pengembangan) dan REST API di platform.vz.gay/v1/ai/responses.',
-      en: 'Live (HTTP 200) at ai.vz.gay as a pure static landing gateway on Cloudflare Pages (.pages.dev) with zero Workers quota usage, complete with a local in-browser preview engine and early-access registration. Follows a clean domain split: ai.vz.gay serves as the live front door, while the full conversational workspace lives on chat.ai.vz.gay (In Development) and the REST API on platform.vz.gay/v1/ai/responses.',
+      id: 'Sudah aktif (HTTP 200) di ai.vz.gay sebagai landing page statis murni di hosting web global (.pages.dev) dengan konsumsi 0 kuota Workers dan dilengkapi mesin pratinjau lokal di browser serta pendaftaran akses awal. Mengikuti pemisahan domain modern: ai.vz.gay berperan sebagai gerbang pengantar aktif, sedangkan antarmuka obrolan penuh ditempatkan di subdomain terdedikasi chat.ai.vz.gay (Dalam Pengembangan) dan REST API di platform.vz.gay/v1/ai/responses.',
+      en: 'Live (HTTP 200) at ai.vz.gay as a pure static landing gateway on hosting web global (.pages.dev) with zero Workers quota usage, complete with a local in-browser preview engine and early-access registration. Follows a clean domain split: ai.vz.gay serves as the live front door, while the full conversational workspace lives on chat.ai.vz.gay (In Development) and the REST API on platform.vz.gay/v1/ai/responses.',
     },
     highlights: [
       {
@@ -1950,8 +1956,8 @@ export const VZ_SERVICES: VzService[] = [
           en: 'Static Gateway & In-Browser Sandbox (Live at ai.vz.gay)',
         },
         value: {
-          id: 'Halaman pengantar statis di Cloudflare Pages (0 kuota Workers) + pratinjau prompt interaktif 100% di browser & daftar akses awal',
-          en: 'Pure static Cloudflare Pages gateway (0 Workers quota) + 100% local in-browser interactive prompt sandbox & early-access waitlist',
+          id: 'Halaman pengantar statis di hosting web global (0 kuota Workers) + pratinjau prompt interaktif 100% di browser & daftar akses awal',
+          en: 'Pure static hosting web global gateway (0 Workers quota) + 100% local in-browser interactive prompt sandbox & early-access waitlist',
         },
       },
       {
@@ -1960,8 +1966,8 @@ export const VZ_SERVICES: VzService[] = [
           en: 'Dedicated Chat Portal (chat.ai.vz.gay — In Development)',
         },
         value: {
-          id: 'Ruang percakapan penuh dengan riwayat utas, unggah dokumen & Auth0 SSO (accounts.vz.gay), terpisah bersih dari landing page ai.vz.gay',
-          en: 'Full conversational workspace with thread history, document uploads & Auth0 SSO (accounts.vz.gay), cleanly separated from ai.vz.gay',
+          id: 'Ruang percakapan penuh dengan riwayat utas, unggah dokumen & Akun VZ (accounts.vz.gay), terpisah bersih dari landing page ai.vz.gay',
+          en: 'Full conversational workspace with thread history, document uploads & Akun VZ (accounts.vz.gay), cleanly separated from ai.vz.gay',
         },
       },
       {
@@ -2204,15 +2210,15 @@ export const VZ_SERVICES: VzService[] = [
     },
     clientDomainPatterns: ['comic.vz.gay'],
     architectureNotes: {
-      id: 'Sudah aktif di produksi (Live · HTTPS 200) di comic.vz.gay sebagai bagian dari monorepo 5-Database Modular Cloudflare D1 (nabhan-rp/vzlibrary) dengan database khusus DB_COMIC (vz_comic_db), caching KV (LIBRARY_CACHE_KV), dan integrasi langsung ke hub induk library.vz.gay serta VZ Desk / VZ Builder.',
-      en: 'Live in production (HTTPS 200) at comic.vz.gay as part of the 5-Database Modular Cloudflare D1 architecture (nabhan-rp/vzlibrary) backed by its dedicated DB_COMIC (vz_comic_db) instance, KV edge caching (LIBRARY_CACHE_KV), and direct integration with library.vz.gay and VZ Desk / VZ Builder.',
+      id: 'Sudah aktif di produksi (Live · HTTPS 200) di comic.vz.gay sebagai bagian dari monorepo 5-Basis Data Modular (nabhan-rp/vzlibrary) dengan database khusus DB_COMIC (vz_comic_db), caching KV (LIBRARY_CACHE_KV), dan integrasi langsung ke hub induk library.vz.gay serta VZ Desk / VZ Builder.',
+      en: 'Live in production (HTTPS 200) at comic.vz.gay as part of the 5-Basis Data Modular architecture (nabhan-rp/vzlibrary) backed by its dedicated DB_COMIC (vz_comic_db) instance, KV edge caching (LIBRARY_CACHE_KV), and direct integration with library.vz.gay and VZ Desk / VZ Builder.',
     },
     highlights: [
       {
         label: { id: 'Status Produksi & Database D1 Khusus', en: 'Production Status & Dedicated D1 DB' },
         value: {
-          id: 'Aktif (Live · HTTPS 200) di comic.vz.gay · Database Cloudflare D1 khusus DB_COMIC (vz_comic_db)',
-          en: 'Live (HTTPS 200) at comic.vz.gay · Dedicated Cloudflare D1 database DB_COMIC (vz_comic_db)',
+          id: 'Aktif (Live · HTTPS 200) di comic.vz.gay · Basis data khusus DB_COMIC (vz_comic_db)',
+          en: 'Live (HTTPS 200) at comic.vz.gay · Dedicated modular database DB_COMIC (vz_comic_db)',
         },
       },
       {
@@ -2245,15 +2251,15 @@ export const VZ_SERVICES: VzService[] = [
     },
     clientDomainPatterns: ['manga.vz.gay'],
     architectureNotes: {
-      id: 'Sudah aktif di produksi (Live · HTTPS 200) di manga.vz.gay di atas arsitektur 5-Database Modular Cloudflare D1 (nabhan-rp/vzlibrary) dengan database terpisah DB_MANGA (vz_manga_db) untuk volume tankobon, bab RTL, dan progres baca tersinkronisasi dengan library.vz.gay.',
-      en: 'Live in production (HTTPS 200) at manga.vz.gay on the 5-Database Modular Cloudflare D1 cluster (nabhan-rp/vzlibrary) backed by dedicated database DB_MANGA (vz_manga_db) for tankobon volumes, RTL chapters, and reading progress synced with library.vz.gay.',
+      id: 'Sudah aktif di produksi (Live · HTTPS 200) di manga.vz.gay di atas arsitektur 5-Basis Data Modular (nabhan-rp/vzlibrary) dengan database terpisah DB_MANGA (vz_manga_db) untuk volume tankobon, bab RTL, dan progres baca tersinkronisasi dengan library.vz.gay.',
+      en: 'Live in production (HTTPS 200) at manga.vz.gay on the 5-Basis Data Modular cluster (nabhan-rp/vzlibrary) backed by dedicated database DB_MANGA (vz_manga_db) for tankobon volumes, RTL chapters, and reading progress synced with library.vz.gay.',
     },
     highlights: [
       {
         label: { id: 'Status Produksi & Database D1 Khusus', en: 'Production Status & Dedicated D1 DB' },
         value: {
-          id: 'Aktif (Live · HTTPS 200) di manga.vz.gay · Database Cloudflare D1 khusus DB_MANGA (vz_manga_db)',
-          en: 'Live (HTTPS 200) at manga.vz.gay · Dedicated Cloudflare D1 database DB_MANGA (vz_manga_db)',
+          id: 'Aktif (Live · HTTPS 200) di manga.vz.gay · Basis data khusus DB_MANGA (vz_manga_db)',
+          en: 'Live (HTTPS 200) at manga.vz.gay · Dedicated modular database DB_MANGA (vz_manga_db)',
         },
       },
       {
@@ -2305,15 +2311,15 @@ export const VZ_SERVICES: VzService[] = [
     },
     clientDomainPatterns: ['books.vz.gay'],
     architectureNotes: {
-      id: 'Sudah aktif di produksi (Live · HTTPS 200) di books.vz.gay pada klaster 5-Database Modular Cloudflare D1 (nabhan-rp/vzlibrary) menggunakan database khusus DB_BOOKS (vz_books_db) untuk katalog buku, bab EPUB/PDF/MD, dan sinkronisasi progres baca pengguna.',
-      en: 'Live in production (HTTPS 200) at books.vz.gay within the 5-Database Modular Cloudflare D1 cluster (nabhan-rp/vzlibrary), powered by dedicated database DB_BOOKS (vz_books_db) for book catalogs, EPUB/PDF/MD chapters, and reader progress synchronization.',
+      id: 'Sudah aktif di produksi (Live · HTTPS 200) di books.vz.gay pada klaster 5-Basis Data Modular (nabhan-rp/vzlibrary) menggunakan database khusus DB_BOOKS (vz_books_db) untuk katalog buku, bab EPUB/PDF/MD, dan sinkronisasi progres baca pengguna.',
+      en: 'Live in production (HTTPS 200) at books.vz.gay within the 5-Basis Data Modular cluster (nabhan-rp/vzlibrary), powered by dedicated database DB_BOOKS (vz_books_db) for book catalogs, EPUB/PDF/MD chapters, and reader progress synchronization.',
     },
     highlights: [
       {
         label: { id: 'Status Produksi & Database D1 Khusus', en: 'Production Status & Dedicated D1 DB' },
         value: {
-          id: 'Aktif (Live · HTTPS 200) di books.vz.gay · Database Cloudflare D1 khusus DB_BOOKS (vz_books_db)',
-          en: 'Live (HTTPS 200) at books.vz.gay · Dedicated Cloudflare D1 database DB_BOOKS (vz_books_db)',
+          id: 'Aktif (Live · HTTPS 200) di books.vz.gay · Basis data khusus DB_BOOKS (vz_books_db)',
+          en: 'Live (HTTPS 200) at books.vz.gay · Dedicated modular database DB_BOOKS (vz_books_db)',
         },
       },
       {
@@ -2394,14 +2400,14 @@ export const VZ_SERVICES: VzService[] = [
       },
     ],
     architectureNotes: {
-      id: 'Sudah aktif di produksi (Live · HTTPS 200 pada seluruh 6 domain: library.vz.gay, books.vz.gay, comic.vz.gay, manga.vz.gay, science.vz.gay, dan knowledge.vz.gay) menggunakan arsitektur 1 Monorepo · 1 Unified Cloudflare Worker (nabhan-rp/vzlibrary) dengan 5 Database Cloudflare D1 Modular (1 Layanan = 1 DB: LIBRARY_DB, DB_BOOKS, DB_COMIC, DB_MANGA, DB_SCIENCE), Edge Cache KV (LIBRARY_CACHE_KV), Auth0 SSO (accounts.vz.gay), serta Worker-to-Worker Service Bindings ke VZDESK_SERVICE (vzdesk), VZBUILDER_SERVICE (vzbuilder), dan VZLINKS_SERVICE (vzmail / imy.li).',
-      en: 'Live in production (HTTPS 200 across all 6 domains: library.vz.gay, books.vz.gay, comic.vz.gay, manga.vz.gay, science.vz.gay, and knowledge.vz.gay) powered by a 1-Monorepo · 1-Worker architecture (nabhan-rp/vzlibrary) with 5 Modular Cloudflare D1 Databases (1 Service = 1 DB: LIBRARY_DB, DB_BOOKS, DB_COMIC, DB_MANGA, DB_SCIENCE), KV edge caching (LIBRARY_CACHE_KV), Auth0 SSO (accounts.vz.gay), and Worker-to-Worker Service Bindings to VZDESK_SERVICE, VZBUILDER_SERVICE, and VZLINKS_SERVICE (imy.li).',
+      id: 'Sudah aktif di produksi (Live · HTTPS 200 pada seluruh 6 domain: library.vz.gay, books.vz.gay, comic.vz.gay, manga.vz.gay, science.vz.gay, dan knowledge.vz.gay) menggunakan arsitektur 1 Monorepo · arsitektur layanan terpadu (nabhan-rp/vzlibrary) dengan 5 basis data modular terpisah (1 Layanan = 1 DB: LIBRARY_DB, DB_BOOKS, DB_COMIC, DB_MANGA, DB_SCIENCE), Edge Cache KV (LIBRARY_CACHE_KV), Akun VZ (accounts.vz.gay), serta Worker-to-Worker Service Bindings ke VZDESK_SERVICE (vzdesk), VZBUILDER_SERVICE (vzbuilder), dan VZLINKS_SERVICE (vzmail / imy.li).',
+      en: 'Live in production (HTTPS 200 across all 6 domains: library.vz.gay, books.vz.gay, comic.vz.gay, manga.vz.gay, science.vz.gay, and knowledge.vz.gay) powered by a 1-Monorepo · 1-Worker architecture (nabhan-rp/vzlibrary) with 5 modular isolated databases (1 Service = 1 DB: LIBRARY_DB, DB_BOOKS, DB_COMIC, DB_MANGA, DB_SCIENCE), KV edge caching (LIBRARY_CACHE_KV), Akun VZ (accounts.vz.gay), and Worker-to-Worker Service Bindings to VZDESK_SERVICE, VZBUILDER_SERVICE, and VZLINKS_SERVICE (imy.li).',
     },
     highlights: [
       {
         label: {
-          id: 'Arsitektur 5-Database Modular Cloudflare D1 (1 Layanan = 1 DB)',
-          en: '5-Database Modular Cloudflare D1 Architecture (1 Service = 1 DB)',
+          id: 'Arsitektur 5-Basis Data Modular (1 Layanan = 1 DB)',
+          en: '5-Basis Data Modular Architecture (1 Service = 1 DB)',
         },
         value: {
           id: 'LIBRARY_DB (library.vz.gay) · DB_BOOKS (books.vz.gay) · DB_COMIC (comic.vz.gay) · DB_MANGA (manga.vz.gay) · DB_SCIENCE (science.vz.gay / knowledge.vz.gay)',
@@ -2424,8 +2430,8 @@ export const VZ_SERVICES: VzService[] = [
           en: 'Cross-Worker Service Bindings & imy.li Shortlinks',
         },
         value: {
-          id: 'Terhubung langsung di jaringan edge Cloudflare dengan VZDESK_SERVICE, VZBUILDER_SERVICE, VZLINKS_SERVICE (links.vz.gay · imy.li) & journal.vz.gay',
-          en: 'Connected natively at the Cloudflare edge via VZDESK_SERVICE, VZBUILDER_SERVICE, VZLINKS_SERVICE (links.vz.gay · imy.li) & journal.vz.gay',
+          id: 'Terhubung langsung di jaringan cloud global dengan VZDESK_SERVICE, VZBUILDER_SERVICE, VZLINKS_SERVICE (links.vz.gay · imy.li) & journal.vz.gay',
+          en: 'Connected natively at the global cloud network via VZDESK_SERVICE, VZBUILDER_SERVICE, VZLINKS_SERVICE (links.vz.gay · imy.li) & journal.vz.gay',
         },
       },
     ],
@@ -2489,8 +2495,8 @@ export const VZ_SERVICES: VzService[] = [
       },
     ],
     architectureNotes: {
-      id: 'Sudah aktif di produksi (Live · HTTPS 200) dari monorepo nabhan-rp/vzjournal yang menggabungkan 2 lapisan dalam 1 Unified Worker: (1) Portal Penemuan Utama (journal.vz.gay & jurnal.vz.gay) di atas vinext (Vite + Next.js App Router di Cloudflare Workers V8) + Cloudflare D1 (JOURNAL_PORTAL_DB) + Workers AI (llama-3.1-8b-instruct-fast & llama-3.3-70b-instruct-fp8-fast) yang tetap online mandiri dengan 0ms cold start; (2) Mesin Editorial OJS 3.6.0.0 (ojs.journal.vz.gay & 301 ojs.jurnal.vz.gay) di atas Cloudflare Containers (FrankenPHP + PHP 8.3 Alpine Scale-to-Zero, sleep otomatis 120 detik) yang dipercepat oleh Dual Cloudflare Hyperdrive ke MySQL, stream wrapper R2 kustom vzr2:// (public/* edge HTTP Range & private/* blind peer review), KV, Queues, Smart Cron (*/5 * * * *), tema kustom vzjournal, serta plugin SSO OIDC vzAuth (accounts.vz.gay).',
-      en: 'Live in production (HTTPS 200) from monorepo nabhan-rp/vzjournal uniting two layers inside one unified Cloudflare Worker: (1) Main Discovery Portal (journal.vz.gay & jurnal.vz.gay) built on vinext (Vite + Next.js App Router on Workers V8) + Cloudflare D1 (JOURNAL_PORTAL_DB) + Workers AI (llama-3.1-8b-instruct-fast & llama-3.3-70b-instruct-fp8-fast) with 0ms cold start; (2) OJS 3.6.0.0 Editorial Compute (ojs.journal.vz.gay & 301 redirect ojs.jurnal.vz.gay) running on scale-to-zero Cloudflare Containers (FrankenPHP + PHP 8.3 Alpine, sleeping after 120s idle) backed by Dual Cloudflare Hyperdrive to MySQL, custom vzr2:// R2 stream wrapper (public/* edge Range delivery & private/* blind peer-review isolation), KV, Queues, Smart Cron (*/5 * * * *), custom vzjournal theme, and vzAuth OIDC SSO (accounts.vz.gay).',
+      id: 'Sudah aktif di produksi (Live · HTTPS 200) dari monorepo nabhan-rp/vzjournal yang menggabungkan 2 lapisan dalam 1 Unified Worker: (1) Portal Penemuan Utama (journal.vz.gay & jurnal.vz.gay) di atas vinext (Vite + Next.js App Router di komputasi edge serverless) + basis data cloud (JOURNAL_PORTAL_DB) + Workers AI (llama-3.1-8b-instruct-fast & llama-3.3-70b-instruct-fp8-fast) yang tetap online mandiri dengan 0ms cold start; (2) Mesin Editorial OJS 3.6.0.0 (ojs.journal.vz.gay & 301 ojs.jurnal.vz.gay) di atas kontainer editorial otomatis (OJS 3.6 scale-to-zero) yang dipercepat oleh konektivitas basis data berkecepatan tinggi, stream wrapper R2 kustom vzr2:// (public/* edge HTTP Range & private/* blind peer review), KV, Queues, Smart Cron (*/5 * * * *), tema kustom vzjournal, serta plugin masuk tunggal Akun VZ (accounts.vz.gay).',
+      en: 'Live in production (HTTPS 200) from monorepo nabhan-rp/vzjournal uniting two layers inside a unified cloud architecture: (1) Main Discovery Portal (journal.vz.gay & jurnal.vz.gay) built on vinext (Vite + Next.js App Router on Workers V8) + basis data cloud (JOURNAL_PORTAL_DB) + Workers AI (llama-3.1-8b-instruct-fast & llama-3.3-70b-instruct-fp8-fast) with 0ms cold start; (2) OJS 3.6.0.0 Editorial Compute (ojs.journal.vz.gay & 301 redirect ojs.jurnal.vz.gay) running on auto-scaling editorial containers (OJS 3.6 scale-to-zero) backed by high-speed database acceleration, custom vzr2:// R2 stream wrapper (public/* edge Range delivery & private/* blind peer-review isolation), KV, Queues, Smart Cron (*/5 * * * *), custom vzjournal theme, and Akun VZ single sign-on (accounts.vz.gay).',
     },
     highlights: [
       {
@@ -2515,12 +2521,12 @@ export const VZ_SERVICES: VzService[] = [
       },
       {
         label: {
-          id: 'Hybrid Serverless: Cloudflare Containers FrankenPHP + Hyperdrive + R2 vzr2://',
+          id: 'Hybrid Serverless: Mesin Editorial OJS 3.6 & Penyimpanan Cloud',
           en: 'Hybrid Serverless: FrankenPHP Containers + Hyperdrive + vzr2:// R2 Wrapper',
         },
         value: {
-          id: 'Scale-to-zero container (tidur 120 dtk, pembaca & Google Scholar dilayani dari Edge Cache) · Dual Hyperdrive MySQL · Stream wrapper R2 vzr2:// · SSO OIDC vzAuth',
-          en: 'Scale-to-zero container (120s auto-sleep, readers & Google Scholar served from Edge Cache) · Dual Hyperdrive MySQL · Custom vzr2:// R2 stream wrapper · vzAuth OIDC SSO',
+          id: 'Scale-to-zero container (tidur 120 dtk, pembaca & Google Scholar dilayani dari Edge Cache) · Dual Hyperdrive MySQL · Stream wrapper R2 vzr2:// · Masuk Tunggal Akun VZ',
+          en: 'Scale-to-zero container (120s auto-sleep, readers & Google Scholar served from Edge Cache) · Dual Hyperdrive MySQL · Custom vzr2:// R2 stream wrapper · Akun VZ SSO',
         },
       },
     ],
@@ -2548,15 +2554,15 @@ export const VZ_SERVICES: VzService[] = [
     clientDomainPatterns: ['science.vz.gay', 'knowledge.vz.gay'],
     redirectRules: [{ from: 'knowledge.vz.gay', to: 'science.vz.gay', code: 301 }],
     architectureNotes: {
-      id: 'Sudah aktif di produksi (Live · HTTPS 200) di science.vz.gay dan knowledge.vz.gay sebagai pilar kelima dalam klaster 5-Database Modular Cloudflare D1 (nabhan-rp/vzlibrary) dengan database khusus DB_SCIENCE (vz_science_db). Terhubung langsung dengan VZ Library (library.vz.gay), VZ Journal (journal.vz.gay), VZ Books (books.vz.gay), VZ Desk (desk.vz.gay), dan payung VZ Edu (/edu).',
-      en: 'Live in production (HTTPS 200) at science.vz.gay and knowledge.vz.gay as the fifth pillar of the 5-Database Modular Cloudflare D1 cluster (nabhan-rp/vzlibrary) backed by dedicated database DB_SCIENCE (vz_science_db). Directly integrated with VZ Library (library.vz.gay), VZ Journal (journal.vz.gay), VZ Books (books.vz.gay), VZ Desk (desk.vz.gay), and the VZ Edu umbrella (/edu).',
+      id: 'Sudah aktif di produksi (Live · HTTPS 200) di science.vz.gay dan knowledge.vz.gay sebagai pilar kelima dalam klaster 5-Basis Data Modular (nabhan-rp/vzlibrary) dengan database khusus DB_SCIENCE (vz_science_db). Terhubung langsung dengan VZ Library (library.vz.gay), VZ Journal (journal.vz.gay), VZ Books (books.vz.gay), VZ Desk (desk.vz.gay), dan payung VZ Edu (/edu).',
+      en: 'Live in production (HTTPS 200) at science.vz.gay and knowledge.vz.gay as the fifth pillar of the 5-Basis Data Modular cluster (nabhan-rp/vzlibrary) backed by dedicated database DB_SCIENCE (vz_science_db). Directly integrated with VZ Library (library.vz.gay), VZ Journal (journal.vz.gay), VZ Books (books.vz.gay), VZ Desk (desk.vz.gay), and the VZ Edu umbrella (/edu).',
     },
     highlights: [
       {
         label: { id: 'Status Produksi & Database D1 Khusus', en: 'Production Status & Dedicated D1 DB' },
         value: {
-          id: 'Aktif (Live · HTTPS 200) di science.vz.gay & knowledge.vz.gay · Database Cloudflare D1 khusus DB_SCIENCE (vz_science_db)',
-          en: 'Live (HTTPS 200) at science.vz.gay & knowledge.vz.gay · Dedicated Cloudflare D1 database DB_SCIENCE (vz_science_db)',
+          id: 'Aktif (Live · HTTPS 200) di science.vz.gay & knowledge.vz.gay · Basis data khusus DB_SCIENCE (vz_science_db)',
+          en: 'Live (HTTPS 200) at science.vz.gay & knowledge.vz.gay · Dedicated modular database DB_SCIENCE (vz_science_db)',
         },
       },
       {
@@ -2819,8 +2825,8 @@ export const VZ_SERVICES: VzService[] = [
     },
     clientDomainPatterns: ['green.vz.gay'],
     architectureNotes: {
-      id: 'Sudah aktif (HTTP 200) di green.vz.gay melalui jaringan Cloudflare dengan Auth0 SSO, kompresi gambar sisi-klien, pelacak emisi karbon harian, direktori konservasi flora & fauna, linimasa aksi hijau, serta formulir pelaporan isu ekologi & perlindungan hewan dengan Cloudflare Turnstile dan moderasi admin.',
-      en: 'Live (HTTP 200) at green.vz.gay on Cloudflare with Auth0 SSO, client-side image compression, daily carbon footprint tracking, flora and fauna conservation directories, a green action feed, and a Cloudflare Turnstile-protected ecological & animal-welfare reporting pipeline with admin moderation.',
+      id: 'Sudah aktif (HTTP 200) di green.vz.gay melalui jaringan cloud global dengan Akun VZ, kompresi gambar sisi-klien, pelacak emisi karbon harian, direktori konservasi flora & fauna, linimasa aksi hijau, serta formulir pelaporan isu ekologi & perlindungan hewan dengan verifikasi keamanan dan moderasi admin.',
+      en: 'Live (HTTP 200) at green.vz.gay on global cloud infrastructure with Akun VZ, client-side image compression, daily carbon footprint tracking, flora and fauna conservation directories, a green action feed, and a verifikasi keamanan-protected ecological & animal-welfare reporting pipeline with admin moderation.',
     },
     highlights: [
       {
@@ -3117,16 +3123,16 @@ export const VZ_SERVICES: VzService[] = [
       en: 'Support Ticket Intake (Worker + D1), Tech Console & AI Support Roadmap',
     },
     description: {
-      id: 'Pusat layanan bantuan dan tiket dukungan resmi ekosistem vz.gay yang sudah aktif di support.vz.gay. Rilis fondasi v1 berbasis Cloudflare Worker + D1 menyediakan intake tiket publik (POST /api/public/tickets) yang dilindungi Cloudflare Turnstile serta Konsol Teknisi (Technician Console) yang diamankan dengan Cloudflare Access JWT, disusul tahap pengembangan berikutnya untuk Customer Panel, Live Chat, dan AI Agents Chatbox.',
-      en: 'Official support and ticket management center for the vz.gay ecosystem, now live at support.vz.gay. Its v1 Cloudflare Worker + D1 foundation provides Turnstile-protected public ticket intake (POST /api/public/tickets) and a Cloudflare Access JWT-protected Technician Console, with upcoming roadmap phases adding a Customer Lookup Panel, real-time Live Chat, and an AI Agents Chatbox.',
+      id: 'Pusat layanan bantuan dan tiket dukungan resmi ekosistem vz.gay yang sudah aktif di support.vz.gay. Rilis fondasi v1 berbasis layanan cloud terpadu menyediakan intake tiket publik (POST /api/public/tickets) yang dilindungi verifikasi keamanan serta Konsol Teknisi (Technician Console) yang diamankan dengan akses teknisi terlindungi, disusul tahap pengembangan berikutnya untuk Customer Panel, Live Chat, dan AI Agents Chatbox.',
+      en: 'Official support and ticket management center for the vz.gay ecosystem, now live at support.vz.gay. Its v1 layanan cloud terpadu foundation provides Turnstile-protected public ticket intake (POST /api/public/tickets) and a akses teknisi terlindungi-protected Technician Console, with upcoming roadmap phases adding a Customer Lookup Panel, real-time Live Chat, and an AI Agents Chatbox.',
     },
     clientDomainPatterns: [
       'support.vz.gay',
       'support.vz.gay/api/public/tickets',
     ],
     architectureNotes: {
-      id: 'Sudah aktif di produksi sebagai Cloudflare Worker dengan database D1 (SUPPORT_DB / vz_support_db), validasi CORS + Cloudflare Turnstile (0x4AAAAAAGWaOorjmzmCqhEP) untuk pelaporan publik dari vz.gay/legal/abuse, serta autentikasi Cloudflare Access JWT untuk rute staf (/, /api/tickets). Fitur notifikasi email, lampiran berkas, pelacakan status mandiri (Customer Panel), Live Chat, dan AI Agents Chatbox masuk dalam peta jalan (roadmap) tahap berikutnya.',
-      en: 'Live in production as a Cloudflare Worker backed by D1 (SUPPORT_DB / vz_support_db), enforcing CORS + server-side Turnstile verification (0x4AAAAAAGWaOorjmzmCqhEP) for public submissions from vz.gay/legal/abuse and Cloudflare Access JWT validation for staff routes (/, /api/tickets). Email notifications, attachments, public customer ticket lookup, Live Chat, and the AI Agents Chatbox are scheduled for upcoming roadmap phases.',
+      id: 'Sudah aktif di produksi sebagai layanan cloud dengan database D1 (SUPPORT_DB / vz_support_db), validasi CORS + verifikasi keamanan anti-bot untuk pelaporan publik dari vz.gay/legal/abuse, serta autentikasi akses teknisi terlindungi untuk rute staf (/, /api/tickets). Fitur notifikasi email, lampiran berkas, pelacakan status mandiri (Customer Panel), Live Chat, dan AI Agents Chatbox masuk dalam peta jalan (roadmap) tahap berikutnya.',
+      en: 'Live in production as a layanan cloud backed by D1 (SUPPORT_DB / vz_support_db), enforcing CORS + server-side Turnstile verification (0x4AAAAAAGWaOorjmzmCqhEP) for public submissions from vz.gay/legal/abuse and akses teknisi terlindungi validation for staff routes (/, /api/tickets). Email notifications, attachments, public customer ticket lookup, Live Chat, and the AI Agents Chatbox are scheduled for upcoming roadmap phases.',
     },
     highlights: [
       {
@@ -3135,8 +3141,8 @@ export const VZ_SERVICES: VzService[] = [
           en: 'Live Core v1 Modules (Worker + D1 + Turnstile + Access)',
         },
         value: {
-          id: 'Public Ticket Intake (POST /api/public/tickets) · Penyimpanan D1 (vz_support_db) · Technician Console dengan Cloudflare Access JWT',
-          en: 'Public Ticket Intake (POST /api/public/tickets) · D1 Storage (vz_support_db) · Cloudflare Access JWT Technician Console',
+          id: 'Public Ticket Intake (POST /api/public/tickets) · Penyimpanan D1 (vz_support_db) · Technician Console dengan akses teknisi terlindungi',
+          en: 'Public Ticket Intake (POST /api/public/tickets) · D1 Storage (vz_support_db) · akses teknisi terlindungi Technician Console',
         },
       },
       {
@@ -3273,8 +3279,8 @@ export const VZ_SERVICES: VzService[] = [
       'menfess.vz.gay/q/$LINK_ID',
     ],
     architectureNotes: {
-      id: 'Sudah aktif (HTTP 200, Rilis Alpha) di atas Cloudflare Workers terpadu dengan binding D1/KV, pembatasan domain eksklusif menfess.vz.gay/*, penyaringan privasi inbox sisi-server & sisi-klien, pengiriman terjadwal, slow-mode, serta filter pemicu kata khusus (custom triggers) sesuai standar keselamatan TLD .gay.',
-      en: 'Live (HTTP 200, Alpha Release) on unified Cloudflare Workers with D1/KV bindings, strict domain locking to menfess.vz.gay/*, server-side and client-side personal inbox privacy filtering, scheduled drops, slow-mode, and custom trigger moderation aligned with .gay TLD safety standards.',
+      id: 'Sudah aktif (HTTP 200, Rilis Alpha) di atas infrastruktur cloud terpadu berkecepatan tinggi, pembatasan domain eksklusif menfess.vz.gay/*, penyaringan privasi inbox sisi-server & sisi-klien, pengiriman terjadwal, slow-mode, serta filter pemicu kata khusus (custom triggers) sesuai standar keselamatan TLD .gay.',
+      en: 'Live (HTTP 200, Alpha Release) on unified high-speed serverless infrastructure, strict domain locking to menfess.vz.gay/*, server-side and client-side personal inbox privacy filtering, scheduled drops, slow-mode, and custom trigger moderation aligned with .gay TLD safety standards.',
     },
     highlights: [
       {
@@ -3317,8 +3323,8 @@ export const VZ_SERVICES: VzService[] = [
       en: '3-in-1 Realtime Communication Hub: Talk 1:1, Room 100+ & Live Cast',
     },
     description: {
-      id: 'Hub layanan komunikasi suara, video, dan podcast real-time yang sudah aktif (Live) di rtc.vz.gay beserta 3 subdomain produksinya: panggilan 1:1 privat berverifikasi Auth0 SSO (talk.vz.gay), ruang konferensi video grup hingga 100+ peserta (room.vz.gay), serta direktori podcast publik, RSS 2.0, dan siaran audio live interaktif (cast.vz.gay).',
-      en: 'Live 3-in-1 real-time voice, video, and podcast hub at rtc.vz.gay uniting its three production subdomains: private 1-on-1 calls with two-way Auth0 SSO verification (talk.vz.gay), 100+ participant group video conferencing rooms (room.vz.gay), and a public podcast directory, open RSS 2.0 feeds, and live audio stage (cast.vz.gay).',
+      id: 'Hub layanan komunikasi suara, video, dan podcast real-time yang sudah aktif (Live) di rtc.vz.gay beserta 3 subdomain produksinya: panggilan 1:1 privat berverifikasi Akun VZ (talk.vz.gay), ruang konferensi video grup hingga 100+ peserta (room.vz.gay), serta direktori podcast publik, RSS 2.0, dan siaran audio live interaktif (cast.vz.gay).',
+      en: 'Live 3-in-1 real-time voice, video, and podcast hub at rtc.vz.gay uniting its three production subdomains: private 1-on-1 calls with two-way Akun VZ verification (talk.vz.gay), 100+ participant group video conferencing rooms (room.vz.gay), and a public podcast directory, open RSS 2.0 feeds, and live audio stage (cast.vz.gay).',
     },
     clientDomainPatterns: [
       'rtc.vz.gay',
@@ -3332,8 +3338,8 @@ export const VZ_SERVICES: VzService[] = [
         domain: 'talk.vz.gay',
         kind: 'app',
         description: {
-          id: 'Panggilan suara & video 1 lawan 1 privat dengan verifikasi dua arah Auth0 SSO serta kontrol kamera dan mikrofon opt-in',
-          en: 'Private 1-on-1 voice & video calling with two-way Auth0 SSO verification and opt-in camera/microphone controls',
+          id: 'Panggilan suara & video 1 lawan 1 privat dengan verifikasi dua arah Akun VZ serta kontrol kamera dan mikrofon opt-in',
+          en: 'Private 1-on-1 voice & video calling with two-way Akun VZ verification and opt-in camera/microphone controls',
         },
       },
       {
@@ -3356,8 +3362,8 @@ export const VZ_SERVICES: VzService[] = [
       },
     ],
     architectureNotes: {
-      id: 'Sudah aktif di produksi (HTTPS 200) pada hub rtc.vz.gay beserta ketiga subdomainnya (talk.vz.gay, room.vz.gay, dan cast.vz.gay) di atas Cloudflare Workers, Durable Objects, Cloudflare Realtime (STUN/TURN & SFU), R2, D1, dan Auth0 SSO: (1) talk.vz.gay melayani panggilan 1:1 privat dengan verifikasi dua arah Auth0 SSO dan kamera/mikrofon opt-in via P2P WebRTC + TURN; (2) room.vz.gay menjalankan konferensi video grup 100+ peserta via Realtime SFU lengkap dengan nama panggilan tamu, kode PIN, Ruang Tunggu Host, Allowlist Email SSO, berbagi layar, Grid Pagination, dan Simulcast adaptif; (3) cast.vz.gay menyajikan direktori podcast on-demand, feed RSS 2.0 terbuka di R2 + D1, serta panggung siaran audio live interaktif.',
-      en: 'Live in production (HTTPS 200) across hub domain rtc.vz.gay and all three subdomains (talk.vz.gay, room.vz.gay, and cast.vz.gay) powered by Cloudflare Workers, Durable Objects, Cloudflare Realtime (STUN/TURN & SFU), R2, D1, and Auth0 SSO: (1) talk.vz.gay handles private 1-on-1 calls with two-way Auth0 SSO verification and opt-in camera/mic via P2P WebRTC + TURN; (2) room.vz.gay powers 100+ participant group video conferences via Realtime SFU with guest nicknames, PIN access codes, Host Waiting Room, SSO Email Allowlist, screen sharing, Grid Pagination, and adaptive Simulcast; (3) cast.vz.gay delivers a public on-demand podcast directory, open RSS 2.0 feeds on R2 + D1, and interactive live audio broadcast stages.',
+      id: 'Sudah aktif di produksi (HTTPS 200) pada hub rtc.vz.gay beserta ketiga subdomainnya (talk.vz.gay, room.vz.gay, dan cast.vz.gay) di atas infrastruktur cloud, Durable Objects, jaringan komunikasi real-time (STUN/TURN & SFU), R2, D1, dan Akun VZ: (1) talk.vz.gay melayani panggilan 1:1 privat dengan verifikasi dua arah Akun VZ dan kamera/mikrofon opt-in via P2P WebRTC + TURN; (2) room.vz.gay menjalankan konferensi video grup 100+ peserta via Realtime SFU lengkap dengan nama panggilan tamu, kode PIN, Ruang Tunggu Host, Allowlist Email SSO, berbagi layar, Grid Pagination, dan Simulcast adaptif; (3) cast.vz.gay menyajikan direktori podcast on-demand, feed RSS 2.0 terbuka di R2 + D1, serta panggung siaran audio live interaktif.',
+      en: 'Live in production (HTTPS 200) across hub domain rtc.vz.gay and all three subdomains (talk.vz.gay, room.vz.gay, and cast.vz.gay) powered by infrastruktur cloud, Durable Objects, jaringan komunikasi real-time (STUN/TURN & SFU), R2, D1, and Akun VZ: (1) talk.vz.gay handles private 1-on-1 calls with two-way Akun VZ verification and opt-in camera/mic via P2P WebRTC + TURN; (2) room.vz.gay powers 100+ participant group video conferences via Realtime SFU with guest nicknames, PIN access codes, Host Waiting Room, SSO Email Allowlist, screen sharing, Grid Pagination, and adaptive Simulcast; (3) cast.vz.gay delivers a public on-demand podcast directory, open RSS 2.0 feeds on R2 + D1, and interactive live audio broadcast stages.',
     },
     highlights: [
       {
@@ -3366,8 +3372,8 @@ export const VZ_SERVICES: VzService[] = [
           en: '1. VZ Talk (talk.vz.gay — Private 1:1 Calls · Live)',
         },
         value: {
-          id: 'Panggilan suara & video 1 lawan 1 privat dengan verifikasi dua arah Auth0 SSO, kamera/mikrofon opt-in, Durable Objects signaling & Cloudflare STUN/TURN',
-          en: 'Private 1-on-1 voice & video calls with two-way Auth0 SSO verification, opt-in camera/mic, Durable Objects signaling & Cloudflare STUN/TURN',
+          id: 'Panggilan suara & video 1 lawan 1 privat dengan verifikasi dua arah Akun VZ, kamera/mikrofon opt-in, Durable Objects signaling & relay media real-time STUN/TURN',
+          en: 'Private 1-on-1 voice & video calls with two-way Akun VZ verification, opt-in camera/mic, Durable Objects signaling & relay media real-time STUN/TURN',
         },
       },
       {
@@ -3376,8 +3382,8 @@ export const VZ_SERVICES: VzService[] = [
           en: '2. VZ Room (room.vz.gay — 100+ Participant Video Rooms · Live)',
         },
         value: {
-          id: 'Konferensi video grup Cloudflare Realtime SFU dengan dukungan nama panggilan tamu, kode PIN, Ruang Tunggu Host, Allowlist Email SSO, berbagi layar & Simulcast',
-          en: 'Cloudflare Realtime SFU group conferencing supporting guest nicknames, PIN codes, Host Waiting Room, SSO Email Allowlist, screen sharing & Simulcast',
+          id: 'Konferensi video grup jaringan konferensi real-time SFU dengan dukungan nama panggilan tamu, kode PIN, Ruang Tunggu Host, Allowlist Email SSO, berbagi layar & Simulcast',
+          en: 'jaringan konferensi real-time SFU group conferencing supporting guest nicknames, PIN codes, Host Waiting Room, SSO Email Allowlist, screen sharing & Simulcast',
         },
       },
       {
@@ -3408,15 +3414,15 @@ export const VZ_SERVICES: VzService[] = [
       en: 'Serverless Social Video Sharing, Multi-Storage (R2/Nostr/Odysee) & HLS Platform',
     },
     description: {
-      id: 'Platform sosial berbagi dan streaming video terdesentralisasi berbasis serverless di atas infrastruktur Cloudflare (alternatif ringan YouTube dan PeerTube tanpa VPS 24/7). Mendukung arsitektur Multi-Storage / Bring Your Own Storage (unggah langsung ke Cloudflare R2 bebas biaya egress, server Blossom/Nostr NIP-71/NIP-96, maupun embed/impor tautan eksternal Odysee/LBRY, IPFS & HLS) dalam satu pemutar video HTML5/HLS.js white-label.',
-      en: 'Serverless decentralized social video sharing and streaming platform built on the Cloudflare ecosystem (a zero-VPS alternative to YouTube and PeerTube). Supports a flexible Multi-Storage / Bring Your Own Storage architecture combining direct zero-egress Cloudflare R2 uploads, Blossom/Nostr (NIP-71/NIP-96) nodes, and external Odysee/LBRY, IPFS, and HLS embeds inside a unified white-label HTML5/HLS.js player.',
+      id: 'Platform sosial berbagi dan streaming video terdesentralisasi berbasis serverless di atas infrastruktur cloud global (alternatif ringan YouTube dan PeerTube tanpa VPS 24/7). Mendukung arsitektur Multi-Storage / Bring Your Own Storage (unggah langsung ke penyimpanan objek cloud bebas biaya egress, server Blossom/Nostr NIP-71/NIP-96, maupun embed/impor tautan eksternal Odysee/LBRY, IPFS & HLS) dalam satu pemutar video HTML5/HLS.js white-label.',
+      en: 'Serverless decentralized social video sharing and streaming platform built on the modern serverless cloud (a zero-VPS alternative to YouTube and PeerTube). Supports a flexible Multi-Storage / Bring Your Own Storage architecture combining direct zero-egress penyimpanan objek cloud uploads, Blossom/Nostr (NIP-71/NIP-96) nodes, and external Odysee/LBRY, IPFS, and HLS embeds inside a unified white-label HTML5/HLS.js player.',
     },
     clientDomainPatterns: [
       'video.vz.gay',
     ],
     architectureNotes: {
-      id: 'Segera Hadir (Coming Soon). Dirancang 100% serverless di atas paket Cloudflare Workers Paid tanpa menyewa VPS permanen: (1) Frontend & API di Cloudflare Pages/Workers + database Cloudflare D1 untuk katalog video, saluran, playlist HLS (.m3u8), dan interaksi komentar; (2) Penyimpanan fleksibel Multi-Storage yang memadukan Direct Upload ke Cloudflare R2 via Presigned URL (0 biaya egress CDN + Edge Cache segmen HLS), protokol terdesentralisasi Nostr + Blossom, serta deteksi otomatis embed/stream Odysee & URL eksternal; (3) Pemrosesan video hemat biaya melalui Client-Side Transcoding (WebCodecs / FFmpeg.wasm di browser pengunggah) yang dipadukan dengan Cloudflare Containers scale-to-zero (hitungan per 10 milidetik) untuk proses FFmpeg remuxing cepat (-c copy ke segmen HLS) dan ekstraksi thumbnail (ffprobe), ditambah opsi tracker P2P WebTorrent via Durable Objects.',
-      en: 'Coming Soon (Not Yet Available). Architected 100% serverlessly on Cloudflare Workers Paid without 24/7 VPS overhead: (1) Frontend & API on Cloudflare Pages/Workers + Cloudflare D1 for video catalogs, channels, HLS playlists (.m3u8), and social comments; (2) Multi-Storage engine uniting direct browser-to-R2 uploads via Presigned URLs (zero CDN egress + HLS segment edge caching), decentralized Nostr + Blossom nodes, and automatic Odysee/external stream embedding; (3) Cost-efficient media processing combining Client-Side Transcoding (in-browser WebCodecs / FFmpeg.wasm) with scale-to-zero Cloudflare Containers (billed per 10ms with auto-sleep) for fast FFmpeg HLS remuxing (-c copy) and ffprobe thumbnail generation, plus optional WebTorrent P2P tracking via Durable Objects.',
+      id: 'Segera Hadir (Coming Soon). Dirancang 100% serverless di atas infrastruktur cloud serverless tanpa menyewa VPS permanen: (1) Frontend & API di platform web serverless + basis data cloud untuk katalog video, saluran, playlist HLS (.m3u8), dan interaksi komentar; (2) Penyimpanan fleksibel Multi-Storage yang memadukan Direct Upload ke penyimpanan objek cloud via Presigned URL (0 biaya egress CDN + Edge Cache segmen HLS), protokol terdesentralisasi Nostr + Blossom, serta deteksi otomatis embed/stream Odysee & URL eksternal; (3) Pemrosesan video hemat biaya melalui Client-Side Transcoding (WebCodecs / FFmpeg.wasm di browser pengunggah) yang dipadukan dengan kontainer media otomatis hemat daya untuk proses FFmpeg remuxing cepat (-c copy ke segmen HLS) dan ekstraksi thumbnail (ffprobe), ditambah opsi tracker P2P WebTorrent via Durable Objects.',
+      en: 'Coming Soon (Not Yet Available). Architected 100% serverlessly on serverless cloud infrastructure without 24/7 VPS overhead: (1) Frontend & API on platform web serverless + basis data cloud for video catalogs, channels, HLS playlists (.m3u8), and social comments; (2) Multi-Storage engine uniting direct browser-to-R2 uploads via Presigned URLs (zero CDN egress + HLS segment edge caching), decentralized Nostr + Blossom nodes, and automatic Odysee/external stream embedding; (3) Cost-efficient media processing combining Client-Side Transcoding (in-browser WebCodecs / FFmpeg.wasm) with auto-sleeping media processing containers for fast FFmpeg HLS remuxing (-c copy) and ffprobe thumbnail generation, plus optional WebTorrent P2P tracking via Durable Objects.',
     },
     highlights: [
       {
@@ -3425,18 +3431,18 @@ export const VZ_SERVICES: VzService[] = [
           en: 'Multi-Storage & Bring Your Own Storage (R2 + Nostr/Blossom + Odysee)',
         },
         value: {
-          id: 'Direct upload ke Cloudflare R2 via Presigned URL (egress Rp0) · Dukungan node Blossom/Nostr (NIP-71) · Impor/embed tautan Odysee, IPFS & MP4/HLS',
-          en: 'Direct upload to Cloudflare R2 via Presigned URLs ($0 egress) · Blossom/Nostr (NIP-71) node support · Odysee, IPFS & MP4/HLS link import/embed',
+          id: 'Direct upload ke penyimpanan objek cloud via Presigned URL (egress Rp0) · Dukungan node Blossom/Nostr (NIP-71) · Impor/embed tautan Odysee, IPFS & MP4/HLS',
+          en: 'Direct upload to penyimpanan objek cloud via Presigned URLs ($0 egress) · Blossom/Nostr (NIP-71) node support · Odysee, IPFS & MP4/HLS link import/embed',
         },
       },
       {
         label: {
-          id: 'Transcoding Serverless: WebCodecs Browser + Cloudflare Containers FFmpeg',
-          en: 'Serverless Transcoding: Browser WebCodecs + Cloudflare Containers FFmpeg',
+          id: 'Transcoding Serverless: WebCodecs Browser + Kontainer Media FFmpeg',
+          en: 'Serverless Transcoding: Browser WebCodecs + Kontainer Media FFmpeg',
         },
         value: {
-          id: 'Kompresi client-side (WebCodecs/FFmpeg.wasm) + Cloudflare Containers scale-to-zero (sleepAfter otomatis) untuk remuxing HLS (-c copy) & thumbnail',
-          en: 'Client-side compression (WebCodecs/FFmpeg.wasm) + scale-to-zero Cloudflare Containers (auto sleepAfter) for fast HLS remuxing (-c copy) & thumbnails',
+          id: 'Kompresi client-side (WebCodecs/FFmpeg.wasm) + kontainer media otomatis (hemat daya) untuk remuxing HLS (-c copy) & thumbnail',
+          en: 'Client-side compression (WebCodecs/FFmpeg.wasm) + auto-sleeping media containers for fast HLS remuxing (-c copy) & thumbnails',
         },
       },
       {
@@ -3445,8 +3451,8 @@ export const VZ_SERVICES: VzService[] = [
           en: 'D1 Social Metadata, Edge HLS Caching & Optional WebTorrent P2P',
         },
         value: {
-          id: 'Metadata & komentar di Cloudflare D1 (atau Nostr Relays) · Cache segmen HLS di CDN Cloudflare · Opsi tracker P2P WebRTC via Durable Objects',
-          en: 'Metadata & comments in Cloudflare D1 (or Nostr Relays) · Cloudflare CDN HLS segment caching · Optional WebRTC P2P tracker via Durable Objects',
+          id: 'Metadata & komentar di basis data cloud (atau Nostr Relays) · Cache segmen HLS di jaringan distribusi konten global · Opsi tracker P2P WebRTC via Durable Objects',
+          en: 'Metadata & comments in basis data cloud (or Nostr Relays) · global CDN HLS segment caching · Optional WebRTC P2P tracker via Durable Objects',
         },
       },
     ],
@@ -3567,18 +3573,18 @@ export const VZ_SERVICES: VzService[] = [
       en: 'Restricted adult (NSFW) service exclusively for users aged 21 and older. Requires interactive 21+ age confirmation and regional IP / zero-tolerance compliance acknowledgment before launching.',
     },
     architectureNotes: {
-      id: 'Ditampilkan di direktori dengan gerbang konfirmasi interaktif usia 21+ dan pembatasan IP regional Cloudflare sebelum membuka tautan eksternal.',
-      en: 'Listed in the directory behind an interactive 21+ age and Cloudflare regional IP compliance confirmation gate prior to opening.',
+      id: 'Ditampilkan di direktori dengan gerbang konfirmasi interaktif usia 21+ dan pembatasan akses regional sebelum membuka tautan eksternal.',
+      en: 'Listed in the directory behind an interactive 21+ age and regional access compliance confirmation gate prior to opening.',
     },
     complianceNotice: {
       title: {
-        id: 'Pembatasan Regional IP Cloudflare & Kebijakan Nol Toleransi',
-        en: 'Cloudflare Regional IP Restriction & Zero-Tolerance Policy',
+        id: 'Pembatasan Akses Regional & Kebijakan Nol Toleransi',
+        en: 'pembatasan akses regional & Zero-Tolerance Policy',
       },
       items: [
         {
-          id: 'Pembatasan Wilayah IP (Cloudflare Regional IP Restriction): Akses otomatis diblokir di negara/yurisdiksi yang melarang konten NSFW demi mematuhi regulasi setempat dan mencegah pemblokiran pemerintah.',
-          en: 'Regional IP Restriction (Cloudflare Geo-Blocking): Access is automatically blocked in countries or jurisdictions prohibiting NSFW content to comply with local laws and avoid government restrictions.',
+          id: 'Pembatasan Wilayah IP (pembatasan akses regional): Akses otomatis diblokir di negara/yurisdiksi yang melarang konten NSFW demi mematuhi regulasi setempat dan mencegah pemblokiran pemerintah.',
+          en: 'Regional IP Restriction (pembatasan wilayah otomatis): Access is automatically blocked in countries or jurisdictions prohibiting NSFW content to comply with local laws and avoid government restrictions.',
         },
         {
           id: 'Konfirmasi Wajib Usia 21+: Pengguna wajib memasukkan tanggal lahir berusia 21 tahun ke atas serta menyetujui ketentuan kepatuhan sebelum tautan 21zone.vz.gay dibuka.',
@@ -3623,8 +3629,8 @@ export const CLIENT_DOMAIN_MATRIX = [
     roleId: 'Blog Resmi Ekosistem VZ',
     roleEn: 'Official VZ Ecosystem Blog',
     patterns: ['blog.vz.gay'],
-    routingNoteId: 'Tanpa subdomain klien tingkat 2 karena batas SSL wildcard Cloudflare',
-    routingNoteEn: 'Single official domain without level-2 client wildcards due to Cloudflare SSL limits',
+    routingNoteId: 'Tanpa subdomain klien tingkat 2 karena standar keamanan sertifikat SSL wildcard',
+    routingNoteEn: 'Single official domain without level-2 client wildcards due to wildcard SSL security standards',
   },
   {
     service: 'business.vz.gay (Live)',
@@ -3655,8 +3661,8 @@ export const CLIENT_DOMAIN_MATRIX = [
     roleId: 'Pesan Anonim, Q&A @username & Kartu 1080p',
     roleEn: 'Anonymous Posts, @username Q&A & 1080p Cards',
     patterns: ['menfess.vz.gay', 'menfess.vz.gay/@$USERNAME', 'menfess.vz.gay/m/$BOARD', 'menfess.vz.gay/q/$ID'],
-    routingNoteId: 'Cloudflare Workers + D1/KV aktif (HTTP 200) dengan 4 mode privasi Q&A, tautan 1:1 (/q/, /m/, /c/, /k/) & chat tematik',
-    routingNoteEn: 'Live Cloudflare Workers + D1/KV (HTTP 200) with 4-mode Q&A privacy, 1:1 private links (/q/, /m/, /c/, /k/) & thematic chat',
+    routingNoteId: 'layanan cloud aktif aktif (HTTP 200) dengan 4 mode privasi Q&A, tautan 1:1 (/q/, /m/, /c/, /k/) & chat tematik',
+    routingNoteEn: 'Live layanan cloud aktif (HTTP 200) with 4-mode Q&A privacy, 1:1 private links (/q/, /m/, /c/, /k/) & thematic chat',
   },
   {
     service: 'ads.vz.gay (Live)',
@@ -3671,24 +3677,24 @@ export const CLIENT_DOMAIN_MATRIX = [
     roleId: 'Gerbang VZ AI & Pratinjau chat.ai.vz.gay',
     roleEn: 'VZ AI Gateway & chat.ai.vz.gay Preview',
     patterns: ['ai.vz.gay (Live Static Gateway)', 'chat.ai.vz.gay (In Dev)', 'platform.vz.gay/v1/ai/responses'],
-    routingNoteId: 'Landing page & sandbox lokal aktif (HTTP 200) di Cloudflare Pages · Portal obrolan penuh sedang dibangun di chat.ai.vz.gay',
-    routingNoteEn: 'Static landing page & local sandbox live (HTTP 200) on Cloudflare Pages · Full chat workspace in development at chat.ai.vz.gay',
+    routingNoteId: 'Landing page & sandbox lokal aktif (HTTP 200) di hosting web global · Portal obrolan penuh sedang dibangun di chat.ai.vz.gay',
+    routingNoteEn: 'Static landing page & local sandbox live (HTTP 200) on hosting web global · Full chat workspace in development at chat.ai.vz.gay',
   },
   {
     service: 'support.vz.gay (Live)',
     roleId: 'Pusat Tiket Bantuan & Konsol Teknisi',
     roleEn: 'Support Ticket Intake & Tech Console',
     patterns: ['support.vz.gay', 'support.vz.gay/api/public/tickets'],
-    routingNoteId: 'Worker + D1 (vz_support_db) aktif dengan verifikasi Turnstile dari vz.gay/legal/abuse & Cloudflare Access JWT',
-    routingNoteEn: 'Live Worker + D1 (vz_support_db) with Turnstile intake from vz.gay/legal/abuse & Cloudflare Access JWT',
+    routingNoteId: 'Worker + D1 (vz_support_db) aktif dengan verifikasi Turnstile dari vz.gay/legal/abuse & akses teknisi terlindungi',
+    routingNoteEn: 'Live Worker + D1 (vz_support_db) with Turnstile intake from vz.gay/legal/abuse & akses teknisi terlindungi',
   },
   {
     service: 'green.vz.gay (Live)',
     roleId: 'Edukasi Ekologi, Jejak Karbon & Konservasi',
     roleEn: 'Environmental Education, Carbon Tracker & Conservation',
     patterns: ['green.vz.gay'],
-    routingNoteId: 'Aktif (HTTP 200) di Cloudflare dengan pelacak karbon harian, konservasi flora-fauna, aksi hijau, Auth0 SSO & pelaporan Turnstile',
-    routingNoteEn: 'Live (HTTP 200) on Cloudflare featuring daily carbon tracking, flora-fauna conservation, green actions, Auth0 SSO & Turnstile reporting',
+    routingNoteId: 'Aktif (HTTP 200) di jaringan cloud dengan pelacak karbon harian, konservasi flora-fauna, aksi hijau, Akun VZ & pelaporan Turnstile',
+    routingNoteEn: 'Live (HTTP 200) on global cloud infrastructure featuring daily carbon tracking, flora-fauna conservation, green actions, Akun VZ & Turnstile reporting',
   },
   {
     service: 'rtc.vz.gay / talk.vz.gay / room.vz.gay / cast.vz.gay (Live)',
@@ -3700,8 +3706,8 @@ export const CLIENT_DOMAIN_MATRIX = [
       'room.vz.gay (100+ SFU Conference)',
       'cast.vz.gay (Podcast RSS 2.0 & Live Audio)',
     ],
-    routingNoteId: 'Aktif (HTTPS 200) di seluruh 4 domain — Workers + Durable Objects + Cloudflare Realtime (SFU & TURN) + R2/D1 & Auth0 SSO',
-    routingNoteEn: 'Live (HTTPS 200) across all 4 domains — Workers + Durable Objects + Cloudflare Realtime (SFU & TURN) + R2/D1 & Auth0 SSO',
+    routingNoteId: 'Aktif (HTTPS 200) di seluruh 4 domain — Workers + Durable Objects + jaringan real-time (SFU & TURN) + R2/D1 & Akun VZ',
+    routingNoteEn: 'Live (HTTPS 200) across all 4 domains — Workers + Durable Objects + jaringan real-time (SFU & TURN) + R2/D1 & Akun VZ',
   },
   {
     service: 'forum.vz.gay (Live)',
@@ -3793,9 +3799,9 @@ export const CLIENT_DOMAIN_MATRIX = [
     roleEn: 'API Documentation, REST Gateway & Developer Community',
     patterns: ['dev.vz.gay', 'platform.vz.gay', 'community.dev.vz.gay'],
     routingNoteId:
-      'dev.vz.gay menjelaskan API platform.vz.gay (OpenAPI/JSON, Auth0, Webhook) & terhubung ke komunitas developer community.dev.vz.gay',
+      'dev.vz.gay menjelaskan API platform.vz.gay (OpenAPI/JSON, Akun VZ, Webhook) & terhubung ke komunitas developer community.dev.vz.gay',
     routingNoteEn:
-      'dev.vz.gay documents platform.vz.gay APIs (OpenAPI/JSON, Auth0, Webhooks) & connects to developer community at community.dev.vz.gay',
+      'dev.vz.gay documents platform.vz.gay APIs (OpenAPI/JSON, Akun VZ, Webhooks) & connects to developer community at community.dev.vz.gay',
   },
   {
     service: 'journal.vz.gay / jurnal.vz.gay / ojs.journal.vz.gay (Live)',
@@ -3808,7 +3814,7 @@ export const CLIENT_DOMAIN_MATRIX = [
       'ojs.jurnal.vz.gay (301 ke ojs.journal.vz.gay)',
     ],
     routingNoteId:
-      'Aktif (HTTPS 200) — Portal vinext + D1 + Workers AI (/matrix, /precheck, /cfp, /shelf) & Cloudflare Containers FrankenPHP OJS 3.6 + Hyperdrive MySQL + R2 vzr2://',
+      'Aktif (HTTPS 200) — Portal vinext + D1 + Workers AI (/matrix, /precheck, /cfp, /shelf) & mesin editorial OJS 3.6 & penyimpanan berkas cloud',
     routingNoteEn:
       'Live (HTTPS 200) — vinext + D1 + Workers AI portal (/matrix, /precheck, /cfp, /shelf) & scale-to-zero FrankenPHP OJS 3.6 container + Hyperdrive MySQL + vzr2:// R2',
   },
@@ -3824,9 +3830,9 @@ export const CLIENT_DOMAIN_MATRIX = [
       'science.vz.gay / knowledge.vz.gay (DB_SCIENCE)',
     ],
     routingNoteId:
-      'Aktif (HTTPS 200 di seluruh 6 domain) — 1 Worker 5-DB Cloudflare D1 modular (nabhan-rp/vzlibrary) terhubung ke VZ Desk, VZ Builder, imy.li & payung VZ Edu',
+      'Aktif (HTTPS 200 di seluruh 6 domain) — 1 Worker 5 basis data modular (nabhan-rp/vzlibrary) terhubung ke VZ Desk, VZ Builder, imy.li & payung VZ Edu',
     routingNoteEn:
-      'Live (HTTPS 200 across all 6 domains) — 1-Worker 5-DB modular Cloudflare D1 cluster (nabhan-rp/vzlibrary) bound to VZ Desk, VZ Builder, imy.li & VZ Edu',
+      'Live (HTTPS 200 across all 6 domains) — 1-Worker 5-database modular cluster (nabhan-rp/vzlibrary) bound to VZ Desk, VZ Builder, imy.li & VZ Edu',
   },
   {
     service: 'shares.vz.gay / share.vz.gay (In Dev)',
@@ -3840,8 +3846,8 @@ export const CLIENT_DOMAIN_MATRIX = [
   },
   {
     service: 'auth.vz.gay (Segera Hadir)',
-    roleId: 'Platform SaaS OAuth 2.0 / OIDC & "Login with VZ"',
-    roleEn: 'OAuth 2.0 / OIDC Identity Provider & "Login with VZ" SaaS',
+    roleId: 'Platform SaaS autentikasi modern & "Login with VZ"',
+    roleEn: 'autentikasi modern Identity Provider & "Login with VZ" SaaS',
     patterns: [
       'auth.vz.gay',
       'auth.vz.gay/.well-known/openid-configuration',
@@ -3849,9 +3855,9 @@ export const CLIENT_DOMAIN_MATRIX = [
       'auth.vz.gay/oauth/*',
     ],
     routingNoteId:
-      'Segera Hadir — Identity Provider OAuth 2.0 / OIDC B2B & B2C untuk aplikasi pihak ketiga & organisasi (terpisah dari SSO internal accounts.vz.gay)',
+      'Segera Hadir — Identity Provider autentikasi modern B2B & B2C untuk aplikasi pihak ketiga & organisasi (terpisah dari SSO internal accounts.vz.gay)',
     routingNoteEn:
-      'Coming Soon — B2B & B2C OAuth 2.0 / OIDC Identity Provider for third-party & organizational apps (separate from internal accounts.vz.gay SSO)',
+      'Coming Soon — B2B & B2C autentikasi modern Identity Provider for third-party & organizational apps (separate from internal accounts.vz.gay SSO)',
   },
   {
     service: 'unify.vz.gay (Segera Hadir · Tab Pricing /unify)',

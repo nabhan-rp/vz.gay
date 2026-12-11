@@ -47,6 +47,11 @@ const LazyLegalPage = lazy(async () => {
   return { default: mod.LegalPage };
 });
 
+const LazyAuthCallbackView = lazy(async () => {
+  const mod = await import('./components/AuthCallbackView');
+  return { default: mod.AuthCallbackView };
+});
+
 function RouteLoadingSkeleton() {
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
@@ -89,10 +94,17 @@ export default function App() {
         : 'vz.gay — Unified Ecosystem Navigation & SaaS Portal';
     let pageDesc =
       lang === 'id'
-        ? 'Portal navigasi utama untuk 64 layanan ekosistem vz.gay: VZ Search, VZ Desk (17 aplikasi), Files, Convert (245 ekstensi), Shares, Mail, RTC (Talk, Room, Cast), Library, Books, Comic, Manga, Science, Journal (OJS 3.6 & AI Studio), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, Auth, AI, Support, Menfess, Ads, Green, VZ Edu, VZ Unify (Pricing), VZ Studio, News, Sports, serta Auth0 SSO terpadu.'
-        : 'Unified navigation portal for 64 vz.gay ecosystem services: VZ Search, VZ Desk (17 live apps), Files, Convert (245 extensions), Shares, Mail, RTC (Talk, Room, Cast), Library, Books, Comic, Manga, Science, Journal (OJS 3.6 & AI Studio), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, Auth, AI, Support, Menfess, Ads, Green, VZ Edu, VZ Unify (Pricing), VZ Studio, News, Sports, backed by Auth0 SSO.';
+        ? 'Portal navigasi utama untuk 64 layanan ekosistem vz.gay: VZ Search, VZ Desk (17 aplikasi), Files, Convert (245 ekstensi), Shares, Mail, RTC (Talk, Room, Cast), Library, Books, Comic, Manga, Science, Journal (OJS 3.6 & AI Studio), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, Auth, AI, Support, Menfess, Ads, Green, VZ Edu, VZ Unify (Pricing), VZ Studio, News, Sports, serta Akun VZ terpadu.'
+        : 'Unified navigation portal for 64 vz.gay ecosystem services: VZ Search, VZ Desk (17 live apps), Files, Convert (245 extensions), Shares, Mail, RTC (Talk, Room, Cast), Library, Books, Comic, Manga, Science, Journal (OJS 3.6 & AI Studio), Forum, Fit, Health, Games, Play, Builder, Blog, Business, Codeplace, Auth, AI, Support, Menfess, Ads, Green, VZ Edu, VZ Unify (Pricing), VZ Studio, News, Sports, connected via Akun VZ.';
 
-    if (route.view === 'services') {
+    if (route.view === 'auth_callback') {
+      pageTitle =
+        lang === 'id' ? 'Masuk Akun VZ — vz.gay' : 'Akun VZ Sign-In — vz.gay';
+      pageDesc =
+        lang === 'id'
+          ? 'Verifikasi sesi masuk terpadu Akun VZ untuk portal vz.gay.'
+          : 'Unified Akun VZ sign-in session verification for the vz.gay portal.';
+    } else if (route.view === 'services') {
       const catLabel = t.directory.tabs[route.filter];
       pageTitle =
         route.filter === 'all'
@@ -169,16 +181,18 @@ export default function App() {
       />
 
       <main className="flex-1">
-        <HeroSearch
-          lang={lang}
-          onChangeLang={setLang}
-          theme={theme}
-          onChangeTheme={setTheme}
-          route={route}
-          onNavigate={navigate}
-          searchQuery={searchQuery}
-          onSearchQueryChange={setSearchQuery}
-        />
+        {route.view !== 'auth_callback' && (
+          <HeroSearch
+            lang={lang}
+            onChangeLang={setLang}
+            theme={theme}
+            onChangeTheme={setTheme}
+            route={route}
+            onNavigate={navigate}
+            searchQuery={searchQuery}
+            onSearchQueryChange={setSearchQuery}
+          />
+        )}
 
         {route.view === 'home' ? (
           <HomeOverview
@@ -189,6 +203,10 @@ export default function App() {
           />
         ) : (
           <Suspense fallback={<RouteLoadingSkeleton />}>
+            {route.view === 'auth_callback' && (
+              <LazyAuthCallbackView lang={lang} onNavigate={navigate} />
+            )}
+
             {route.view === 'services' && (
               <LazyServiceDirectory
                 lang={lang}
